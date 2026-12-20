@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4e6">
+<title>Arquitectura de software exprés</title>
+<meta name="claude:search" content="Curso de arquitectura de software en español en formato juego para el móvil: glosario de la jerga del arquitecto en dos partes y diez temas (rol del arquitecto, diagramas C4/UML/ADR, SOLID, DDD y hexagonal, monolito y microservicios, APIs, mensajería y sagas, datos SQL/NoSQL/CAP, escalabilidad y resiliencia, AWS Well-Architected, seguridad y observabilidad, entrevista de diseño de sistemas) en tarjetas de colores que se deslizan en vertical, con esquemas señalados, tests con puntos, combos, racha, examen tipo carnet con 3 vidas y reto Rayo de 60 segundos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4e6,#1b1130);--ink:light-dark(#22163b,#f6efff);--soft:light-dark(#ffffff,#2a1d45);--mute:light-dark(#6d5f86,#c3b6dc);--line:light-dark(#f0dcc4,#3b2c5c);--ok:#00c27a;--ko:#ff3b5c;--gold:#ffc400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:48px;border-radius:16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+code{font-family:"JetBrains Mono",monospace;font-size:14px;overflow-wrap:anywhere}
+#app{height:100%;display:flex;flex-direction:column}
+.top{flex:none;display:flex;align-items:center;gap:10px;padding:10px max(14px,env(safe-area-inset-left)) 8px;padding-top:max(10px,env(safe-area-inset-top));background:var(--bg)}
+.top .back{width:44px;min-height:44px;border-radius:14px;background:var(--soft);font-size:22px;font-weight:800;flex:none}
+.pill{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:6px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.pill i{display:inline-block;width:14px;height:14px;border-radius:50%}
+.flame{width:14px;height:18px;background:#ff7a00;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;display:inline-block;box-shadow:inset 0 -5px 0 #ffc400}
+.gem{width:14px;height:14px;background:#2f8cff;transform:rotate(45deg);border-radius:3px;display:inline-block}
+.heart{width:16px;height:14px;display:inline-block;position:relative}
+.heart::before,.heart::after{content:"";position:absolute;top:0;width:9px;height:14px;background:var(--ko);border-radius:9px 9px 0 0}
+.heart::before{left:7px;transform:rotate(-45deg);transform-origin:0 100%}
+.heart::after{left:0;transform:rotate(45deg);transform-origin:100% 100%}
+.heart.off::before,.heart.off::after{background:var(--line)}
+.xpbar{flex:1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.xpbar b{display:block;height:100%;background:linear-gradient(90deg,#ffc400,#ff7a00);border-radius:9px;transition:width .5s}
+.scroller{flex:1;overflow-y:auto;overscroll-behavior:contain}
+/* ---------- MAPA ---------- */
+.home{max-width:560px;margin:0 auto;padding:6px 16px 40px}
+.hello{background:#7a3cff;color:#fff;border-radius:28px;padding:22px;position:relative;overflow:hidden}
+.hello::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#ff3d7f}
+.hello::before{content:"";position:absolute;right:40px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:#ffc400}
+.hello h1{font-size:32px;position:relative;z-index:1}
+.hello p{position:relative;z-index:1;margin:6px 0 0;font-weight:700;max-width:62%}
+.lvl{display:flex;align-items:center;gap:12px;margin:16px 0 6px;font-weight:800}
+.lvl .badge{width:52px;height:52px;border-radius:16px;background:var(--gold);color:#22163b;display:grid;place-items:center;font:700 24px Fredoka}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+.game{border-radius:24px;padding:16px;color:#fff;text-align:left;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.game:active{transform:scale(.96)}
+.game h3{font-size:21px}
+.game small{font-weight:700;opacity:.92}
+.path{position:relative;margin-top:22px;padding-bottom:20px}
+.node{display:flex;align-items:center;gap:14px;margin:0 0 18px;text-decoration:none;color:inherit}
+.node:nth-child(4n+2){margin-left:18%}.node:nth-child(4n+3){margin-left:32%}.node:nth-child(4n+4){margin-left:18%}
+.ring{width:82px;height:82px;border-radius:50%;padding:7px;flex:none;transition:transform .15s}
+.node:active .ring{transform:scale(.92)}
+.ring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font:700 30px Fredoka;color:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.node b{display:block;font:600 18px Fredoka;line-height:1.1}
+.node small{color:var(--mute);font-weight:700}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;color:#fff;margin-top:3px}
+/* ---------- FEED ---------- */
+.feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.card{height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:18px max(18px,env(safe-area-inset-left)) 28px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.card.pant{height:auto;min-height:100%;padding-top:28px;padding-bottom:40px}
+.card .in{max-width:520px;width:100%;margin:0 auto;position:relative;z-index:1}
+.card .k{font:600 15px Fredoka;opacity:.85;letter-spacing:.02em}
+.card h2{font-size:clamp(32px,9vw,46px);margin:8px 0 12px}
+.card p{font-size:19px;font-weight:700;margin:0;max-width:30ch}
+.card .big{font:700 clamp(84px,26vw,140px)/0.9 Fredoka;opacity:.25;position:absolute;right:10px;top:8px}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.hint{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-weight:800;font-size:14px;opacity:.8}
+.hint i{display:block;width:12px;height:12px;border-left:3px solid currentColor;border-top:3px solid currentColor;transform:rotate(45deg);margin:0 auto 4px;animation:up 1.4s infinite}
+@keyframes up{50%{transform:translateY(-6px) rotate(45deg)}}
+.list{margin:14px 0 0;padding:0;list-style:none}
+.list li{background:rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700;font-size:17px}
+.dark-t .list li{background:rgba(34,22,59,.1)}
+.reveal{margin-top:18px;background:#fff;color:#22163b;font-weight:800;padding:12px 18px;font-size:17px}
+.cmdbox{background:rgba(0,0,0,.25);border-radius:14px;padding:10px 12px;margin:10px 0 4px;display:flex;gap:8px;align-items:center}
+.dark-t .cmdbox{background:rgba(34,22,59,.12)}
+.cmdbox code{flex:1;color:inherit}
+.cmdbox button{min-height:36px;padding:4px 10px;font-size:13px;font-weight:800;background:rgba(255,255,255,.9);color:#22163b;border-radius:10px}
+.ejg{background:rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;font-size:16px;margin-top:14px}
+.cmdq{font-size:15px;font-weight:700;opacity:.92;margin:0 0 6px}
+/* quiz */
+.quizc{background:var(--soft);color:var(--ink)}
+.quizc .k{color:var(--mute)}
+.qtxt{font:600 clamp(22px,6vw,28px)/1.2 Fredoka;margin:8px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{width:100%;text-align:left;padding:14px 16px;font-weight:800;font-size:17px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .1s}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.opt.dim{opacity:.35}
+.opt.ok{background:var(--ok)!important;opacity:1;animation:pop .35s}
+.opt.ko{background:var(--ko)!important;opacity:1;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.05)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fb{margin-top:14px;border-radius:16px;padding:12px 14px;font-weight:700;font-size:16px}
+.fb.ok{background:light-dark(#d7f8e9,#0f3b2b)}
+.fb.ko{background:light-dark(#ffe0e5,#4a1624)}
+.fb b{font:700 20px Fredoka;display:block}
+.combo{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);font:700 54px Fredoka;color:var(--gold);-webkit-text-stroke:2px #22163b;pointer-events:none;opacity:0;z-index:20}
+.combo.go{animation:combo 1s ease-out}
+@keyframes combo{15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1;transform:translate(-50%,-80%) scale(1)}100%{opacity:0;transform:translate(-50%,-110%) scale(.9)}}
+.conf{position:fixed;width:10px;height:14px;top:40%;left:50%;z-index:19;pointer-events:none;border-radius:3px}
+.timer{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.timer b{display:block;height:100%;background:var(--ok);transition:width 1s linear}
+/* resultado */
+.res{text-align:center}
+.res h2{font-size:clamp(54px,16vw,88px)}
+.stat{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.stat div{background:rgba(255,255,255,.25);border-radius:18px;padding:10px 16px;font-weight:800}
+.stat b{display:block;font:700 30px Fredoka}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;font-weight:800;font-size:18px;background:#fff;color:#22163b;box-shadow:0 5px 0 rgba(0,0,0,.2);text-decoration:none;border-radius:16px;margin:6px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.fails{text-align:left;margin-top:14px;max-height:34vh;overflow-y:auto}
+.fails div{background:rgba(255,255,255,.2);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px;font-weight:700}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-weight:700;font-size:16px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:#22163b;margin-top:1px}
+.sync{margin:22px 0 8px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px}
+.sync h3{font:600 19px Fredoka;margin:0 0 4px}
+.sync .st{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 12px}
+.sync .row{display:flex;flex-wrap:wrap;gap:8px}
+.sync .row button,.sync .row label{flex:1 1 140px;display:grid;place-items:center;border-radius:16px;padding:12px;font:700 15px Nunito;text-align:center;background:#00b37e;color:#fff;cursor:pointer}
+.sync .row .b2{background:#7a3cff}.sync .row .b3{background:#ff7a00}
+.sync textarea{width:100%;min-height:80px;margin-top:10px;border-radius:14px;border:2px solid var(--line);padding:10px;font:13px 'JetBrains Mono',monospace;background:transparent;color:inherit;box-sizing:border-box}
+.sync .msg{font-size:14px;font-weight:800;margin-top:8px;min-height:1em}
+.lvls{display:grid;gap:8px;margin-top:12px}
+.lvls div{background:rgba(255,255,255,.22);border-radius:14px;padding:10px 12px}
+.lvls b{font:600 17px Fredoka}
+.lvls span{display:block;font-size:14px;font-weight:700;opacity:.95}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px){.card{padding-inline:8vw}}
+.sgk{font-weight:inherit;border-bottom:2px dotted currentColor}
+.sgl{display:block;margin:6px 0 2px;font:600 max(12px,.72em)/1.35 system-ui,sans-serif;text-align:left;opacity:.8;letter-spacing:0;text-transform:none}
+.sgl>span{display:block}
+.sgl b{font-weight:800;margin-right:2px}
+.sgl i{opacity:.85}
+h1 .sgl,h2 .sgl{font-size:16px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app"><div class="top"><b>Cargando…</b></div></div>
+<div class="combo" id="combo"></div>
+<script>
+const TEMAS = __TEMAS__;
+const PREGUNTAS = __PREGUNTAS__;
+const GLOSARIO = __GLOSARIO__;
+/*__SIGLAS__*/
+/*__PANTALLAS__*/
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL = ['#ff3d7f','#2f6bff','#ff7a00','#00b37e','#7a3cff','#00a6c7','#e8364f','#d6008a','#1f9e3a','#ffb800'];
+const OPTC = ['#2f6bff','#ff3d7f','#7a3cff','#ff7a00'];
+const DARKTXT = c => c === '#ffb800';
+const LS = {get(k, d){try{const v = localStorage.getItem('arqui-juego:' + k); return v ? JSON.parse(v) : d}catch(e){return d}}, set(k, v){try{localStorage.setItem('arqui-juego:' + k, JSON.stringify(v))}catch(e){}}};
+const S = Object.assign({xp: 0, racha: 0, dia: '', vistas: {}, aciertos: {}, niveles: {}, rayo: 0, examenes: []}, LS.get('s', {}));
+const P = PREGUNTAS.map((p, i) => ({...p, id: p.id ?? i}));
+const PQ = {}; P.forEach(q => PQ[q.id] = q);
+/* Tema 0: el glosario, en dos partes */
+const GT = [1, 2].map(n => ({id: 'glosario-' + n, n: 0, parte: n, color: n === 1 ? '#7a3cff' : '#00a6c7', titulo: n === 1 ? 'Glosario 1: lo básico' : 'Glosario 2: lo avanzado', tiempo: GLOSARIO.filter(g => g.parte === n).length + ' palabras', peso: 'Empieza aquí',
+  frase: n === 1 ? 'Antes de los temas, las palabras. Cada tarjeta es una palabra explicada en una línea y con un ejemplo.' : 'Las palabras que oirás en la entrevista cuando la conversación se pone técnica.',
+  flujo: [], sipasa: [], comandos: [], trucos: [], niveles: [{n: 'Ya sé explicar', p: n === 1 ? ['Requisito funcional vs no funcional', 'Acoplamiento y cohesión', 'Síncrono vs asíncrono', 'Escalado vertical vs horizontal'] : ['Bounded context y agregado', 'CAP y consistencia eventual', 'Saga, outbox e idempotencia', 'RTO, RPO y circuit breaker']}]}));
+const TODOS = [...GT, ...TEMAS];
+const qsDe = t => P.filter(q => q.t === t.n && (!t.parte || q.p === t.parte));
+const shuffle = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]} return a};
+const NIV = [[0,'Novata'],[100,'Aprendiz'],[300,'Junior'],[700,'Mid'],[1200,'Senior'],[2000,'Experta'],[3000,'Leyenda de la arquitectura']];
+let combo = 0, obs = null, juego = null, tick = null;
+
+function hoy(){const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()}
+function racha(){const h = hoy(); if (S.dia === h) return; const ay = new Date(); ay.setDate(ay.getDate() - 1); const a = ay.getFullYear() + '-' + (ay.getMonth() + 1) + '-' + ay.getDate(); S.racha = S.dia === a ? S.racha + 1 : 1; S.dia = h; save()}
+function save(){S.ts = Date.now(); LS.set('s', S); nube.programa()}
+/* ===== Memoria: este dispositivo (localStorage) + tu cuenta (db) + copia JSON ===== */
+function fechaNum(d){if (!d) return 0; const [y, m, dd] = d.split('-').map(Number); return y * 10000 + m * 100 + dd}
+function mezcla(a, b){
+  const r = {...a};
+  r.xp = Math.max(a.xp || 0, b.xp || 0); r.rayo = Math.max(a.rayo || 0, b.rayo || 0);
+  if (fechaNum(b.dia) > fechaNum(a.dia) || (b.dia === a.dia && (b.racha || 0) > (a.racha || 0))) {r.dia = b.dia; r.racha = b.racha}
+  r.vistas = {...(a.vistas || {})}; for (const k in (b.vistas || {})) r.vistas[k] = Math.max(r.vistas[k] || 0, b.vistas[k]);
+  r.aciertos = {...(a.aciertos || {}), ...(b.aciertos || {})};
+  r.niveles = JSON.parse(JSON.stringify(a.niveles || {})); for (const tk in (b.niveles || {})) {r.niveles[tk] = r.niveles[tk] || {}; for (const k in b.niveles[tk]) if (b.niveles[tk][k]) r.niveles[tk][k] = true}
+  const ex = [...(a.examenes || []), ...(b.examenes || [])], vis = new Set();
+  r.examenes = ex.filter(e => {const k = JSON.stringify(e); if (vis.has(k)) return false; vis.add(k); return true}).slice(-50);
+  r.ts = Math.max(a.ts || 0, b.ts || 0);
+  return r;
+}
+function valido(o){return o && typeof o === 'object' && typeof o.xp === 'number' && o.vistas && o.aciertos}
+const nube = {db: null, ref: null, leido: false, t: null, estado: 'Guardado en este dispositivo',
+  programa(){if (!this.ref || !this.leido) return; clearTimeout(this.t); this.t = setTimeout(() => this.sube(), 1500)},
+  async sube(){try{await this.ref.set(JSON.parse(JSON.stringify(S))); this.pon('Guardado en tu cuenta ✓ (móvil y PC)')}catch(e){this.pon('Guardado en este dispositivo (la nube no respondió)')}},
+  async baja(){
+    if (!this.ref) return;
+    try{
+      const snap = await this.ref.get();
+      if (snap.exists) {const d = snap.data(); if (valido(d)) {Object.assign(S, mezcla(S, d)); LS.set('s', S); refresca()}}
+      if (snap.exists || !(snap.metadata && snap.metadata.fromCache)) {this.leido = true; this.sube()}
+    }catch(e){this.pon('Guardado en este dispositivo')}
+  },
+  pon(txt){this.estado = txt; const e = document.getElementById('syncst'); if (e) e.textContent = txt},
+  async inicia(){
+    try{
+      const c = window.claude; if (!c || !c.use) return;
+      const [db, us] = await Promise.all([c.use('db'), c.use('user')]);
+      if (!db || !us) return;
+      const id = await us.id(); if (!id) return;
+      this.db = db; this.ref = db.doc('data/users/' + id + '/progreso-arquitectura');
+      this.pon('Conectando con tu cuenta…'); await this.baja();
+      document.addEventListener('visibilitychange', () => {if (document.visibilityState === 'visible') this.baja()});
+    }catch(e){}
+  }};
+function refresca(){pintaTop(); const h = location.hash.slice(1); if (!h || h === 'mapa') mapa()}
+function codigo(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function deCodigo(txt){txt = txt.trim(); let o; try{o = JSON.parse(txt)}catch(e){o = JSON.parse(decodeURIComponent(escape(atob(txt))))} return o}
+async function exportar(msg){
+  const data = JSON.stringify(S, null, 2), filename = 'progreso-arquitectura-' + hoy() + '.json';
+  try{const c = window.claude; const dl = c && c.use ? await c.use('downloads') : null; if (dl) {await dl.save({filename, data}); msg('Archivo guardado ✓'); return}}catch(e){}
+  try{const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'application/json'})); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); msg('Archivo descargado ✓')}catch(e){msg('No se pudo descargar: usa “Copiar código”')}
+}
+function importar(o, msg){if (!valido(o)) {msg('Ese archivo no parece una copia del curso'); return} Object.assign(S, mezcla(S, o)); save(); msg('Progreso recuperado ✓'); confeti(40); setTimeout(mapa, 600)}
+function nivel(){let i = 0; while (i < NIV.length - 1 && S.xp >= NIV[i + 1][0]) i++; const ini = NIV[i][0], fin = NIV[i + 1] ? NIV[i + 1][0] : ini + 1000; return {n: i + 1, nom: NIV[i][1], pct: Math.min(100, 100 * (S.xp - ini) / (fin - ini)), falta: fin - S.xp, sig: NIV[i + 1] && NIV[i + 1][1]}}
+function sumaXP(n){const antes = nivel().n; S.xp += n; save(); pintaTop(); const d = nivel(); if (d.n > antes) {flash('¡Nivel ' + d.n + '!'); confeti(60)}}
+function progTema(t){const qd = qsDe(t), qs = qd.length; const a = qd.filter(q => S.aciertos[q.id]).length; const v = S.vistas[t.id] || 0; return Math.round(100 * Math.min(1, (a / qs) * .7 + Math.min(1, v / cartasTema(t).filter(c => c.tipo !== 'q').length) * .3))}
+
+function flash(txt){const c = $('#combo'); c.textContent = txt; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go')}
+function confeti(n){if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < n; i++) {const d = document.createElement('i'); d.className = 'conf'; d.style.background = COL[i % COL.length]; document.body.appendChild(d);
+  const x = (Math.random() - .5) * innerWidth * 1.1, y = -Math.random() * innerHeight * .5 - 60, r = Math.random() * 720;
+  d.animate([{transform: 'translate(0,0) rotate(0)', opacity: 1}, {transform: `translate(${x}px,${y}px) rotate(${r}deg)`, opacity: 1, offset: .45}, {transform: `translate(${x * 1.2}px,${innerHeight * .7}px) rotate(${r * 2}deg)`, opacity: 0}], {duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)'}).onfinish = () => d.remove()}}
+function vibra(ms){try{navigator.vibrate && navigator.vibrate(ms)}catch(e){}}
+
+function pintaTop(extra){
+  const d = nivel();
+  const top = $('.top'); if (!top) return;
+  top.innerHTML = `${location.hash && location.hash !== '#mapa' ? '<button class="back" id="back" aria-label="Volver al mapa">‹</button>' : ''}
+    <span class="pill" title="Racha de días"><span class="flame"></span>${S.racha}</span>
+    <div class="xpbar" title="${S.xp} XP · nivel ${d.n}"><b style="width:${d.pct}%"></b></div>
+    ${extra || `<span class="pill" title="Puntos de experiencia"><span class="gem"></span>${S.xp}</span>`}`;
+  const b = $('#back'); if (b) b.onclick = () => {location.hash = 'mapa'};
+}
+
+function cerrar(){clearInterval(tick); if (obs) obs.disconnect(); juego = null}
+
+/* ================= MAPA ================= */
+function mapa(){
+  cerrar();
+  const d = nivel();
+  $('#app').innerHTML = `<div class="top"></div><div class="scroller"><div class="home">
+    <div class="hello"><h1>¡Vamos allá!</h1><p>${S.xp ? 'Sigue donde lo dejaste. Unas tarjetas y a dormir.' : 'Desliza tarjetas, gana puntos y sube de nivel.'}</p></div>
+    <div class="lvl"><span class="badge">${d.n}</span><span>${esc(d.nom)}<br><small style="color:var(--mute)">${d.sig ? `${d.falta} XP para ${esc(d.sig)}` : 'Nivel máximo'}</small></span></div>
+    <div class="games">
+      <button class="game" style="background:#ff3d7f" data-g="carnet"><h3>Examen carnet</h3><small>30 preguntas · 3 vidas</small></button>
+      <button class="game" style="background:#2f6bff" data-g="rayo"><h3>Rayo 60 s</h3><small>${S.rayo ? 'Récord: ' + S.rayo : 'Contrarreloj'}</small></button>
+      <button class="game" style="background:#7a3cff;grid-column:1/-1;min-height:96px" data-g="repaso"><h3>Test de todo el glosario</h3><small>${(() => {const R = LS.get('rep', null); return R && R.cola && R.cola.length ? 'Sigue: quedan ' + R.cola.length : 'Todas las palabras mezcladas · las falladas vuelven'})()}</small></button>
+    </div>
+    <div class="path">${TODOS.map(t => {const c = t.color || COL[t.n - 1], p = progTema(t); return `<a class="node" href="#${t.id}"><span class="ring" style="background:conic-gradient(${c} ${p}%, var(--line) 0)"><span style="background:${c};${DARKTXT(c) ? 'color:#22163b' : ''}">${t.n}</span></span><span><b>${esc(t.titulo)}</b><small>${p}% · ${esc(t.tiempo)}</small><br><span class="chip" style="background:${t.peso === 'Crítico' ? '#ff3b5c' : t.peso === 'Deseable' ? '#8a7fa3' : '#00a6c7'}">${esc(t.peso)}</span></span></a>`}).join('')}</div>
+    <div class="sync"><h3>💾 Tu progreso</h3><p class="st" id="syncst">${esc(nube.estado)}</p>
+      <div class="row"><button id="exp">Guardar copia (JSON)</button><label class="b2">Cargar copia<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="b3" id="cod">Copiar código</button></div>
+      <textarea id="pega" placeholder="…o pega aquí un código de progreso y pulsa fuera"></textarea><div class="msg" id="syncmsg"></div></div>
+  </div></div>`;
+  pintaTop();
+  const msg = txt => {$('#syncmsg').textContent = txt};
+  $('#exp').onclick = () => exportar(msg);
+  $('#imp').onchange = e => {const f = e.target.files[0]; if (!f) return; f.text().then(x => {try{importar(JSON.parse(x), msg)}catch(er){msg('No se pudo leer el archivo')}})};
+  $('#cod').onclick = async () => {const c = codigo(); try{await navigator.clipboard.writeText(c); msg('Código copiado ✓ Pégalo en otro dispositivo')}catch(e){$('#pega').value = c; $('#pega').select(); msg('Cópialo desde el cuadro de abajo')}};
+  $('#pega').onchange = e => {const v = e.target.value; if (!v.trim() || v.trim() === codigo()) return; try{importar(deCodigo(v), msg)}catch(er){msg('Ese código no es válido')}};
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {location.hash = b.dataset.g});
+}
+
+/* ================= TARJETAS DE UN TEMA ================= */
+function cartasTema(t){
+  const c = [];
+  c.push({tipo: 'portada'});
+  c.push({tipo: 'frase'});
+  t.flujo.forEach((f, i) => c.push({tipo: 'paso', f, i}));
+  if (t.n) PANTALLAS.filter(p => p.t === t.n).forEach(p => c.push({tipo: 'pant', p}));
+  t.sipasa.forEach(s => c.push({tipo: 'averia', s}));
+  for (let i = 0; i < t.comandos.length; i += 2) c.push({tipo: 'cmd', cs: t.comandos.slice(i, i + 2)});
+  t.trucos.forEach(x => c.push({tipo: 'truco', x}));
+  if (t.parte) GLOSARIO.filter(g => g.parte === t.parte).forEach(g => c.push({tipo: 'glos', g}));
+  // intercalar preguntas: una cada 3 tarjetas de contenido
+  const qs = shuffle(qsDe(t));
+  const out = []; let k = 0;
+  c.forEach((x, i) => {out.push(x); if (i >= 2 && (i - 2) % 3 === 2 && k < qs.length) out.push({tipo: 'q', q: qs[k++]})});
+  while (!t.parte && k < qs.length) out.push({tipo: 'q', q: qs[k++]});
+  out.push({tipo: 'fin'});
+  return out;
+}
+
+function tarjeta(t, c, idx, col){
+  const dk = DARKTXT(col), txt = dk ? '#22163b' : '#fff';
+  const base = (inner, extra = '') => `<section class="card ${dk ? 'dark-t' : ''} ${extra}" data-i="${idx}" style="background:${col};color:${txt}">${inner}</section>`;
+  const blobs = `<span class="blob" style="width:220px;height:220px;right:-70px;bottom:-60px;background:rgba(255,255,255,.16)"></span><span class="blob" style="width:90px;height:90px;left:-30px;top:18%;background:rgba(0,0,0,.08)"></span>`;
+  switch (c.tipo) {
+    case 'portada': return base(`${blobs}<span class="big">${t.n}</span><div class="in"><span class="k">TEMA ${t.n} · ${esc(t.tiempo)} · ${esc(t.peso)}</span><h2>${esc(t.titulo)}</h2><p>${cartasTema(t).length} tarjetas. Desliza hacia arriba. Cada pregunta acertada suma puntos y combos.</p></div><div class="hint"><i></i>Desliza</div>`);
+    case 'frase': return base(`${blobs}<div class="in"><span class="k">LA IDEA EN UNA FRASE</span><h2 style="font-size:clamp(26px,7vw,36px);line-height:1.15">${esc(t.frase)}</h2></div>`);
+    case 'paso': return base(`${blobs}<span class="big">${c.i + 1}</span><div class="in"><span class="k">CÓMO FUNCIONA · PASO ${c.i + 1} DE ${t.flujo.length}</span><h2>${esc(c.f.t)}</h2><p>${esc(c.f.d)}</p>
+      <div style="display:flex;gap:6px;margin-top:22px">${t.flujo.map((_, j) => `<span style="flex:1;height:8px;border-radius:9px;background:${j <= c.i ? txt : 'rgba(255,255,255,.3)'}"></span>`).join('')}</div></div>`);
+    case 'averia': return base(`${blobs}<div class="in"><span class="k">CASO REAL · ¿QUÉ HARÍAS?</span><h2 style="font-size:clamp(28px,8vw,40px)">${esc(c.s.s)}</h2>
+      <p style="opacity:.9">Piénsalo 5 segundos…</p><button class="reveal" data-rev>Ver la respuesta</button>
+      <div hidden data-sol><ol class="list">${c.s.m.map(m => `<li>${esc(m)}</li>`).join('')}</ol><p style="margin-top:10px;font-size:16px">${esc(c.s.c)}</p></div></div>`);
+    case 'cmd': return base(`${blobs}<div class="in"><span class="k">${t.n === 10 ? 'TUS HISTORIAS' : 'ASÍ SUENA UN ARQUITECTO'}</span>${c.cs.map(x => `<h3 style="margin-top:14px;line-height:1.2">${esc(x.c)}</h3><p style="font-size:17px">${esc(x.q)}</p>`).join('')}</div>`);
+    case 'glos': return base(`${blobs}<div class="in"><span class="k">${esc(c.g.cat.toUpperCase())} · PALABRA CLAVE</span><h2>${esc(c.g.t)}</h2><p>${esc(c.g.d)}</p><p class="ejg"><b>Ejemplo:</b> ${esc(c.g.ej)}</p>${c.g.tema ? `<p style="font-size:15px;opacity:.85;margin-top:12px">Sale en el tema ${c.g.tema}</p>` : ''}</div>`);
+    case 'pant': return base(`<div class="in"><span class="k">ESQUEMA SEÑALADO · TOCA LOS NÚMEROS</span><h2 style="font-size:clamp(24px,6.5vw,32px);line-height:1.15;margin-bottom:10px">${esc(c.p.titulo)}</h2>${pantallaHTML(c.p)}</div>`, 'pant');
+    case 'truco': return base(`${blobs}<div class="in"><span class="k">TRUCO PRO</span><h2 style="font-size:clamp(26px,7vw,36px);line-height:1.15">${esc(c.x)}</h2></div>`);
+    case 'q': return `<section class="card quizc" data-i="${idx}">${preguntaHTML(c.q, idx)}</section>`;
+    case 'fin': {const pr = S.niveles[t.id] || {}; const sig = TEMAS[t.n];
+      return base(`<div class="in"><span class="k">TEMA ${t.n} COMPLETADO</span><h2>¡Hecho!</h2><p>Marca lo que ya dominas. Para entrar en el equipo, apunta al nivel Senior.</p>
+      <div class="lvls chk">${t.niveles.map((n, a) => `<div><b>${esc(n.n)}</b>${n.p.map((x, b) => {const k = a + '-' + b; return `<label><input type="checkbox" id="nv-${t.id}-${k}" data-nv="${k}" ${pr[k] ? 'checked' : ''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('')}</div>
+      <div style="margin-top:16px">${sig ? `<a class="btn" href="#${sig.id}">Tema ${sig.n} →</a>` : ''}<a class="btn" href="#mapa">Mapa</a></div></div>`, 'fin')}
+  }
+}
+
+function preguntaHTML(q, idx, extra = ''){
+  const ord = shuffle([0, 1, 2, 3]);
+  return `<div class="in">${extra}<span class="k">PREGUNTA · ${q.t ? 'TEMA ' + q.t : 'GLOSARIO'}</span><div class="qtxt">${esc(q.q)}</div>
+    <div class="opts" data-q="${q.id}">${ord.map((o, k) => `<button class="opt" data-o="${o}" style="background:${OPTC[k]}">${esc(q.o[o])}</button>`).join('')}</div><div data-fb></div></div>`;
+}
+
+function responder(box, onRes){
+  box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (box.dataset.done) return; box.dataset.done = 1;
+    const q = PQ[box.dataset.q], ok = b.dataset.o === '0';
+    box.querySelectorAll('.opt').forEach(x => {if (x.dataset.o === '0') x.classList.add('ok'); else if (x === b) x.classList.add('ko'); else x.classList.add('dim')});
+    const fb = box.parentElement.querySelector('[data-fb]');
+    if (ok) {combo++; const pts = 10 * Math.min(combo, 5); fb.innerHTML = `<div class="fb ok"><b>¡Bien! +${pts} XP${combo > 1 ? ' · combo x' + Math.min(combo, 5) : ''}</b>${esc(q.e)}</div>`; sumaXP(pts); S.aciertos[q.id] = 1; save(); confeti(combo > 2 ? 40 : 22); if (combo > 1) flash('x' + Math.min(combo, 5)); vibra(30)}
+    else {combo = 0; fb.innerHTML = `<div class="fb ko"><b>Casi. La buena era la verde.</b>${esc(q.e)}</div>`; vibra([60, 40, 60])}
+    onRes && onRes(ok);
+  });
+}
+
+function tema(t){
+  cerrar(); combo = 0; racha();
+  const col = t.color || COL[t.n - 1];
+  const cs = cartasTema(t);
+  $('#app').innerHTML = `<div class="top"></div><div class="feed" id="feed">${cs.map((c, i) => tarjeta(t, c, i, i % 2 && c.tipo !== 'portada' ? shade(col, i) : col)).join('')}</div>`;
+  pintaTop();
+  const feed = $('#feed');
+  feed.querySelectorAll('.opts').forEach(b => responder(b));
+  feed.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => {b.hidden = true; b.nextElementSibling.hidden = false; sumaXP(2)});
+  feed.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {try{await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '¡Copiado!'}catch(e){b.textContent = 'Mantén pulsado'} setTimeout(() => b.textContent = 'Copiar', 1400)});
+  feed.querySelectorAll('[data-nv]').forEach(i => i.onchange = () => {(S.niveles[t.id] = S.niveles[t.id] || {})[i.dataset.nv] = i.checked; save()});
+  const vistas = new Set();
+  obs = new IntersectionObserver(es => es.forEach(e => {if (e.isIntersecting) {const i = +e.target.dataset.i; if (!vistas.has(i)) {vistas.add(i); if (cs[i].tipo !== 'q') {S.vistas[t.id] = Math.max(S.vistas[t.id] || 0, vistas.size); sumaXP(1)} if (cs[i].tipo === 'fin') confeti(70)}}}), {root: feed, threshold: .6});
+  feed.querySelectorAll('.card').forEach(c => obs.observe(c));
+}
+function shade(hex, i){const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255; const f = .86; return `rgb(${Math.round(r * f)},${Math.round(g * f)},${Math.round(b * f)})`}
+
+/* ================= EXAMEN CARNET (3 vidas) ================= */
+function carnet(){
+  cerrar(); combo = 0; racha();
+  const PB = P.filter(p => p.t), porTema = {}; shuffle(PB).forEach(p => (porTema[p.t] = porTema[p.t] || []).push(p));
+  let sel = Object.values(porTema).map(a => a[0]); sel = shuffle(sel.concat(shuffle(PB.filter(p => !sel.includes(p))).slice(0, 25 - sel.length)).concat(shuffle(P.filter(p => !p.t)).slice(0, 5)));
+  juego = {qs: sel, i: 0, fallos: [], vidas: 3, ok: 0, t0: Date.now(), lim: 30 * 60000};
+  $('#app').innerHTML = `<div class="top"></div><div class="scroller" id="stage"></div>`;
+  siguienteCarnet();
+  tick = setInterval(() => {const r = juego.lim - (Date.now() - juego.t0); const el = $('#tm'); if (el) el.style.width = Math.max(0, 100 * r / juego.lim) + '%'; if (r <= 0) finCarnet(true)}, 1000);
+}
+function vidasHTML(){return `<span class="pill">${[0, 1, 2].map(i => `<span class="heart ${i < juego.vidas ? '' : 'off'}"></span>`).join('')}</span>`}
+function siguienteCarnet(){
+  pintaTop(vidasHTML());
+  const q = juego.qs[juego.i];
+  const st = $('#stage');
+  st.innerHTML = `<section class="card quizc" style="min-height:100%;height:auto">${preguntaHTML(q, 0, `<div class="timer"><b id="tm" style="width:${100 * (juego.lim - (Date.now() - juego.t0)) / juego.lim}%"></b></div><span class="k">${juego.i + 1} / ${juego.qs.length} · ${juego.ok} aciertos</span><br>`)}</section>`;
+  responder(st.querySelector('.opts'), ok => {
+    if (ok) juego.ok++; else {juego.fallos.push(q); juego.vidas--; pintaTop(vidasHTML())}
+    const fb = st.querySelector('[data-fb]');
+    const fin = juego.fallos.length > 3 || juego.i === juego.qs.length - 1;
+    fb.insertAdjacentHTML('beforeend', `<div style="text-align:center;margin-top:14px"><button class="btn" id="nx" style="background:${fin ? '#ff3d7f' : '#2f6bff'};color:#fff">${fin ? 'Ver resultado' : 'Siguiente'}</button></div>`);
+    $('#nx').onclick = () => {if (fin) finCarnet(); else {juego.i++; siguienteCarnet(); st.scrollTop = 0}};
+    $('#nx').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+function finCarnet(tiempo){
+  clearInterval(tick);
+  const apto = juego.fallos.length <= 3 && !tiempo && juego.i === juego.qs.length - 1;
+  S.examenes.push({f: juego.fallos.length, ok: juego.ok, apto, fecha: hoy()}); S.examenes = S.examenes.slice(-50);
+  if (apto) sumaXP(150); else save();
+  let seg = 0; for (let k = S.examenes.length - 1; k >= 0 && S.examenes[k].apto; k--) seg++;
+  pintaTop();
+  $('#stage').innerHTML = `<section class="card res" style="min-height:100%;height:auto;background:${apto ? '#00b37e' : '#ff3d7f'};color:#fff"><div class="in">
+    <span class="k">EXAMEN TIPO CARNET</span><h2>${apto ? 'APTO' : 'NO APTO'}</h2>
+    <p style="margin:0 auto">${apto ? '+150 XP. ¡Ya hablas como una arquitecta!' : tiempo ? 'Se acabó el tiempo.' : juego.fallos.length > 3 ? 'Te quedaste sin vidas. Repasa y vuelve a por él.' : ''}</p>
+    <div class="stat"><div><b>${juego.ok}</b>aciertos</div><div><b>${juego.fallos.length}</b>fallos</div><div><b>${seg}</b>aptos seguidos</div></div>
+    ${juego.fallos.length ? `<div class="fails">${juego.fallos.map(q => `<div>${esc(q.q)}<br><span style="opacity:.9">Correcta: ${esc(q.o[0])}</span><br><a href="#tema-${q.t}" style="color:#fff">Repasar tema ${q.t}</a></div>`).join('')}</div>` : ''}
+    <div style="margin-top:12px"><button class="btn" id="otra">Otro examen</button><a class="btn" href="#mapa">Mapa</a></div></div></section>`;
+  $('#otra').onclick = carnet;
+  if (apto) confeti(120);
+}
+
+/* ================= TEST DE TODO EL GLOSARIO ================= */
+function nuevoRep(p){const qs = P.filter(q => !q.t && (!p || q.p === p)); return {p, cola: shuffle(qs.map(q => q.id)), total: qs.length, primera: 0, fall: {}}}
+function repasoIntro(){
+  cerrar(); combo = 0; racha();
+  const R = LS.get('rep', null), n = p => P.filter(q => !q.t && (!p || q.p === p)).length;
+  $('#app').innerHTML = `<div class="top"></div><div class="scroller" id="stage"><section class="card res" style="min-height:100%;height:auto;background:#7a3cff;color:#fff"><div class="in">
+    <span class="k">TEST DE TODO EL GLOSARIO</span><h2>Todas las palabras, mezcladas</h2><p style="margin:0 auto 14px">Si fallas una, vuelve a salir más adelante, mezclada con las demás, hasta que la aciertes. Se guarda solo: puedes dejarlo a medias.</p>
+    ${R && R.cola && R.cola.length ? `<button class="btn" data-rp="seguir" style="display:block;width:100%;margin-bottom:10px">Seguir donde lo dejé · quedan ${R.cola.length}</button>` : ''}
+    <button class="btn" data-rp="1" style="display:block;width:100%;margin-bottom:10px">Parte 1 · lo básico (${n(1)})</button>
+    <button class="btn" data-rp="2" style="display:block;width:100%;margin-bottom:10px">Parte 2 · lo avanzado (${n(2)})</button>
+    <button class="btn" data-rp="0" style="display:block;width:100%;margin-bottom:10px">Todo junto (${n(0)})</button>
+    <a class="btn" href="#mapa">Mapa</a></div></section></div>`;
+  pintaTop();
+  document.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => {let r = b.dataset.rp === 'seguir' ? R : nuevoRep(+b.dataset.rp); r.cola = r.cola.filter(id => PQ[id]); repaso(r)});
+}
+function repaso(R){
+  juego = R; LS.set('rep', R);
+  const st = $('#stage');
+  if (!R.cola.length) {
+    const peores = Object.entries(R.fall).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    LS.set('rep', null); pintaTop(); sumaXP(80); confeti(140);
+    st.innerHTML = `<section class="card res" style="min-height:100%;height:auto;background:#00b37e;color:#fff"><div class="in"><span class="k">TEST DE TODO EL GLOSARIO</span><h2>¡Todas acertadas!</h2>
+      <div class="stat"><div><b>${R.primera}</b>a la primera</div><div><b>${R.total}</b>palabras</div><div><b>+80</b>XP</div></div>
+      ${peores.length ? `<p style="margin:10px auto">Las que más te costaron: ${peores.map(([id, k]) => esc((GLOSARIO.find(g => 'g-' + g.id === id) || {t: id}).t) + ' (' + k + ')').join(' · ')}</p>` : '<p>Ni un fallo. ¡Crack!</p>'}
+      <div style="margin-top:12px"><button class="btn" id="otra">Otra vez</button><a class="btn" href="#mapa">Mapa</a></div></div></section>`;
+    $('#otra').onclick = repasoIntro; return}
+  const q = PQ[R.cola[0]], pend = new Set(R.cola), hechas = R.total - pend.size, porRep = [...pend].filter(id => R.fall[id]).length;
+  pintaTop(`<span class="pill">Quedan ${pend.size}</span>`);
+  st.innerHTML = `<section class="card quizc" style="min-height:100%;height:auto">${preguntaHTML(q, 0, `<div class="timer"><b style="width:${100 * hechas / R.total}%;background:#7a3cff"></b></div><span class="k">${hechas} de ${R.total} acertadas${porRep ? ' · ' + porRep + ' falladas por repetir' : ''}${R.fall[q.id] ? ' · OTRA VEZ ESTA' : ''}</span><br>`)}</section>`;
+  responder(st.querySelector('.opts'), ok => {
+    R.cola.shift();
+    if (ok) {if (!R.fall[q.id]) R.primera++}
+    else {R.fall[q.id] = (R.fall[q.id] || 0) + 1; const pos = Math.min(R.cola.length, 3 + Math.floor(Math.random() * Math.max(1, R.cola.length - 2))); R.cola.splice(pos, 0, q.id)}
+    LS.set('rep', R);
+    const fb = st.querySelector('[data-fb]');
+    fb.insertAdjacentHTML('beforeend', `${ok ? '' : '<p style="font-weight:800;margin:10px 0 0">Te la volveré a preguntar más adelante.</p>'}<div style="text-align:center;margin-top:14px"><button class="btn" id="nx" style="background:#7a3cff;color:#fff">Siguiente</button></div>`);
+    $('#nx').onclick = () => {repaso(R); st.scrollTop = 0};
+    $('#nx').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  });
+}
+
+/* ================= RAYO 60 s ================= */
+function rayo(){
+  cerrar(); combo = 0; racha();
+  juego = {qs: shuffle(P), i: 0, pts: 0, t0: Date.now(), lim: 60000};
+  $('#app').innerHTML = `<div class="top"></div><div class="scroller" id="stage"></div>`;
+  sigRayo();
+  tick = setInterval(() => {const r = juego.lim - (Date.now() - juego.t0); const el = $('#tm'); if (el) {el.style.width = Math.max(0, 100 * r / juego.lim) + '%'; el.style.background = r < 15000 ? 'var(--ko)' : 'var(--ok)'} const s = $('#sg'); if (s) s.textContent = Math.ceil(Math.max(0, r) / 1000) + ' s'; if (r <= 0) finRayo()}, 250);
+}
+function sigRayo(){
+  pintaTop(`<span class="pill"><span class="gem"></span>${juego.pts}</span>`);
+  const q = juego.qs[juego.i % juego.qs.length];
+  const st = $('#stage');
+  st.innerHTML = `<section class="card quizc" style="min-height:100%;height:auto">${preguntaHTML(q, 0, `<div class="timer"><b id="tm"></b></div><span class="k" id="sg"></span> <span class="k">· ${juego.pts} puntos · récord ${S.rayo}</span>`)}</section>`;
+  responder(st.querySelector('.opts'), ok => {if (ok) juego.pts += Math.min(combo, 5); juego.i++; setTimeout(() => {if (juego) sigRayo()}, ok ? 450 : 1300)});
+}
+function finRayo(){
+  clearInterval(tick);
+  const rec = juego.pts > S.rayo; if (rec) S.rayo = juego.pts; save(); sumaXP(juego.pts * 2);
+  const pts = juego.pts; juego = null;
+  $('#stage').innerHTML = `<section class="card res" style="min-height:100%;height:auto;background:#2f6bff;color:#fff"><div class="in"><span class="k">RAYO 60 SEGUNDOS</span><h2>${pts}</h2>
+    <p style="margin:0 auto">${rec ? '¡Nuevo récord!' : 'Récord: ' + S.rayo + '. ¡A por él!'} · +${pts * 2} XP</p>
+    <div style="margin-top:18px"><button class="btn" id="otra">Otra vez</button><a class="btn" href="#mapa">Mapa</a></div></div></section>`;
+  $('#otra').onclick = rayo; if (rec && pts) confeti(100);
+}
+
+/* ================= RUTAS ================= */
+function ruta(){
+  const h = location.hash.slice(1);
+  const t = TODOS.find(x => x.id === h);
+  if (t) tema(t); else if (h === 'carnet') carnet(); else if (h === 'rayo') rayo(); else if (h === 'repaso') repasoIntro(); else mapa();
+}
+addEventListener('hashchange', ruta);
+siglasEn(document.getElementById('app'), '.top');
+racha();
+ruta();
+nube.inicia();
+}
+</script>
+</body>
+</html>

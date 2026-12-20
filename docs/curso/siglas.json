@@ -1,0 +1,358 @@
+{
+ "ACID": [
+  "atomicidad, consistencia, aislamiento y durabilidad",
+  "Atomicity, Consistency, Isolation, Durability"
+ ],
+ "ACL": [
+  "capa anticorrupción (en DDD) o lista de control de acceso",
+  "Anti-Corruption Layer / Access Control List"
+ ],
+ "ADR": [
+  "registro de decisión de arquitectura",
+  "Architecture Decision Record"
+ ],
+ "ALB": [
+  "balanceador de carga de aplicación",
+  "Application Load Balancer"
+ ],
+ "AMQP": [
+  "protocolo de mensajería (RabbitMQ)",
+  "Advanced Message Queuing Protocol"
+ ],
+ "API": [
+  "interfaz para que los programas hablen entre sí",
+  "Application Programming Interface"
+ ],
+ "ASG": [
+  "grupo de autoescalado",
+  "Auto Scaling Group"
+ ],
+ "AWS": [
+  "la nube de Amazon",
+  "Amazon Web Services"
+ ],
+ "AZ": [
+  "zona de disponibilidad",
+  "Availability Zone"
+ ],
+ "BASE": [
+  "disponible, estado blando, consistencia eventual",
+  "Basically Available, Soft state, Eventual consistency"
+ ],
+ "BD": [
+  "base de datos",
+  "Database"
+ ],
+ "BFF": [
+  "backend a medida para cada frontend",
+  "Backend for Frontend"
+ ],
+ "CAP": [
+  "consistencia, disponibilidad, tolerancia a particiones",
+  "Consistency, Availability, Partition tolerance"
+ ],
+ "CDC": [
+  "captura de cambios de datos",
+  "Change Data Capture"
+ ],
+ "CDN": [
+  "red de distribución de contenidos",
+  "Content Delivery Network"
+ ],
+ "CI": [
+  "integración continua",
+  "Continuous Integration"
+ ],
+ "CPU": [
+  "procesador",
+  "Central Processing Unit"
+ ],
+ "CQRS": [
+  "separar escritura y lectura",
+  "Command Query Responsibility Segregation"
+ ],
+ "CRM": [
+  "software de gestión de clientes",
+  "Customer Relationship Management"
+ ],
+ "CRUD": [
+  "crear, leer, actualizar, borrar",
+  "Create, Read, Update, Delete"
+ ],
+ "CTO": [
+  "director de tecnología",
+  "Chief Technology Officer"
+ ],
+ "DDD": [
+  "diseño guiado por el dominio",
+  "Domain-Driven Design"
+ ],
+ "DLQ": [
+  "cola de mensajes fallidos",
+  "Dead Letter Queue"
+ ],
+ "DR": [
+  "recuperación ante desastres",
+  "Disaster Recovery"
+ ],
+ "DRY": [
+  "no te repitas",
+  "Don't Repeat Yourself"
+ ],
+ "EC2": [
+  "máquinas virtuales de AWS",
+  "Elastic Compute Cloud"
+ ],
+ "ECS": [
+  "servicio de contenedores de AWS",
+  "Elastic Container Service"
+ ],
+ "EDA": [
+  "arquitectura orientada a eventos",
+  "Event-Driven Architecture"
+ ],
+ "EKS": [
+  "Kubernetes gestionado de AWS",
+  "Elastic Kubernetes Service"
+ ],
+ "ELT": [
+  "extraer, cargar, transformar",
+  "Extract, Load, Transform"
+ ],
+ "ER": [
+  "entidad-relación",
+  "Entity-Relationship"
+ ],
+ "ERP": [
+  "software de gestión empresarial",
+  "Enterprise Resource Planning"
+ ],
+ "ESB": [
+  "bus de servicios empresarial",
+  "Enterprise Service Bus"
+ ],
+ "ETL": [
+  "extraer, transformar, cargar",
+  "Extract, Transform, Load"
+ ],
+ "HA": [
+  "alta disponibilidad",
+  "High Availability"
+ ],
+ "HTTP": [
+  "protocolo de la web",
+  "HyperText Transfer Protocol"
+ ],
+ "HTTPS": [
+  "HTTP cifrado con TLS",
+  "HTTP Secure"
+ ],
+ "IAM": [
+  "gestión de identidades y permisos",
+  "Identity and Access Management"
+ ],
+ "IaC": [
+  "infraestructura como código",
+  "Infrastructure as Code"
+ ],
+ "IaaS": [
+  "infraestructura como servicio",
+  "Infrastructure as a Service"
+ ],
+ "IdP": [
+  "proveedor de identidad",
+  "Identity Provider"
+ ],
+ "JSON": [
+  "formato de datos en texto",
+  "JavaScript Object Notation"
+ ],
+ "JWT": [
+  "token web en JSON firmado",
+  "JSON Web Token"
+ ],
+ "KISS": [
+  "mantenlo simple",
+  "Keep It Simple, Stupid"
+ ],
+ "KMS": [
+  "servicio de claves de cifrado",
+  "Key Management Service"
+ ],
+ "MFA": [
+  "autenticación en varios pasos",
+  "Multi-Factor Authentication"
+ ],
+ "MVP": [
+  "producto mínimo viable",
+  "Minimum Viable Product"
+ ],
+ "NAT": [
+  "traducción de direcciones de red",
+  "Network Address Translation"
+ ],
+ "OIDC": [
+  "identidad sobre OAuth 2.0",
+  "OpenID Connect"
+ ],
+ "OLAP": [
+  "procesado analítico",
+  "Online Analytical Processing"
+ ],
+ "OLTP": [
+  "procesado de transacciones",
+  "Online Transaction Processing"
+ ],
+ "OTel": [
+  "OpenTelemetry",
+  "OpenTelemetry"
+ ],
+ "OWASP": [
+  "fundación de seguridad web",
+  "Open Worldwide Application Security Project"
+ ],
+ "PCI": [
+  "norma de seguridad de pagos con tarjeta",
+  "Payment Card Industry (PCI DSS)"
+ ],
+ "PKCE": [
+  "protección del flujo OAuth en apps públicas",
+  "Proof Key for Code Exchange"
+ ],
+ "PR": [
+  "petición de cambios en git",
+  "Pull Request"
+ ],
+ "PaaS": [
+  "plataforma como servicio",
+  "Platform as a Service"
+ ],
+ "PoC": [
+  "prueba de concepto",
+  "Proof of Concept"
+ ],
+ "RDS": [
+  "bases de datos relacionales gestionadas de AWS",
+  "Relational Database Service"
+ ],
+ "REST": [
+  "estilo de API sobre HTTP",
+  "Representational State Transfer"
+ ],
+ "RFC": [
+  "documento de propuesta",
+  "Request for Comments"
+ ],
+ "RGPD": [
+  "reglamento europeo de protección de datos",
+  "GDPR, General Data Protection Regulation"
+ ],
+ "RPO": [
+  "datos máximos que puedes perder",
+  "Recovery Point Objective"
+ ],
+ "RTO": [
+  "tiempo máximo de recuperación",
+  "Recovery Time Objective"
+ ],
+ "S3": [
+  "almacenamiento de objetos de AWS",
+  "Simple Storage Service"
+ ],
+ "SCP": [
+  "política de control de servicios",
+  "Service Control Policy"
+ ],
+ "SDK": [
+  "kit de desarrollo",
+  "Software Development Kit"
+ ],
+ "SLA": [
+  "acuerdo de nivel de servicio",
+  "Service Level Agreement"
+ ],
+ "SLI": [
+  "indicador de nivel de servicio",
+  "Service Level Indicator"
+ ],
+ "SLO": [
+  "objetivo de nivel de servicio",
+  "Service Level Objective"
+ ],
+ "SNS": [
+  "notificaciones pub/sub de AWS",
+  "Simple Notification Service"
+ ],
+ "SOA": [
+  "arquitectura orientada a servicios",
+  "Service-Oriented Architecture"
+ ],
+ "SOLID": [
+  "5 principios de diseño",
+  "SRP, OCP, LSP, ISP, DIP"
+ ],
+ "SPA": [
+  "aplicación web de una sola página",
+  "Single-Page Application"
+ ],
+ "SPOF": [
+  "punto único de fallo",
+  "Single Point of Failure"
+ ],
+ "SQL": [
+  "lenguaje de consultas de bases de datos",
+  "Structured Query Language"
+ ],
+ "SQS": [
+  "colas de mensajes de AWS",
+  "Simple Queue Service"
+ ],
+ "SSO": [
+  "inicio de sesión único",
+  "Single Sign-On"
+ ],
+ "STAR": [
+  "situación, tarea, acción, resultado",
+  "Situation, Task, Action, Result"
+ ],
+ "STRIDE": [
+  "modelo de amenazas en 6 categorías",
+  "Spoofing, Tampering, Repudiation, Info disclosure, DoS, Elevation"
+ ],
+ "SaaS": [
+  "software como servicio",
+  "Software as a Service"
+ ],
+ "TLS": [
+  "cifrado de las comunicaciones",
+  "Transport Layer Security"
+ ],
+ "TTL": [
+  "tiempo de vida de un dato en caché",
+  "Time To Live"
+ ],
+ "UE": [
+  "Unión Europea",
+  "European Union"
+ ],
+ "UML": [
+  "lenguaje unificado de modelado",
+  "Unified Modeling Language"
+ ],
+ "URL": [
+  "dirección web",
+  "Uniform Resource Locator"
+ ],
+ "VPC": [
+  "red privada virtual en la nube",
+  "Virtual Private Cloud"
+ ],
+ "WAF": [
+  "cortafuegos de aplicaciones web",
+  "Web Application Firewall"
+ ],
+ "YAGNI": [
+  "no lo vas a necesitar",
+  "You Aren't Gonna Need It"
+ ]
+}
