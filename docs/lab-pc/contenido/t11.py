@@ -1,0 +1,57 @@
+# Tema 11. Travel tech: arquitectura de una cadena hotelera
+T = dict(
+    lecciones=[
+        L(0, "El mapa del sector", "Hotel (PMS) → cadena (CRS) → canales: web propia (booking engine), OTAs (Booking, Expedia) vía channel manager, agencias vía GDS (Amadeus, Sabre), touroperadores y bancos de camas (Hotelbeds). Todos venden las mismas habitaciones."),
+        L(0, "ARI", "Availability, Rates, Inventory: qué hay libre, a qué precio y con qué condiciones. Es lo que se publica a todos los canales. Si llega tarde a uno, ese canal vende lo que ya no hay."),
+        L(0, "Métricas del negocio", "Ocupación (% de habitaciones vendidas), ADR (tarifa media diaria por habitación vendida), RevPAR (ingreso por habitación disponible = ocupación × ADR). Hablar estas métricas te hace sonar del sector.",
+          code="ADR 140 € × ocupación 0,85 = RevPAR 119 €"),
+        L(1, "Búsqueda vs reserva", "Búsqueda: muchísimo tráfico, tolera datos de hace segundos → caché por hotel, fechas y ocupantes. Reserva: poco tráfico, exige exactitud → descuento atómico del inventario en el CRS e idempotencia."),
+        L(1, "Mensajes OpenTravel", "Estándar XML del sector. Los verás en integraciones con channel managers y socios.",
+          code="OTA_HotelAvailRQ      buscar disponibilidad\nOTA_HotelResNotifRQ   notificar una reserva nueva\nOTA_HotelRateAmountNotifRQ   publicar tarifas\nOTA_HotelAvailNotifRQ        publicar disponibilidad"),
+        L(1, "Publicar ARI por eventos", "Cada cambio de inventario o tarifa en el CRS genera un evento (InventarioCambiado, TarifaPublicada). Un adaptador por canal lo traduce a su formato, con reintentos, DLQ y alerta si un canal acumula retraso.",
+          code="flowchart LR\n  RMS -->|tarifas| CRS\n  CRS -.->|eventos ARI| Bus[(Bus de eventos)]\n  Bus -.-> A1[Adaptador channel manager]\n  Bus -.-> A2[Adaptador GDS]\n  Bus -.-> A3[Caché de la web]"),
+        L(2, "Evitar el overbooking", "Inventario central como única verdad, descuento atómico, bloqueo temporal con caducidad mientras el cliente paga, ARI rápido a canales y un margen de seguridad configurable. Y reconciliación periódica CRS ↔ canales ↔ PMS."),
+        L(2, "Integrar el PMS", "Cada hotel puede tener un PMS distinto (Opera, propio, legado). Capa anticorrupción con un modelo de reserva canónico; colas para tolerar hoteles sin conexión; idempotencia por localizador de reserva."),
+        L(2, "Pagos y datos del huésped", "Pasarela con tokenización (no guardas tarjetas: menos alcance PCI-DSS), 3-D Secure, pagos en varias monedas. Perfil único del huésped con consentimientos RGPD, fidelización y CRM alimentados por eventos."),
+        L(3, "Modernizar el núcleo", "CRS y PMS legados se modernizan con Strangler Fig: primero la búsqueda (lectura, menos riesgo) con caché propia, luego reservas nuevas, al final la parte de tarifas. Fuera de temporada alta y con vuelta atrás."),
+        L(3, "Datos para revenue y negocio", "CDC de reservas al data lake, modelos de demanda para el RMS, cuadros de ocupación y RevPAR por hotel y canal, y calidad de datos maestros (códigos de hotel y habitación iguales en CRS, PMS y cada canal)."),
+        L(3, "Picos y campañas", "Lanzamiento de ofertas, temporada alta, apertura de reservas de un hotel nuevo: CDN, caché agresiva de búsqueda, autoescalado, rate limiting a bots y scrapers, colas para lo no urgente y pruebas de carga antes."),
+    ],
+    labs=[
+        LAB("t11-contexto", "C4 de una cadena hotelera", "Dibujar el contexto y los contenedores de la distribución hotelera.", 40, [
+            P("Dibuja el contexto: huésped, agente de viajes, recepción, web/app, CRS, PMS, channel manager, OTAs, GDS, pasarela, CRM.", 'C4Context\n  Person(h, "Huésped")\n  System(crs, "CRS de la cadena")\n  System_Ext(cm, "Channel manager")\n  System_Ext(pms, "PMS del hotel")\n  Rel(h, crs, "Reserva", "HTTPS")\n  Rel(crs, cm, "Publica ARI", "XML/HTTPS")\n  Rel(crs, pms, "Envía reservas", "Cola")'),
+            P("Dibuja los contenedores de tu parte: API de búsqueda, API de reservas, caché, BD de inventario, bus de eventos, adaptadores por canal."),
+            P("Marca qué flechas son síncronas y cuáles asíncronas."),
+            P("Escribe dónde está la consistencia fuerte y dónde se acepta eventual.", ok="Puedes explicar la distribución hotelera en 3 minutos."),
+        ]),
+        LAB("t11-overbooking", "Diseño anti-overbooking", "Resolver el problema más típico del sector.", 35, [
+            P("Escribe el UPDATE atómico de inventario y el bloqueo temporal con caducidad.", "UPDATE inventario SET libres = libres - 1\nWHERE hotel = 'PMI1' AND tipo = 'DBL' AND fecha = '2027-08-10' AND libres > 0;"),
+            P("Diseña el flujo cuando la reserva llega desde una OTA (secuencia OTA → channel manager → CRS → PMS)."),
+            P("Define qué pasa si el CRS no tiene sitio: respuesta al canal y alerta."),
+            P("Define la reconciliación nocturna entre CRS, canales y PMS.", ok="Diseño que cuentas en una entrevista de travel tech."),
+        ]),
+    ],
+    retos=[
+        R("Sistema de gestión de cada hotel: check-in, habitaciones, facturas (siglas):", [r"\bpms\b", r"property management"], "PMS"),
+        R("Sistema central de reservas de la cadena (siglas):", [r"\bcrs\b", r"central reservation"], "CRS"),
+        R("Disponibilidad, tarifas e inventario (siglas):", [r"\bari\b"], "ARI"),
+        R("Ocupación 80 % y ADR 100 €: ¿RevPAR en euros?", [r"^80( ?€| ?eur.*)?$"], "80"),
+        R("Amadeus y Sabre son… (siglas)", [r"\bgds\b", r"global distribution"], "GDS"),
+        R("Vender más habitaciones de las que hay (en inglés):", [r"over.?booking"], "overbooking"),
+    ],
+    averias=[
+        A("Expedia vende una habitación que se había agotado hace 10 minutos.", ["Ver el retraso de publicación de ARI hacia el channel manager y los errores del adaptador", "Subir los precios", "Desconectar Expedia", "Añadir más caché a la web"], 0,
+          "ARI desactualizado en un canal: mide el retraso por canal y alerta."),
+        A("En el lanzamiento de la oferta de verano la búsqueda va lentísima y el CRS al 100 %.", ["Caché de disponibilidad con TTL corto, CDN, autoescalado y rate limiting a bots", "Escalar el CRS verticalmente y rezar", "Quitar la oferta", "Desactivar la búsqueda"], 0,
+          "Look-to-book alto: las búsquedas no deben ir al núcleo."),
+        A("Un hotel pierde conexión a internet dos horas y deja de recibir reservas en su PMS.", ["Cola por hotel con reintentos e idempotencia por localizador; se entregan al volver", "Llamar al hotel por teléfono cada reserva", "Rechazar las reservas", "Guardar en un Excel"], 0,
+          "Asíncrono y reintentos: el PMS se pone al día al reconectar."),
+        A("Marketing ve 5 fichas distintas del mismo cliente fiel.", ["Datos maestros del huésped con reglas de deduplicación y perfil único", "Borrar las duplicadas a mano", "Crear una sexta", "Ignorarlo"], 0,
+          "Calidad de datos: afecta a fidelización y RGPD."),
+    ],
+    preguntas=[
+        Q("¿Qué canal suele ser el más rentable para una cadena?", ["El directo (web y app propias)", "Las OTAs", "Los GDS", "Los bancos de camas"], "Sin comisión de intermediario."),
+        Q("Un bloqueo temporal de habitación mientras el cliente paga debe…", ["Caducar solo si no se completa el pago", "Durar para siempre", "No existir", "Hacerse en la caché"], "Si no, el inventario se queda bloqueado."),
+        Q("Una capa anticorrupción frente a varios PMS sirve para…", ["Tener un modelo de reserva canónico propio y traducir cada PMS", "Cifrar los datos", "Eliminar los PMS", "Acelerar la red"], "Cada PMS se adapta en un solo sitio."),
+    ],
+)

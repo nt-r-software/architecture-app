@@ -145,3 +145,15 @@ Q(10, "«¿Y si hay 100 veces más tráfico?» te están pidiendo…", ["Identif
 Q(10, "¿Cómo cierras un diseño en la entrevista?", ["Resumes decisiones, trade-offs y qué mejorarías con más tiempo", "Dices «y ya está»", "Pides la siguiente pregunta", "Borras la pizarra"], "Demuestra que priorizas y conoces los límites de tu diseño.")
 Q(10, "En un acortador de URLs, ¿qué domina normalmente?", ["Las lecturas (redirecciones) sobre las escrituras", "Las escrituras sobre las lecturas", "Los pagos", "Las subidas de vídeo"], "Ratio lectura/escritura alto → caché y réplicas.")
 Q(10, "Para «dar el pego» con la jerga, lo importante es…", ["Usar cada término solo si sabes explicarlo con un ejemplo", "Usar el máximo de siglas posible", "Hablar solo en inglés", "Evitar cualquier término técnico"], "La jerga sin fondo se detecta en la segunda pregunta.")
+
+# ---------------- Tema 11 ----------------
+Q(11, "¿Qué sistema tiene el inventario y las reservas de TODA la cadena?", ["CRS", "PMS", "GDS", "CRM"], "El PMS es de cada hotel; el CRS es central.")
+Q(11, "¿Qué es ARI?", ["Disponibilidad, tarifas e inventario que se publican a los canales", "Un tipo de base de datos", "Un protocolo de pagos", "Un informe de ocupación"], "Availability, Rates and Inventory.")
+Q(11, "¿Para qué sirve un channel manager?", ["Repartir ARI a las OTAs y recibir sus reservas", "Gestionar el check-in", "Cobrar con tarjeta", "Calcular las nóminas"], "Una sola integración en vez de una por OTA.")
+Q(11, "Look-to-book de 1000:1 significa que…", ["Hay 1000 búsquedas por cada reserva: necesitas caché", "Hay 1000 reservas por búsqueda", "Hay 1000 hoteles", "La web tarda 1000 ms"], "Las búsquedas no deben ir contra el CRS directamente.")
+Q(11, "¿Cuál es la causa típica del overbooking entre canales?", ["ARI desactualizado: un canal vende lo que ya no está libre", "Demasiada caché en el navegador", "Usar REST en vez de SOAP", "Tener muchas habitaciones"], "Sincronización rápida del inventario y descuento atómico en el CRS.")
+Q(11, "Amadeus, Sabre y Travelport son…", ["GDS", "OTAs", "PMS", "Pasarelas de pago"], "Conectan con agencias de viaje de todo el mundo.")
+Q(11, "RevPAR es…", ["Ingresos por habitación disponible (ocupación × ADR)", "El precio máximo de una habitación", "El número de reservas por día", "Un sistema de reservas"], "Métrica clave del revenue management.")
+Q(11, "Para cumplir PCI-DSS con menos esfuerzo se suele…", ["Tokenizar la tarjeta con el proveedor de pagos y no guardarla", "Guardar la tarjeta cifrada en la BD de reservas", "Pedir la tarjeta por email", "Guardar solo el CVV"], "Si no tocas tarjetas, el alcance de PCI se reduce mucho.")
+Q(11, "El estándar XML del sector para mensajes de reservas es…", ["OpenTravel (mensajes OTA_…)", "GraphQL", "AsyncAPI", "UML"], "OTA_HotelAvailRQ, OTA_HotelResNotifRQ…")
+Q(11, "Para migrar el PMS de cientos de hoteles conviene…", ["Oleadas hotel a hotel con una capa anticorrupción (Strangler Fig)", "Cambiarlo todo el mismo día en agosto", "Mantener los dos para siempre sin sincronizar", "Reescribirlo desde cero sin legado"], "Incremental y fuera de temporada alta.")

@@ -415,6 +415,46 @@ TEMAS = [
   "Graba en el móvil tus 5 historias STAR, 2 minutos cada una.",
   "Explica a alguien (o a la cámara) el diagrama de tu lab sin mirar notas."],
  "urls": ["https://github.com/donnemartin/system-design-primer", "https://bytebytego.com/"]},
+# ------------------------------------------------------------------ 11
+{"n": 11, "titulo": "Travel tech: arquitectura de una cadena hotelera", "tiempo": "1 h 15", "peso": "Crítico", "color": "#0a8f8a",
+ "frase": "Una cadena hotelera vende las mismas habitaciones por muchos canales a la vez. El reto de arquitectura es que disponibilidad, precios e inventario (ARI) estén sincronizados en todos, sin overbooking y aguantando picos de búsqueda.",
+ "flujo": [
+  {"t": "PMS: el hotel por dentro", "d": "Property Management System: check-in, check-out, habitaciones, facturas del huésped. Uno por hotel (Opera, propio…). Es la verdad de lo que pasa en el hotel."},
+  {"t": "CRS: el inventario central", "d": "Central Reservation System: tiene el inventario y las tarifas de TODOS los hoteles de la cadena y recibe todas las reservas. Es el corazón de la distribución."},
+  {"t": "Motor de reservas (web y app)", "d": "Booking engine: la web y la app de la cadena (canal directo, el más rentable). Muchísimas búsquedas por cada reserva (look-to-book alto): caché obligatoria."},
+  {"t": "Channel manager", "d": "Reparte ARI (disponibilidad, tarifas e inventario) a las OTAs (Booking, Expedia) y recibe sus reservas. Una actualización de precio tiene que llegar a todos los canales en segundos."},
+  {"t": "GDS, touroperadores y bancos de camas", "d": "GDS (Amadeus, Sabre, Travelport) para agencias de viaje; touroperadores con cupos (allotments) y bancos de camas (Hotelbeds). Integraciones B2B, muchas en XML (estándar OpenTravel/OTA) y SOAP."},
+  {"t": "Revenue management", "d": "El RMS decide el precio de cada habitación y día según demanda, ocupación y competencia. Sus decisiones se publican como cambios de tarifa al CRS y de ahí a todos los canales."},
+  {"t": "Pagos, fidelización y CRM", "d": "Pasarela de pago con tokenización (PCI-DSS: no guardes tarjetas), programa de fidelización (puntos, nivel del cliente) y CRM con el perfil único del huésped (RGPD)."},
+  {"t": "Datos y operación", "d": "Data warehouse para ocupación, ADR y RevPAR; calidad de datos maestros (hoteles, habitaciones, códigos de cada canal); observabilidad de integraciones y alertas si un canal deja de recibir ARI."}],
+ "niveles": [
+  {"n": "Cero", "p": ["Qué es PMS, CRS, booking engine, channel manager y GDS", "Qué es una OTA y un touroperador", "Qué significa ARI"]},
+  {"n": "Junior", "p": ["Dibujar el C4 de contexto de una cadena hotelera", "Explicar overbooking, cupo (allotment) y paridad de tarifas", "Métricas: ocupación, ADR, RevPAR"]},
+  {"n": "Senior", "p": ["Diseñar la publicación de ARI event-driven a todos los canales", "Evitar el overbooking con concurrencia en el inventario", "Caché de disponibilidad con look-to-book alto"]},
+  {"n": "Experto", "p": ["Modernizar un CRS o PMS legado con Strangler Fig", "Plataforma de integración B2B (XML/SOAP, REST, eventos) con contratos", "Arquitectura de datos del huésped: perfil único, consentimientos RGPD, fidelización"]}],
+ "comandos": [
+  {"c": "«Hay que empujar ARI a todos los canales»", "q": "Publicar disponibilidad, tarifas e inventario (Availability, Rates, Inventory) a OTAs, GDS y web."},
+  {"c": "«El look-to-book es de 1000 a 1»", "q": "Por cada reserva hay miles de búsquedas: la disponibilidad se sirve desde caché, no desde el CRS."},
+  {"c": "«Cuidado con el overbooking»", "q": "Vender más habitaciones de las que hay. Se evita con un inventario central y actualizaciones rápidas."},
+  {"c": "«Eso va por el channel manager»", "q": "Toda la conexión con OTAs pasa por esa pieza; no se integra OTA a OTA."},
+  {"c": "«Mensajes OTA (OpenTravel)»", "q": "Estándar XML del sector: OTA_HotelAvailRQ (buscar), OTA_HotelResNotifRQ (notificar reserva)…"},
+  {"c": "«Paridad de tarifas»", "q": "Mismo precio en todos los canales para la misma habitación y condiciones."}],
+ "sipasa": [
+  {"s": "Llega una reserva de Booking de una habitación que ya no estaba libre", "m": ["¿Cuánto tarda el ARI en llegar al channel manager?", "¿El inventario se descuenta en el CRS de forma atómica?", "Eventos de cambio de inventario + reintentos + alerta de retraso"], "c": "Overbooking por ARI desactualizado: sincronización lenta o fallida."},
+  {"s": "Lanzáis una oferta de Black Friday y la web de reservas se cae", "m": ["¿Cada búsqueda consulta el CRS?", "Caché de disponibilidad y precios con TTL corto", "Autoescalado, CDN y rate limiting a bots"], "c": "Look-to-book altísimo sin caché: las búsquedas tumban el núcleo."},
+  {"s": "Hay que cambiar el PMS de 400 hoteles", "m": ["Capa anticorrupción: un modelo de reserva propio", "Migrar por oleadas (hotel a hotel)", "Strangler Fig y doble escritura temporal con reconciliación"], "c": "Migración incremental con fronteras claras, nunca big bang en temporada alta."},
+  {"s": "El mismo cliente aparece 5 veces con datos distintos", "m": ["Datos maestros del huésped (MDM)", "Reglas de deduplicación (email, documento)", "Perfil único con consentimientos RGPD"], "c": "Mala calidad de datos: afecta a fidelización, marketing y legal."}],
+ "trucos": [
+  "PMS = el hotel; CRS = la cadena; channel manager = el mundo de fuera.",
+  "ARI: Availability, Rates, Inventory. Si te lo preguntan, dilo así.",
+  "RevPAR = ingresos por habitación disponible = ocupación × ADR.",
+  "Los hoteles aún viven mucho en XML/SOAP (OpenTravel): no lo desprecies, ponle una capa anticorrupción.",
+  "En reservas, la consistencia del inventario es sagrada; en búsquedas, se acepta consistencia eventual."],
+ "practica": [
+  "Dibuja el C4 de contexto de una cadena: huésped, web, CRS, PMS, channel manager, OTAs, GDS, pasarela de pago, CRM.",
+  "Diseña el flujo de una reserva desde Booking hasta el PMS del hotel con un diagrama de secuencia.",
+  "Escribe un ADR: «Publicamos ARI por eventos en vez de por lotes nocturnos»."],
+ "urls": ["https://opentravel.org/", "https://www.hospitalitynet.org/"]},
 ]
 
 COLORES = ["#ff3d7f", "#2f6bff", "#ff7a00", "#00b37e", "#7a3cff", "#00a6c7", "#e8364f", "#d6008a", "#1f9e3a", "#ffb800"]

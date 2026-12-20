@@ -1,11 +1,14 @@
 # Arquitectura de software exprés
 
 Curso en formato juego (para el móvil) para aprender **arquitectura de software** y su jerga, de cero a experto:
-glosario de 219 palabras, 10 temas, esquemas señalados (C4, secuencia, hexagonal, OpenAPI, DynamoDB, multi-AZ, STRIDE…),
-116 preguntas + 1 por palabra, examen tipo carnet (30 preguntas, 3 vidas) y reto Rayo de 60 s.
+glosario de 239 palabras, 11 temas, esquemas señalados (C4, secuencia, hexagonal, OpenAPI, DynamoDB, multi-AZ, STRIDE…),
+126 preguntas + 1 por palabra, examen tipo carnet (30 preguntas, 3 vidas) y reto Rayo de 60 s.
 Mismo motor que el curso de [terraform-aws-app](https://github.com/nt-r-software/terraform-aws-app).
 
-**Empieza aquí:** abre [`docs/curso/index.html`](docs/curso/index.html) en el navegador o lee [`docs/curso/README.md`](docs/curso/README.md).
+**Empieza aquí:**
+
+- **Móvil:** abre [`docs/curso/index.html`](docs/curso/index.html) en el navegador o lee [`docs/curso/README.md`](docs/curso/README.md).
+- **PC:** abre [`docs/lab-pc/index.html`](docs/lab-pc/index.html). Es la versión de escritorio con más contenido: 128 lecciones por nivel, 22 ejercicios de diseño guiados (C4, ADR, OpenAPI, SQL, sagas…), 55 retos de respuesta escrita, 34 casos «¿qué harías?», Lumi (tutora con voz) y música para concentrarte.
 
 | Tema | Qué aprendes |
 |---|---|
@@ -20,6 +23,7 @@ Mismo motor que el curso de [terraform-aws-app](https://github.com/nt-r-software
 | 8. Cloud | AWS Well-Architected (6 pilares), landing zone, 7 R de migración, FinOps |
 | 9. Seguridad y evolución | Zero Trust, OAuth/OIDC/JWT, STRIDE, observabilidad, fitness functions, deuda técnica |
 | 10. Entrevista | Método de diseño de sistemas en 7 pasos, estimaciones, historias STAR |
+| 11. Travel tech | Arquitectura de una cadena hotelera: PMS, CRS, motor de reservas, channel manager, GDS, OTAs, ARI, overbooking, look-to-book, PCI |
 
 ## Editar el contenido
 
@@ -27,7 +31,7 @@ Todo sale de archivos Python fáciles de editar en `docs/curso/`:
 
 | Archivo | Qué contiene |
 |---|---|
-| `temas.py` | Los 10 temas: cómo funciona, niveles, jerga, casos, trucos, práctica |
+| `temas.py` | Los 11 temas: cómo funciona, niveles, jerga, casos, trucos, práctica |
 | `glosario.py` | Las palabras: una línea `G(...)` por palabra |
 | `preguntas.py` | Preguntas tipo test (la primera opción es la correcta) |
 | `pantallas.py` | Esquemas señalados (diagramas en texto con números) |
@@ -38,6 +42,12 @@ Después de editar, regenera la app, los temas en Markdown, los cuestionarios y 
 
 ```bash
 python3 docs/curso/generar.py
+```
+
+La versión PC añade su propio contenido en `docs/lab-pc/contenido/tNN.py` (lecciones, ejercicios, retos, casos y preguntas) y reutiliza el glosario y los temas del curso móvil. Para regenerarla:
+
+```bash
+python3 docs/lab-pc/generar.py
 ```
 
 El progreso se guarda en el navegador y se puede exportar/importar como JSON o código desde el mapa.

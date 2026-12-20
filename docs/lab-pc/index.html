@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura Lab PC</title>
+<meta name="claude:search" content="Estudio de arquitectura de software en español para el ordenador, en formato juego: glosario de la jerga del arquitecto con tarjetas que se giran y diez temas (diagramas C4 y ADR, SOLID y DDD, microservicios, APIs y sagas, datos y CAP, escalabilidad, AWS Well-Architected, seguridad, entrevista de diseño de sistemas). Lecciones por nivel, esquemas señalados, ejercicios de diseño paso a paso, retos de respuesta escrita, casos de ¿qué harías?, tests, examen tipo carnet y Rayo de 60 segundos. Con una mini profe que explica en voz alta y música de fondo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4e6,#1b1130);--ink:light-dark(#22163b,#f6efff);--soft:light-dark(#ffffff,#2a1d45);--soft2:light-dark(#fff9f1,#23173b);--mute:light-dark(#6d5f86,#c3b6dc);--line:light-dark(#f0dcc4,#3b2c5c);--ok:#00b37e;--ko:#ff3b5c;--gold:#ffc400;--c:#ff3d7f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;border-radius:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:inherit}
+code,pre,.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
+code{overflow-wrap:anywhere}
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr)/250px minmax(0,1fr) 300px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:2px solid var(--line);background:var(--soft)}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px Fredoka,sans-serif;text-decoration:none;margin-right:8px;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:11px;background:conic-gradient(#ff3d7f 0 25%,#2f6bff 0 50%,#ffb800 0 75%,#00b37e 0);display:inline-block;transform:rotate(12deg)}
+.nav{display:flex;gap:6px}
+.nav a{padding:9px 14px;border-radius:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--soft2)}
+.nav a.on{background:var(--ink);color:var(--bg)}
+.nav a.ex{background:#ff3d7f;color:#fff}.nav a.ry{background:#2f6bff;color:#fff}
+.sp{flex:1}
+.xpb{display:flex;align-items:center;gap:10px;min-width:240px}
+.xpb .bar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.xpb .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb800,#ff7a00);border-radius:99px;transition:width .6s}
+.pill{display:flex;align-items:center;gap:6px;background:var(--soft2);border:2px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:800;white-space:nowrap}
+.flame{width:14px;height:18px;background:#ff7a00;border-radius:50%/60% 60% 40% 40%;display:inline-block;box-shadow:inset 0 -5px 0 #ffc400}
+.gem{width:13px;height:13px;background:#2f8cff;transform:rotate(45deg);border-radius:3px;display:inline-block}
+.side{overflow:auto;padding:14px 10px 30px;border-right:2px solid var(--line)}
+.side h3{font-size:14px;color:var(--mute);margin:6px 10px 10px;font-family:Nunito;font-weight:800}
+.tl{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:14px;text-align:left;text-decoration:none;margin-bottom:4px}
+.tl:hover{background:var(--soft)}
+.tl.on{background:var(--soft);box-shadow:inset 4px 0 0 var(--tc)}
+.tl b{font-weight:800;font-size:15px;line-height:1.2;display:block}
+.tl small{color:var(--mute);font-size:13px}
+.ring{--p:0;width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--tc) calc(var(--p)*1%),var(--line) 0);font:700 13px Fredoka}
+.ring span{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+main{overflow:auto;padding:24px 30px 60px;scroll-behavior:smooth}
+.panel{overflow:auto;padding:18px 16px 30px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.box{background:var(--soft);border:2px solid var(--line);border-radius:20px;padding:16px}
+.box h3{font-size:18px;margin-bottom:10px}
+.goal{display:flex;align-items:center;gap:14px}
+.goal .ring{width:70px;height:70px;--tc:#00b37e;font-size:16px}.goal .ring span{width:54px;height:54px}
+.log{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.log li:last-child{border:0}
+.log i{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px}
+.log time{color:var(--mute);font-size:12px;white-space:nowrap;margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:14px;font-weight:800;background:var(--ink);color:var(--bg);text-decoration:none;border:0;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.c{background:var(--c);color:#fff}.btn.g{background:var(--ok);color:#fff}.btn.l{background:var(--soft);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.s{min-height:38px;padding:6px 12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.k{font-weight:800;color:var(--mute);font-size:14px}
+.msg{font-size:14px;font-weight:700;color:var(--ok);min-height:20px;margin-top:6px}
+textarea{width:100%;min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--soft2);color:var(--ink);font:14px "JetBrains Mono",monospace;padding:8px;margin-top:8px}
+/* Inicio */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:26px}
+.hero h1{font-size:clamp(34px,3.6vw,52px)}
+.hero p{font-size:19px;color:var(--mute);margin:12px 0 18px;max-width:34em}
+.next{background:#2f6bff;color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden}
+.next::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:#ffffff22}
+.next .k{color:#ffffffcc}
+.next h2{font-size:28px;margin:8px 0 6px}
+.hero .next p{color:#fff}
+.next .btn{background:#fff;color:#2f6bff;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{background:var(--tc);color:#fff;border-radius:22px;padding:16px;text-decoration:none;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.tile:hover{transform:translateY(-4px) rotate(-.5deg)}
+.tile.dk{color:#22163b}
+.tile h3{font-size:21px}
+.tile .n{font:700 40px Fredoka;opacity:.35;line-height:1}
+.tile .pb{height:10px;background:#ffffff55;border-radius:99px;overflow:hidden;margin-top:10px}.tile .pb i{display:block;height:100%;background:#fff}
+.tile.dk .pb i{background:#22163b}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
+.stat{border-radius:20px;padding:16px;background:var(--soft);border:2px solid var(--line)}
+.stat b{font:700 34px Fredoka;display:block}
+/* Tema */
+.th{display:flex;align-items:center;gap:22px;margin-bottom:16px}
+.th .big{font:700 96px Fredoka;color:var(--c);line-height:.8;flex:none}
+.th h1{font-size:clamp(28px,3vw,42px)}
+.th p{margin:6px 0 0;color:var(--mute);font-size:17px;max-width:46em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 20px;position:sticky;top:-24px;background:var(--bg);padding:10px 0;z-index:2}
+.tabs button{padding:10px 16px;font-weight:800;border-radius:99px;background:var(--soft);border:2px solid var(--line);display:flex;gap:8px;align-items:center}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
+.tabs .ct{font-size:12px;background:#00000018;border-radius:99px;padding:1px 7px}
+.lv{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.lv button{flex:1;min-width:120px;padding:10px 14px;border-radius:16px;font-weight:800;text-align:left;background:var(--soft);border:2px solid var(--line)}
+.lv button small{display:block;color:var(--mute);font-weight:700}
+.lv button.on{border-color:var(--lc);box-shadow:0 4px 0 var(--lc)}
+.lv button i{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--lc);margin-right:6px}
+.card{background:var(--soft);border-radius:28px;padding:30px;border:2px solid var(--line);position:relative;max-width:900px;box-shadow:0 8px 0 var(--line);animation:pop .35s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.96) translateY(8px);opacity:0}}
+.card h2{font-size:clamp(26px,2.6vw,36px);margin:6px 0 12px}
+.card .d{font-size:20px;line-height:1.5;max-width:40em}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:800;font-size:13px;color:#fff;background:var(--lc,var(--c))}
+.ojo{margin-top:16px;background:#ffe26a;color:#22163b;border-radius:16px;padding:12px 16px;font-weight:700;display:flex;gap:10px}
+.ojo b{white-space:nowrap}
+.code{position:relative;margin-top:16px}
+.code pre{background:#1e1636;color:#f4ecff;border-radius:16px;padding:16px 18px;margin:0;overflow:auto;line-height:1.55;max-height:420px}
+.code button{position:absolute;top:8px;right:8px;background:#ffffff22;color:#fff;padding:6px 12px;font-size:13px;font-weight:800}
+.code button:hover{background:#ffffff40}
+.code:has(.pre){display:flex;flex-direction:column;background:#1e1636;border-radius:16px}
+.code .pre{color:#f4ecff;padding:6px 18px 14px;overflow:auto;max-height:520px;font-size:15px}
+.code .cbar{order:-1;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;padding:8px 8px 0}.code .cbar button{position:static;white-space:nowrap}
+.cl{display:block;padding:3px 6px;margin:0 -6px;border-radius:8px}
+.cl .cx{display:block;white-space:pre;font-family:ui-monospace,Consolas,monospace;line-height:1.5}
+.cl .cx.cm{color:#a99cc8}
+.cl small{display:block;white-space:normal;max-width:40em;font-size:14px;line-height:1.4;color:#ffd96b;margin:1px 0 5px;padding-left:2px}
+.cl small::before{content:'↳ ';color:#ff8ab8;font-weight:800}
+.cl small .sgl{color:#d9ccff}
+.sin-notas .cl small{display:none}
+.cl.ve{background:#ffffff1a;outline:2px solid #ff3d7f}
+.code [data-lumi]{display:none}html[data-modo="profe"] .code [data-lumi]{display:inline-block}
+html[data-modo="calma"] .cl small{color:#e8dcc0}html[data-modo="calma"] .cl small::before{color:inherit}
+.dots{display:flex;gap:6px;margin:18px 0 0;flex-wrap:wrap}
+.dots button{width:30px;height:30px;border-radius:10px;background:var(--line);font-size:12px;font-weight:800}
+.dots button.v{background:var(--lc);color:#fff}
+.dots button.on{outline:3px solid var(--ink)}
+.navc{display:flex;gap:10px;margin-top:22px;align-items:center}
+.hint{font-size:13px;color:var(--mute);font-weight:700}
+.kbd{border:2px solid var(--line);border-bottom-width:4px;border-radius:7px;padding:0 6px;font-size:12px;font-family:"JetBrains Mono",monospace}
+/* flujo */
+.flow{display:flex;gap:0;overflow-x:auto;padding:10px 2px 20px;scroll-snap-type:x mandatory}
+.fs{flex:none;display:flex;align-items:center;scroll-snap-align:start}
+.fs button{width:150px;min-height:110px;border-radius:20px;color:#fff;padding:12px;text-align:left;font-weight:800;line-height:1.25;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.fs button b{display:block;font:700 28px Fredoka;opacity:.6}
+.fs button.on{transform:translateY(-6px);outline:4px solid var(--ink)}
+.fs .ar{width:26px;height:4px;background:var(--line);margin:0 2px}
+/* labs */
+.lab{background:var(--soft);border:2px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px;max-width:980px}
+.lab header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.lab h2{font-size:26px}
+.lab .pb{flex:1;min-width:120px;height:12px;background:var(--line);border-radius:99px;overflow:hidden}.lab .pb i{display:block;height:100%;background:var(--c);transition:width .4s}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:2px dashed var(--line)}
+.step .ck{width:40px;height:40px;border-radius:12px;border:3px solid var(--c);display:grid;place-items:center;font:700 18px Fredoka;color:var(--c)}
+.step.hecho .ck{background:var(--c);color:#fff}
+.step.hecho .tx{opacity:.65}
+.step .tx{font-size:18px;font-weight:700}
+.okv{margin-top:8px;color:var(--ok);font-weight:800;font-size:15px}
+.done{display:inline-block;background:var(--ok);color:#fff;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
+/* terminal */
+.term{background:#1e1636;color:#f4ecff;border-radius:24px;padding:22px;max-width:900px;box-shadow:0 8px 0 #0004}
+.term .bar{display:flex;gap:7px;margin-bottom:16px}.term .bar i{width:13px;height:13px;border-radius:50%}
+.term .q{font:700 22px Nunito;margin-bottom:16px;line-height:1.35}
+.term .in{display:flex;align-items:center;gap:10px;background:#00000040;border-radius:12px;padding:10px 14px;font-family:"JetBrains Mono",monospace}
+.term .in b{color:#00e39a}
+.term input{flex:1;background:none;border:0;color:#fff;font:16px "JetBrains Mono",monospace;outline:none}
+.term .out{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:15px;min-height:24px;white-space:pre-wrap}
+.term .out .ok{color:#00e39a}.term .out .ko{color:#ff7a95}.term .out .pi{color:#ffd54a}
+.term .row .btn.l{background:#ffffff18;color:#fff;border-color:#ffffff30;box-shadow:none}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+/* preguntas */
+.qcard{max-width:900px}
+.qtxt{font:700 clamp(22px,2.2vw,30px)/1.25 Fredoka;margin:10px 0 20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{color:#fff;padding:16px 18px 16px 54px;border-radius:18px;text-align:left;font-weight:800;font-size:17px;line-height:1.3;position:relative;min-height:72px;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .1s,opacity .2s}
+.opt:hover{transform:translateY(-2px)}
+.opt .n{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;background:#ffffff33;display:grid;place-items:center;font-size:14px}
+.opt.dim{opacity:.35}
+.opt.bien{outline:5px solid var(--ok);opacity:1}
+.opt.mal{outline:5px solid var(--ko)}
+.fb{margin-top:16px;border-radius:16px;padding:14px 18px;font-size:17px;animation:pop .3s}
+.fb b{display:block;font:700 20px Fredoka;margin-bottom:4px}
+.fb.ok{background:#d6fbe9;color:#064d36}.fb.ko{background:#ffe0e6;color:#6b0f22}
+.av{border-left:8px solid var(--ko)}
+.alerta{display:inline-flex;gap:8px;align-items:center;background:var(--ko);color:#fff;border-radius:99px;padding:5px 14px;font-weight:800;font-size:14px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ff3b5c33}}
+details.sp{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px;max-width:900px}
+details.sp summary{font-weight:800;cursor:pointer;font-size:17px}
+details.sp ol{margin:10px 0;padding-left:22px}
+/* chuleta */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1100px}
+.cmd{padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+.cmd div{flex:1}
+.cmd code{display:block;font-weight:700;color:var(--c)}
+.cmd small{color:var(--mute)}
+.cmd button{font-size:13px;font-weight:800;padding:4px 10px;background:var(--soft2);border:2px solid var(--line)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-weight:700;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--c);flex:none;margin-top:2px}
+/* examen */
+.exh{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.hearts{display:flex;gap:6px}
+.hearts i{width:28px;height:26px;background:var(--ko);clip-path:path("M14 26 C-6 12 2 -4 14 6 C26 -4 34 12 14 26Z");transition:.3s}
+.hearts i.off{background:var(--line);transform:scale(.8)}
+.prog{flex:1;min-width:140px;height:14px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#ff3d7f;transition:width .3s}
+.res{text-align:center;max-width:760px;margin:20px auto}
+.res .big{font:700 90px Fredoka;line-height:1}
+.bars .b{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 46px;gap:12px;align-items:center;margin:8px 0;font-weight:800;font-size:15px}
+.bars .b a{text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars .t{height:16px;background:var(--line);border-radius:99px;overflow:hidden}.bars .t i{display:block;height:100%;border-radius:99px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.gl{font:inherit;color:inherit;background:none;padding:0;border-radius:0;border-bottom:3px dotted #7a3cff;cursor:help}
+.gl:hover{background:#7a3cff22}
+#gpop{position:fixed;z-index:70;width:350px;background:var(--soft);border:3px solid #7a3cff;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px #0003;animation:pop .2s}
+#gpop p{margin:6px 0;font-size:16px}#gpop small{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 4px}
+.chips button{padding:6px 14px;border-radius:99px;font-weight:800;font-size:14px;background:var(--soft);border:2px solid var(--gc,var(--line))}
+.chips button.on{background:var(--gc,var(--ink));color:#fff;border-color:var(--gc,var(--ink))}
+.chips button:not([style]).on{color:var(--bg)}
+.flip{perspective:1400px;max-width:820px;height:300px;margin:0 auto;cursor:pointer;position:relative;outline:none}
+.flip .cara{position:absolute;inset:0;border-radius:30px;padding:30px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px;backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,1.3,.5,1);box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.flip .f{background:var(--fc);color:#fff}
+.flip .cara>.tag,.flip .cara>.done{align-self:flex-start}
+.flip .f h2{font-size:clamp(36px,4.4vw,64px)}
+.flip .b{background:var(--soft);border:4px solid var(--fc);transform:rotateY(180deg)}
+.flip.on .f{transform:rotateY(-180deg)}.flip.on .b{transform:rotateY(0)}
+.flip:focus-visible .cara{outline:4px solid var(--gold)}
+.flip .def{font:700 clamp(22px,2.2vw,30px)/1.3 Fredoka}
+.flip .ej{background:#ffe26a;color:#22163b;border-radius:14px;padding:10px 14px;font-size:17px}
+.bus{width:100%;max-width:640px;font:17px Nunito;padding:12px 16px;border-radius:14px;border:3px solid #7a3cff;background:var(--soft);color:var(--ink);margin-bottom:10px}
+.gch{margin:22px 0 8px;font-size:22px}
+.gli{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:var(--soft);border:2px solid var(--line);border-left:8px solid var(--gc);border-radius:16px;padding:12px 16px;margin-bottom:8px;max-width:980px}
+.gli b{font-size:18px}.gli p{margin:2px 0 4px}.gli small{color:var(--mute);font-size:14px}
+.gk{display:grid;place-items:start center;padding-top:2px}.gk input{width:24px;height:24px;accent-color:var(--gc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.flip .cara{transition:none}}
+#combo{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(0);font:700 90px Fredoka;color:#ff3d7f;-webkit-text-stroke:3px #fff;pointer-events:none;z-index:50;opacity:0}
+#combo.go{animation:cb .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cb{30%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-80%) scale(.9);opacity:0}}
+.conf{position:fixed;left:50%;top:60%;width:11px;height:16px;border-radius:3px;z-index:60;pointer-events:none}
+.xpf{position:fixed;font:700 26px Fredoka;color:#ff7a00;pointer-events:none;z-index:55;animation:up 1s forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.empty{color:var(--mute);font-weight:700;padding:20px 0}
+@media (max-width:1250px){#app{grid-template-columns:220px minmax(0,1fr)}.panel{display:none}.panel.inmain{display:flex}}
+@media (max-width:820px){.th .big{font-size:60px}body{overflow:auto}#app{display:block;height:auto}.side{display:none}.top{flex-wrap:wrap}.hero,.cols,.opts{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}.bars .b{grid-template-columns:120px minmax(0,1fr) 44px}.xpb{min-width:0;flex:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Móvil ===== */
+@media (max-width:820px){
+.top{flex-wrap:wrap;gap:8px;padding:8px 12px;position:sticky;top:0;z-index:20}
+.logo{font-size:18px;margin-right:0}.logo i{width:26px;height:26px}
+.nav{order:5;width:100%;overflow-x:auto;scrollbar-width:none}.nav a{padding:7px 12px;font-size:15px}
+.xpb{display:none}.sp{display:none}.modob{margin-left:auto;font-size:13px;padding:5px 10px}.top .pill{padding:4px 10px;font-size:14px;margin-left:auto}.top .pill+.modob{margin-left:0}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 4px;padding:2px 14px;scrollbar-width:none}.chips button{flex:none}
+.tabs{position:static;flex-wrap:nowrap;overflow-x:auto;margin:10px -14px 14px;padding:4px 14px;scrollbar-width:none}.tabs button{flex:none;padding:8px 12px;font-size:15px}
+.th{gap:12px;margin-bottom:6px}.th p{display:none}.th h1{font-size:24px}.th .big{font-size:44px!important}
+.lv{flex-wrap:nowrap;gap:6px}.lv button{min-width:0;padding:8px;font-size:14px}.lv button small{display:none}.hint{display:none}.navc .btn{flex:1}
+.card{padding:20px;border-radius:22px}.card .d{font-size:18px}
+.flip{height:420px}.flip .cara{padding:22px}.flip .def{font-size:21px}.flip .f h2{font-size:40px}
+.lab{padding:16px}.step{grid-template-columns:36px minmax(0,1fr)}.step .ck{width:34px;height:34px}.step .tx{font-size:16px}
+.code pre{font-size:13px;padding:14px}.code .pre{font-size:13px;padding:4px 12px 12px}.code .cbar button{font-size:12px;padding:5px 9px}.cl small{font-size:13px}
+.opt{min-height:60px;font-size:16px}
+.term{padding:16px}.term .q{font-size:19px}
+.res .big{font-size:64px}
+.hero h1{font-size:32px}.hero p{font-size:17px}
+#gpop{width:92vw;left:4vw!important}
+.flow .fs button{width:130px}
+}
+/* ===== Modo calma: pocos estímulos ===== */
+:root[data-modo=calma]{--bg:light-dark(#f5f3ee,#1c1b22);--soft:light-dark(#ffffff,#26252e);--soft2:light-dark(#faf9f6,#22212a);--line:light-dark(#e4e0d8,#393844);--mute:light-dark(#6b6875,#aaa7b3);--ink:light-dark(#2a2833,#ecebf0);--c:#5a7d86!important}
+[data-modo=calma] *{animation:none!important;transition:none!important}
+[data-modo=calma] h1,[data-modo=calma] h2,[data-modo=calma] h3,[data-modo=calma] .logo,[data-modo=calma] .qtxt,[data-modo=calma] .flip .def{font-family:Nunito,system-ui,sans-serif;font-weight:800}
+[data-modo=calma] .panel,[data-modo=calma] .xpb,[data-modo=calma] #racha,[data-modo=calma] .dots,[data-modo=calma] .hint,[data-modo=calma] .stats,[data-modo=calma] .conf,[data-modo=calma] .xpf,[data-modo=calma] #combo{display:none!important}
+@media (min-width:821px){[data-modo=calma] #app{grid-template-columns:240px minmax(0,1fr)}}
+[data-modo=calma] .logo i{filter:grayscale(1);opacity:.6}
+[data-modo=calma] .nav a.ex,[data-modo=calma] .nav a.ry{background:none;color:var(--ink)}
+[data-modo=calma] .tile{background:var(--soft)!important;color:var(--ink)!important;border:2px solid var(--line);box-shadow:none;min-height:120px}
+[data-modo=calma] .tile .n{opacity:.25}[data-modo=calma] .tile .pb{background:var(--line)}[data-modo=calma] .tile .pb i{background:var(--c)}
+[data-modo=calma] .next{background:var(--soft);color:var(--ink);border:2px solid var(--line)}[data-modo=calma] .next::after{display:none}
+[data-modo=calma] .next .k,[data-modo=calma] .hero .next p{color:var(--mute)}[data-modo=calma] .next .btn{background:var(--ink);color:var(--bg)}
+[data-modo=calma] .btn{box-shadow:none}[data-modo=calma] .btn.c,[data-modo=calma] .btn.g{background:var(--c)}
+[data-modo=calma] .card,[data-modo=calma] .lab,[data-modo=calma] .term{box-shadow:none}
+[data-modo=calma] .opt{background:var(--soft)!important;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+[data-modo=calma] .opt .n{background:var(--line)}[data-modo=calma] .opt.bien{outline-color:#3d8b6a}[data-modo=calma] .opt.mal{outline-color:#b5566a}
+[data-modo=calma] .fb.ok{background:light-dark(#eaf3ee,#24332c);color:var(--ink)}[data-modo=calma] .fb.ko{background:light-dark(#f6ecee,#3a2a2e);color:var(--ink)}
+[data-modo=calma] .flip .f{background:var(--soft)!important;color:var(--ink);border:3px solid var(--line);box-shadow:none}[data-modo=calma] .flip .b{box-shadow:none;border-color:var(--line)}
+[data-modo=calma] .flip .f .k{color:var(--mute)!important}[data-modo=calma] .flip .ej{background:var(--soft2);border:2px solid var(--line);color:var(--ink)}
+[data-modo=calma] .fs button{background:var(--soft)!important;color:var(--ink)!important;border:2px solid var(--line);box-shadow:none}
+[data-modo=calma] .th .big{color:var(--line)!important}
+[data-modo=calma] .tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+[data-modo=calma] .lv button.on{box-shadow:none;border-color:var(--ink)}[data-modo=calma] .lv button i{filter:grayscale(.8)}
+[data-modo=calma] .tag{background:var(--line)!important;color:var(--ink)}
+[data-modo=calma] .ojo{background:var(--soft2);color:var(--ink);border:2px solid var(--line)}
+[data-modo=calma] .alerta{background:var(--line);color:var(--ink)}[data-modo=calma] .av{border-left-color:var(--line)}
+[data-modo=calma] .ring{filter:grayscale(.8)}[data-modo=calma] .tl.on{box-shadow:inset 4px 0 0 var(--ink)}
+[data-modo=calma] .prog i{background:var(--c)!important}[data-modo=calma] .res .big{color:var(--ink)!important}
+[data-modo=calma] .chips button{border-color:var(--line)}[data-modo=calma] .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-modo=calma] .gl{border-bottom-color:var(--mute)}[data-modo=calma] #gpop{border-color:var(--line)}
+[data-modo=calma] .gli{border-left-color:var(--line)}[data-modo=calma] .bus{border-color:var(--line)}
+[data-modo=calma] .step .ck{border-color:var(--mute);color:var(--mute)}[data-modo=calma] .step.hecho .ck{background:var(--c);border-color:var(--c);color:#fff}
+/* Elegir modo */
+#modo{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+#modo .in{max-width:860px;width:100%}
+#modo h1{font-size:clamp(28px,4vw,44px);margin-bottom:8px}
+#modo .ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 16px}
+#modo .op{text-align:left;padding:24px;border-radius:24px;min-height:200px;display:flex;flex-direction:column;gap:10px;border:3px solid transparent}
+#modo .op h2{font-size:28px}#modo .op p{margin:0;font-size:17px;line-height:1.45}
+#modo .op.calma{background:#fff;color:#2a2833;border-color:#e4e0d8}
+#modo .op.full{background:linear-gradient(135deg,#ff3d7f,#7a3cff 60%,#2f6bff);color:#fff}
+#modo .op.lumi{background:linear-gradient(135deg,#ffd1ec,#ff7ac3 55%,#a55cff);color:#22163b;position:relative}
+#modo .op.lumi .cara{position:absolute;right:18px;top:16px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3f3,#ff7ac3 60%,#a55cff);display:flex;gap:7px;align-items:center;justify-content:center;box-shadow:0 4px 10px #0002}
+#modo .op.lumi .cara i{width:11px;height:14px;border-radius:50%;background:#22163b;box-shadow:inset 2px -3px 0 #fff}
+#modo .op.lumi h2{padding-right:60px}
+#modo .paso{margin:18px 0 8px;font-size:18px}
+#modo .mus{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#modo .mus button{padding:9px 14px;border-radius:99px;font-weight:800;background:var(--soft);border:2px solid var(--line);color:var(--ink)}
+#modo .mus button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#modo .volu{margin-left:6px}#modo .volu input{width:130px;height:auto}
+:root[data-modo=profe] #main{padding-bottom:180px}
+@media (max-width:820px){:root[data-modo=profe] #main{padding-bottom:42vh}}
+#modo .op.ult{outline:4px solid var(--gold);outline-offset:3px}
+#modo label{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--mute)}#modo input{width:22px;height:22px}
+@media (max-width:820px){#modo .ops{grid-template-columns:minmax(0,1fr)}#modo .op{min-height:0}}
+.modob{padding:7px 12px;border-radius:99px;font-weight:800;font-size:14px;background:var(--soft2);border:2px solid var(--line);white-space:nowrap}
+
+.sgk{font-weight:inherit;border-bottom:2px dotted currentColor}
+.sgl{display:block;margin:6px 0 2px;font:600 max(12px,.72em)/1.35 system-ui,sans-serif;text-align:left;opacity:.8;letter-spacing:0;text-transform:none}
+.sgl>span{display:block}
+.sgl b{font-weight:800;margin-right:2px}
+.sgl i{opacity:.85}
+h1 .sgl,h2 .sgl{font-size:16px;margin-top:8px}
+:root[data-modo=calma] .sgl{opacity:.7}
+.ptcard .ptley li{background:var(--soft);color:var(--ink)}.ptcard .ptley li.on{border-color:var(--c,#7a3cff)}
+.ptchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.ptchips button{padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:var(--soft);font-weight:700;font-size:13px}.ptchips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:820px){.ptchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ptchips button{flex:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <a class="logo" href="#inicio"><i></i>Arquitectura Lab</a>
+    <nav class="nav" id="nav">
+      <a href="#inicio" data-r="inicio">Inicio</a>
+      <a href="#examen" data-r="examen" class="ex">Examen carnet</a>
+      <a href="#rayo" data-r="rayo" class="ry">Rayo 60 s</a>
+      <a href="#progreso" data-r="progreso">Mi progreso</a>
+    </nav>
+    <span class="sp"></span>
+    <div class="xpb" id="xpb"></div>
+    <span class="pill" id="racha"></span>
+    <button class="modob" id="mub" aria-label="Música: pausar o seguir" hidden></button>
+    <button class="modob" id="modob" aria-label="Cambiar de modo y música"></button>
+  </header>
+  <aside class="side" id="side"><h3>Temas</h3></aside>
+  <main id="main"><p class="empty">Cargando…</p></main>
+  <aside class="panel" id="panel"></aside>
+</div>
+<div id="combo"></div>
+<script src="datos.js"></script>
+<script src="musica.js"></script>
+<script src="explica.js"></script>
+<script src="profe.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL = ['#ff3d7f','#2f6bff','#ff7a00','#00b37e','#7a3cff','#00a6c7','#e8364f','#d6008a','#1f9e3a','#ffb800'];
+const OPTC = ['#2f6bff','#ff3d7f','#7a3cff','#ff7a00'];
+const LVC = ['#00b37e','#2f6bff','#7a3cff','#ff3d7f'];
+const LVN = ['Cero','Junior','Senior','Experto'];
+const DK = c => c === '#ffb800';
+const col = t => COL[(t.n - 1) % COL.length];
+const shuffle = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]} return a};
+const NIV = [[0,'Novata'],[150,'Aprendiz'],[400,'Junior'],[900,'Mid'],[1600,'Senior'],[2600,'Experta'],[4000,'Leyenda de la arquitectura']];
+const META = 60;
+const PQ = {}; PREGUNTAS.forEach(q => PQ[q.id] = q);
+const GCAT = [...new Set(GLOSARIO.map(g => g.cat))];
+const GCOL = {'Básicos': '#ff3d7f', 'Diagramas y documentación': '#2f6bff', 'Diseño y DDD': '#ff7a00', 'Estilos y patrones': '#7a3cff', 'Integración y APIs': '#00a6c7', 'Datos': '#e8364f', 'Escala y resiliencia': '#1f9e3a', 'Cloud': '#b8860b', 'Seguridad y operación': '#5a4fcf', 'Siglas y jerga': '#d6008a'};
+const gcol = g => GCOL[g.cat] || '#7a3cff';
+const GID = {}; GLOSARIO.forEach(g => GID[g.id] = g);
+const T0 = {n: 0, id: 'tema-0', titulo: 'Glosario: la jerga del arquitecto', peso: 'Empieza aquí', tiempo: '2 partes'};
+/* Resalta en un texto ya escapado las palabras del glosario (la primera vez que salen) */
+const GALIAS = []; GLOSARIO.forEach(g => {const base = g.t.replace(/\s*\(([^)]+)\)/, (m, x) => {GALIAS.push([x, g, true]); return ''}); base.split(/ \/ |, | y (?=[A-Z])/).forEach(a => {a = a.trim(); if (a.length > 2) GALIAS.push([a, g, a.length <= 4 && a === a.toUpperCase()])})});
+GALIAS.sort((a, b) => b[0].length - a[0].length);
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const GRE = new RegExp('(?<![\\p{L}\\d])(' + GALIAS.map(a => reEsc(esc(a[0]))).join('|') + ')((?:e?s)?)(?![\\p{L}\\d])', 'giu');
+function conGlos(html){const usados = new Set(); return html.replace(GRE, (m, w) => {const al = GALIAS.find(a => esc(a[0]).toLowerCase() === w.toLowerCase()); if (!al || (al[2] && esc(al[0]) !== w) || usados.has(al[1].id)) return m; usados.add(al[1].id); return `<button class="gl" data-g="${al[1].id}" title="${esc(al[1].d)}">${m}</button>`})}
+
+/* ===== Estado y memoria ===== */
+const LS = {get(k, d){try{const v = localStorage.getItem('arqui-pc:' + k); return v ? JSON.parse(v) : d}catch(e){return d}}, set(k, v){try{localStorage.setItem('arqui-pc:' + k, JSON.stringify(v))}catch(e){}}};
+const BASE = () => ({xp: 0, racha: 0, dia: '', vistas: {}, aciertos: {}, niveles: {}, rayo: 0, examenes: [], lecc: {}, labs: {}, retos: {}, averias: {}, glos: {}, log: [], hoyxp: {dia: '', xp: 0}, ts: 0});
+const S = Object.assign(BASE(), LS.get('s', {}));
+const U = Object.assign({tab: {}, lv: {}, li: {}}, LS.get('ui', {}));
+function hoy(){const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()}
+function fechaNum(d){if (!d) return 0; const [y, m, dd] = d.split('-').map(Number); return y * 10000 + m * 100 + dd}
+function racha(){const h = hoy(); if (S.dia === h) return; const ay = new Date(); ay.setDate(ay.getDate() - 1); const a = ay.getFullYear() + '-' + (ay.getMonth() + 1) + '-' + ay.getDate(); S.racha = S.dia === a ? S.racha + 1 : 1; S.dia = h; save()}
+function save(){S.ts = Date.now(); LS.set('s', S); nube.programa()}
+function saveUI(){LS.set('ui', U)}
+function apunta(tipo, txt, c){S.log.push({ts: Date.now(), tipo, txt, c: c || '#7a3cff'}); S.log = S.log.slice(-300)}
+const union = (a, b) => {const r = {...(a || {})}; for (const k in (b || {})) if (b[k]) r[k] = b[k]; return r};
+function mezcla(a, b){
+  const r = {...BASE(), ...a};
+  r.xp = Math.max(a.xp || 0, b.xp || 0); r.rayo = Math.max(a.rayo || 0, b.rayo || 0);
+  if (fechaNum(b.dia) > fechaNum(a.dia) || (b.dia === a.dia && (b.racha || 0) > (a.racha || 0))) {r.dia = b.dia; r.racha = b.racha}
+  r.vistas = {...(a.vistas || {})}; for (const k in (b.vistas || {})) r.vistas[k] = Math.max(r.vistas[k] || 0, b.vistas[k]);
+  r.aciertos = union(a.aciertos, b.aciertos); r.lecc = union(a.lecc, b.lecc); r.retos = union(a.retos, b.retos); r.averias = union(a.averias, b.averias); r.glos = union(a.glos, b.glos);
+  r.niveles = {}; for (const tk of new Set([...Object.keys(a.niveles || {}), ...Object.keys(b.niveles || {})])) r.niveles[tk] = union((a.niveles || {})[tk], (b.niveles || {})[tk]);
+  r.labs = {}; for (const lk of new Set([...Object.keys(a.labs || {}), ...Object.keys(b.labs || {})])) r.labs[lk] = union((a.labs || {})[lk], (b.labs || {})[lk]);
+  const dedup = (arr, n) => {const vis = new Set(); return arr.filter(e => {const k = JSON.stringify(e); if (vis.has(k)) return false; vis.add(k); return true}).slice(-n)};
+  r.examenes = dedup([...(a.examenes || []), ...(b.examenes || [])], 100);
+  r.log = dedup([...(a.log || []), ...(b.log || [])].sort((x, y) => x.ts - y.ts), 300);
+  const ha = a.hoyxp || {}, hb = b.hoyxp || {}; r.hoyxp = ha.dia === hb.dia ? {dia: ha.dia, xp: Math.max(ha.xp || 0, hb.xp || 0)} : (fechaNum(hb.dia) > fechaNum(ha.dia) ? hb : ha);
+  r.ts = Math.max(a.ts || 0, b.ts || 0);
+  return r;
+}
+function valido(o){return o && typeof o === 'object' && typeof o.xp === 'number' && o.vistas && o.aciertos}
+const nube = {ref: null, leido: false, t: null, estado: 'Guardado en este navegador',
+  programa(){if (!this.ref || !this.leido) return; clearTimeout(this.t); this.t = setTimeout(() => this.sube(), 1500)},
+  async sube(){try{await this.ref.set(JSON.parse(JSON.stringify(S))); this.pon('Guardado en tu cuenta ✓')}catch(e){this.pon('Guardado en este navegador (la nube no respondió)')}},
+  async baja(){
+    if (!this.ref) return;
+    try{
+      const snap = await this.ref.get();
+      if (snap.exists) {const d = snap.data(); if (valido(d)) {Object.assign(S, mezcla(S, d)); LS.set('s', S); pintaTodo()}}
+      if (snap.exists || !(snap.metadata && snap.metadata.fromCache)) {this.leido = true; this.sube()}
+    }catch(e){this.pon('Guardado en este navegador')}
+  },
+  pon(txt){this.estado = txt; const e = document.getElementById('syncst'); if (e) e.textContent = txt},
+  async inicia(){
+    try{
+      const c = window.claude; if (!c || !c.use) return;
+      const [db, us] = await Promise.all([c.use('db'), c.use('user')]);
+      if (!db || !us) return;
+      const id = await us.id(); if (!id) return;
+      this.ref = db.doc('data/users/' + id + '/progreso-arquitectura-pc');
+      this.pon('Conectando con tu cuenta…'); await this.baja();
+      document.addEventListener('visibilitychange', () => {if (document.visibilityState === 'visible') this.baja()});
+    }catch(e){}
+  }};
+function codigo(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function deCodigo(txt){txt = txt.trim(); try{return JSON.parse(txt)}catch(e){return JSON.parse(decodeURIComponent(escape(atob(txt))))}}
+async function exportar(msg){
+  const data = JSON.stringify(S, null, 2), filename = 'progreso-arquitectura-pc-' + hoy() + '.json';
+  try{const c = window.claude; const dl = c && c.use ? await c.use('downloads') : null; if (dl) {await dl.save({filename, data}); msg('Archivo guardado ✓'); return}}catch(e){}
+  try{const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'application/json'})); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); msg('Archivo descargado ✓')}catch(e){msg('No se pudo descargar: usa "Copiar JSON"')}
+}
+function importar(o, msg){if (!valido(o)) {msg('Ese archivo no parece una copia de este curso ni del curso del móvil'); return} Object.assign(S, mezcla(S, o)); apunta('sync', 'Progreso importado y fusionado', '#00a6c7'); save(); pintaTodo(); msg('Progreso recuperado y fusionado ✓'); confeti(50)}
+
+/* ===== XP, niveles y efectos ===== */
+function nivel(){let i = 0; while (i < NIV.length - 1 && S.xp >= NIV[i + 1][0]) i++; const ini = NIV[i][0], fin = NIV[i + 1] ? NIV[i + 1][0] : ini + 1500; return {n: i + 1, nom: NIV[i][1], pct: Math.min(100, 100 * (S.xp - ini) / (fin - ini)), falta: fin - S.xp, sig: NIV[i + 1] && NIV[i + 1][1]}}
+let ultimoClick = {x: innerWidth / 2, y: innerHeight / 2};
+addEventListener('pointerdown', e => ultimoClick = {x: e.clientX, y: e.clientY}, true);
+function sumaXP(n){
+  if (!n) return; racha(); const antes = nivel().n; S.xp += n;
+  if (S.hoyxp.dia !== hoy()) S.hoyxp = {dia: hoy(), xp: 0};
+  const antesMeta = S.hoyxp.xp < META; S.hoyxp.xp += n;
+  save(); pintaTop(); pintaPanel();
+  if (!calma()) {const f = document.createElement('div'); f.className = 'xpf'; f.textContent = '+' + n + ' XP'; f.style.left = (ultimoClick.x - 30) + 'px'; f.style.top = (ultimoClick.y - 40) + 'px'; document.body.appendChild(f); setTimeout(() => f.remove(), 1000)}
+  const d = nivel(); if (d.n > antes) {flash('¡Nivel ' + d.n + '!'); apunta('nivel', 'Subes a nivel ' + d.n + ': ' + d.nom, '#ffb800'); save(); confeti(80)}
+  else if (antesMeta && S.hoyxp.xp >= META) {flash('¡Meta del día!'); apunta('meta', 'Meta del día cumplida (' + META + ' XP)', '#00b37e'); save(); confeti(70)}
+}
+const calma = () => document.documentElement.dataset.modo === 'calma';
+function flash(txt){if (calma()) return; const c = $('#combo'); c.textContent = txt; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go')}
+function confeti(n){if (calma() || matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < n; i++) {const d = document.createElement('i'); d.className = 'conf'; d.style.background = COL[i % COL.length]; document.body.appendChild(d);
+  const x = (Math.random() - .5) * innerWidth * 1.1, y = -Math.random() * innerHeight * .5 - 60, r = Math.random() * 720;
+  d.animate([{transform: 'translate(0,0) rotate(0)', opacity: 1}, {transform: `translate(${x}px,${y}px) rotate(${r}deg)`, opacity: 1, offset: .45}, {transform: `translate(${x * 1.2}px,${innerHeight * .7}px) rotate(${r * 2}deg)`, opacity: 0}], {duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)'}).onfinish = () => d.remove()}}
+async function copiar(txt, btn){
+  let ok = false; try{await navigator.clipboard.writeText(txt); ok = true}catch(e){}
+  if (!ok) {const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ok = document.execCommand('copy')}catch(e){} ta.remove()}
+  if (btn) {const o = btn.textContent; btn.textContent = ok ? 'Copiado ✓' : 'Selecciónalo a mano'; setTimeout(() => btn.textContent = o, 1400)}
+}
+// Cada línea del código lleva debajo su explicación (explica.js). El botón Copiar copia solo el código.
+const codeHTML = c => c ? `<div class="code"><div class="pre">${String(c).split('\n').map(l => {const e = explicaComando(l, c);
+  return `<span class="cl"${e ? ` data-e="${esc(e)}"` : ''}><code class="cx${/^\s*#/.test(l) ? ' cm' : ''}">${esc(l) || ' '}</code>${e ? `<small>${esc(e)}</small>` : ''}</span>`}).join('')}</div>
+  <div class="cbar"><button data-lumi>🔊 Lumi, explícalo</button><button data-notas>${U.notas === false ? 'Ver notas' : 'Ocultar notas'}</button><button data-copy="${esc(c)}">Copiar</button></div></div>` : '';
+
+/* ===== Progreso por tema ===== */
+const PT = n => PREGUNTAS.filter(q => q.t === n);
+function prog(t){
+  const L = t.lecciones.length, lv = t.lecciones.filter(l => S.lecc[l.id]).length;
+  const qs = PT(t.n), qa = qs.filter(q => S.aciertos[q.id]).length;
+  const ps = t.labs.reduce((s, l) => s + l.pasos.length, 0), pd = t.labs.reduce((s, l) => s + Object.keys(S.labs[l.id] || {}).length, 0);
+  const jr = t.retos.length + t.averias.length, jd = t.retos.filter(r => S.retos[r.id]).length + t.averias.filter(a => S.averias[a.id]).length;
+  const parts = [[L ? lv / L : 1, .3], [qs.length ? qa / qs.length : 1, .3], [ps ? pd / ps : 1, .2], [jr ? jd / jr : 1, .2]];
+  return {pct: Math.round(100 * parts.reduce((s, [v, w]) => s + Math.min(1, v) * w, 0)), lv, L, qa, Q: qs.length, pd, ps, jd, jr};
+}
+function siguiente(){
+  const g1 = GLOSARIO.filter(g => g.parte === 1), gk = g1.filter(g => S.glos[g.id]).length;
+  if (gk < 25 && !Object.keys(S.lecc).length) return {t: T0, txt: 'Glosario: aprende las palabras básicas (' + gk + ' de ' + g1.length + ')', g: true};
+  for (const t of TEMAS) {const l = t.lecciones.find(l => !S.lecc[l.id]); if (l) return {t, txt: 'Lección: ' + l.t, tab: 'aprende', lv: l.nv, li: t.lecciones.filter(x => x.nv === l.nv).indexOf(l)}; const p = prog(t); if (p.qa < p.Q) return {t, txt: 'Test del tema', tab: 'test'}; const lab = t.labs.find(l => Object.keys(S.labs[l.id] || {}).length < l.pasos.length); if (lab) return {t, txt: 'Lab: ' + lab.t, tab: 'labs'}}
+  return {t: null, txt: 'Examen tipo carnet'};
+}
+
+/* ===== Cabecera, menú y panel ===== */
+function pintaTop(){
+  const d = nivel();
+  $('#xpb').innerHTML = `<span class="pill" title="Nivel"><span class="gem"></span>${d.n} · ${esc(d.nom)}</span><div class="bar" title="${d.sig ? 'Te faltan ' + d.falta + ' XP para ' + d.sig : ''}"><i style="width:${d.pct}%"></i></div><b>${S.xp} XP</b>`;
+  $('#racha').innerHTML = `<span class="flame"></span>${S.racha || 0} ${S.racha === 1 ? 'día' : 'días'}`;
+  const r = ruta(); document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r.v));
+}
+function pintaSide(){
+  const r = ruta();
+  $('#side').innerHTML = '<h3>Temas</h3>' + `<a class="tl ${r.v === 'glosario' ? 'on' : ''}" href="#tema-0" style="--tc:#7a3cff"><span class="ring" style="--p:${progG().pct}"><span>0</span></span><span><b>Glosario</b><small>Empieza aquí · ${progG().pct}%</small></span></a>` + TEMAS.map(t => {const p = prog(t).pct; return `<a class="tl ${r.t && r.t.n === t.n ? 'on' : ''}" href="#tema-${t.n}" style="--tc:${col(t)}"><span class="ring" style="--p:${p}"><span>${t.n}</span></span><span><b>${esc(t.titulo)}</b><small>${esc(t.peso)} · ${p}%</small></span></a>`}).join('');
+}
+const hace = ts => {const s = (Date.now() - ts) / 1000; if (s < 60) return 'ahora'; if (s < 3600) return Math.floor(s / 60) + ' min'; if (s < 86400) return Math.floor(s / 3600) + ' h'; return Math.floor(s / 86400) + ' d'};
+function panelHTML(){
+  const hx = S.hoyxp.dia === hoy() ? S.hoyxp.xp : 0, sg = siguiente();
+  return `<div class="box"><h3>Hoy</h3><div class="goal"><span class="ring" style="--p:${Math.min(100, 100 * hx / META)}"><span>${hx}</span></span><div><b>Meta: ${META} XP</b><br><span class="k">${hx >= META ? '¡Cumplida! Lo que hagas ahora es extra.' : 'Te faltan ' + (META - hx) + ' XP'}</span></div></div></div>
+  <div class="box" style="background:#2f6bff;color:#fff;border-color:#2f6bff"><h3>Siguiente paso</h3><p style="margin:0 0 10px;font-weight:700">${sg.t ? 'Tema ' + sg.t.n + ' · ' : ''}${esc(sg.txt)}</p><button class="btn s" style="background:#fff;color:#2f6bff" data-sig>Vamos →</button></div>
+  <div class="box"><h3>Lo último que hiciste</h3>${S.log.length ? `<ul class="log">${S.log.slice(-8).reverse().map(l => `<li><i style="background:${esc(l.c)}"></i><span>${esc(l.txt)}</span><time>${hace(l.ts)}</time></li>`).join('')}</ul><a href="#progreso" class="k">Ver todo el historial →</a>` : '<p class="k" style="margin:0">Aquí verás tu historial. Empieza por una lección.</p>'}</div>
+  <div class="box"><h3>Tu memoria</h3><p class="k" id="syncst" style="margin:0 0 10px">${esc(nube.estado)}</p><div class="row"><button class="btn s" data-exp>Exportar JSON</button><label class="btn s l" style="cursor:pointer">Importar<input type="file" accept=".json,application/json" data-imp hidden></label></div><div class="msg" data-msg></div></div>
+  <div class="box" id="instala" hidden><h3>Ábrelo como app</h3><p class="k" style="margin:0 0 10px">Instálalo en tu PC con su propia ventana.</p><button class="btn s c" id="instbtn">Instalar</button></div>`;
+}
+function pintaPanel(){const p = $('#panel'); p.innerHTML = panelHTML(); bindPanel(p); instala()}
+function bindPanel(p){
+  const msg = t => {const m = p.querySelector('[data-msg]'); if (m) m.textContent = t};
+  p.querySelector('[data-exp]').onclick = () => exportar(msg);
+  p.querySelector('[data-imp]').onchange = e => {const f = e.target.files[0]; if (!f) return; f.text().then(t => {try{importar(deCodigo(t), msg)}catch(er){msg('No he podido leer ese archivo')}})};
+  p.querySelector('[data-sig]').onclick = irSiguiente;
+}
+function irSiguiente(){const sg = siguiente(); if (sg.g) {location.hash = 'tema-0'; return} if (!sg.t) {location.hash = 'examen'; return} U.tab[sg.t.n] = sg.tab; if (sg.lv != null) {U.lv[sg.t.n] = sg.lv; U.li[sg.t.n + '-' + sg.lv] = sg.li} saveUI(); if (location.hash === '#tema-' + sg.t.n) render(); else location.hash = 'tema-' + sg.t.n}
+async function instala(){
+  try{const c = window.claude; const d = c && c.use ? await c.use('desktop') : null; if (!d || !d.install) return; const st = await d.install.state(); const b = $('#instala'); if (!b) return;
+    if (st === 'available') {b.hidden = false; $('#instbtn').onclick = () => d.install.request().catch(() => {})}
+  }catch(e){}
+}
+
+/* ===== Rutas ===== */
+function ruta(){const h = location.hash.slice(1); const m = h.match(/^tema-(\d+)$/); if (m && m[1] === '0') return {v: 'glosario', t: T0}; if (m) {const t = TEMAS.find(x => x.n === +m[1]); if (t) return {v: 'tema', t}} return {v: ['examen', 'rayo', 'progreso'].includes(h) ? h : 'inicio'}}
+let juego = null, tick = null;
+function render(){
+  clearInterval(tick); juego = null;
+  const r = ruta(), m = $('#main');
+  document.documentElement.style.setProperty('--c', r.v === 'glosario' ? '#7a3cff' : r.t ? col(r.t) : '#ff3d7f');
+  pintaTop(); pintaSide();
+  if (r.v !== 'tema') Profe.pagina(r.v, TOURS[r.v] || TOURS.inicio, {glosario: {sel: '.th h1', t: 'Estás en el glosario, las palabras del oficio.'}, examen: {sel: '.res h1', t: 'Estás en el examen tipo carnet.'}, rayo: {sel: '.res h1', t: 'Estás en el Rayo de sesenta segundos.'}, progreso: {sel: '.th h1', t: 'Estás en tu progreso.'}}[r.v] || {sel: '.next', t: 'Estás en la portada. Tu siguiente paso es este de aquí.'});
+  if (r.v === 'glosario') glosario(); else if (r.v === 'tema') tema(r.t); else if (r.v === 'examen') examenIntro(); else if (r.v === 'rayo') rayoIntro(); else if (r.v === 'progreso') progreso(); else inicio();
+  m.scrollTop = 0; if (innerWidth <= 820) scrollTo(0, 0);
+}
+function pintaTodo(){const r = ruta(); pintaTop(); pintaSide(); pintaPanel(); if (r.v === 'inicio' || r.v === 'progreso') render()}
+
+/* ===== Inicio ===== */
+function inicio(){
+  const sg = siguiente(), tot = TEMAS.reduce((s, t) => s + prog(t).pct, 0) / TEMAS.length, aprob = S.examenes.filter(e => e.apto).length;
+  const lt = TEMAS.reduce((s, t) => s + t.lecciones.length, 0), lv = Object.keys(S.lecc).length;
+  $('#main').innerHTML = `<section class="hero"><div><h1>Arquitectura de software, de cero a experto</h1><p>Lecciones cortas por nivel, esquemas señalados, ejercicios de diseño, retos de respuesta escrita y el examen tipo carnet. Todo suma XP y todo se guarda.</p>
+    <div class="row"><button class="btn c" data-sig>Seguir donde lo dejé</button><a class="btn l" href="#examen">Hacer un examen</a></div></div>
+    <div class="next"><span class="k">TU SIGUIENTE PASO</span><h2>${sg.t ? 'Tema ' + sg.t.n + '. ' + esc(sg.t.titulo) : '¡Todo visto!'}</h2><p style="margin:0;font-size:18px">${esc(sg.txt)}</p><button class="btn" data-sig>Empezar →</button></div></section>
+    <div class="grid"><a class="tile" href="#tema-0" style="--tc:#7a3cff"><span class="n">0</span><div><h3>Glosario: la jerga del arquitecto</h3><span style="font-weight:800;opacity:.85">Empieza aquí · ${GLOSARIO.length} palabras · ${progG().pct}%</span><div class="pb"><i style="width:${progG().pct}%"></i></div></div></a>${TEMAS.map(t => {const p = prog(t).pct; return `<a class="tile ${DK(col(t)) ? 'dk' : ''}" href="#tema-${t.n}" style="--tc:${col(t)}"><span class="n">${t.n}</span><div><h3>${esc(t.titulo)}</h3><span style="font-weight:800;opacity:.85">${esc(t.peso)} · ${esc(t.tiempo)} · ${p}%</span><div class="pb"><i style="width:${p}%"></i></div></div></a>`}).join('')}</div>
+    <div class="stats"><div class="stat"><b>${Math.round(tot)}%</b><span class="k">del curso completado</span></div><div class="stat"><b>${lv}/${lt}</b><span class="k">lecciones vistas</span></div><div class="stat"><b>${Object.keys(S.aciertos).filter(k => PQ[k]).length}/${PREGUNTAS.length}</b><span class="k">preguntas acertadas</span></div><div class="stat"><b>${aprob}</b><span class="k">exámenes aprobados</span></div></div>`;
+  $('#main').querySelectorAll('[data-sig]').forEach(b => b.onclick = irSiguiente);
+}
+
+/* ===== Lumi: tour de cada página ===== */
+const TOURS = {
+  inicio: [{sel: '.hero h1', t: '¡Bienvenida a tu curso de arquitectura! Esta es la portada.'}, {sel: '.next', t: 'Aquí te digo siempre cuál es tu siguiente paso. Si no sabes por dónde seguir, pulsa Empezar.'}, {sel: '.grid', t: 'Y aquí están todos los temas, del cero al diez. El cero es el glosario: ¡empieza por ahí!'}, {sel: '#nav', t: 'Arriba tienes el examen tipo carnet, el Rayo de sesenta segundos y tu progreso.'}],
+  temaIntro: t => [{sel: '.th h1', t: `Estás en el tema ${t.n}: ${t.titulo}.`}, {sel: '.tabs', t: 'Estas son las pestañas del tema: Aprende, Cómo funciona, Esquemas, Ejercicios, Reto escrito, Qué harías y Test. Ve de izquierda a derecha.'}],
+  aprende: [{sel: '#tb .lv', t: 'Las lecciones van por niveles: Cero, Junior, Senior y Experto. Empieza siempre por Cero.'}, {sel: '#tb .dots', t: 'Estos circulitos son las lecciones del nivel. Se ponen verdes cuando las ves.'}],
+  flujo: [{sel: '.flow', t: 'Esto es el dibujo de cómo funciona, paso a paso. Puedes tocar cualquier cajita.'}],
+  pantallas: [{sel: '.ptchips', t: 'Aquí tienes esquemas de verdad, dibujados y señalados: diagramas, documentos y contratos.'}, {sel: '.ptley', t: 'Toca un número y se ilumina esa parte.'}],
+  labs: [{sel: '.lab header', t: 'Esto es un ejercicio de diseño: lo haces en papel, en una pizarra o con Mermaid.'}, {sel: '.step .ck', t: 'Haz cada paso y márcalo aquí con un toque. ¡Cada paso suma puntos!'}, {sel: '.lab .code button', t: 'Con Copiar te llevas la plantilla o el diagrama a tu editor.'}],
+  terminal: [{sel: '#tb .q', t: 'Aquí te hago una pregunta.'}, {sel: '#cmd', t: 'Escribes la respuesta aquí, con tus palabras o el término exacto, y pulsas Enter.'}, {sel: '[data-pis]', t: 'Si te atascas, pide una pista. ¡Sin miedo!'}],
+  averias: [{sel: '#tb .qtxt', t: 'Esto es un caso real, como los que salen en el trabajo y en las entrevistas.'}, {sel: '#tb .opts', t: 'Elige qué harías. Así se entrena el criterio de arquitecto, que te lo van a preguntar seguro.'}],
+  test: [{sel: '#tb .qtxt', t: 'Preguntas del tema. Las que falles te las vuelvo a preguntar más tarde.'}, {sel: '#tb .opts', t: 'Toca la respuesta, o pulsa uno, dos, tres o cuatro.'}],
+  chuleta: [{sel: '#tb .cols', t: 'La chuleta: frases de la jerga y trucos para repasar en un minuto antes de la entrevista.'}],
+  glosario: [{sel: '.th h1', t: 'Esto es el glosario: las palabras del oficio.'}, {sel: '.lv', t: 'Parte uno, lo básico. Parte dos, lo avanzado.'}, {sel: '.chips', t: 'Puedes filtrar por tema, por ejemplo Datos o Integración.'}, {sel: '.tabs', t: 'Y elegir cómo estudiar: tarjetas, test de todo, lista con buscador o mini test.'}],
+  examen: [{sel: '.res h1', t: 'El examen tipo carnet: treinta preguntas y solo puedes fallar tres.'}, {sel: '#go', t: 'Cuando estés lista, pulsa aquí. ¡Tú puedes!'}],
+  rayo: [{sel: '.res h1', t: 'El Rayo: sesenta segundos para contestar todas las que puedas.'}, {sel: '#go', t: 'Pulsa para empezar. ¡A tope!'}],
+  progreso: [{sel: '.stats', t: 'Aquí ves todo lo que llevas: puntos, racha y exámenes.'}, {sel: '.bars', t: 'Y cuánto llevas de cada tema.'}, {sel: '[data-exp]', t: 'Con este botón guardas una copia de tu progreso.'}]
+};
+
+/* ===== Tema ===== */
+const TABS = [['aprende', 'Aprende'], ['flujo', 'Cómo funciona'], ['pantallas', 'Esquemas'], ['labs', 'Ejercicios'], ['terminal', 'Reto escrito'], ['averias', '¿Qué harías?'], ['test', 'Test'], ['chuleta', 'Chuleta']];
+function tema(t){
+  const tab = U.tab[t.n] || 'aprende', p = prog(t);
+  const cnt = {aprende: p.lv + '/' + p.L, labs: p.pd + '/' + p.ps, terminal: t.retos.filter(r => S.retos[r.id]).length + '/' + t.retos.length, averias: t.averias.filter(a => S.averias[a.id]).length + '/' + t.averias.length, test: p.qa + '/' + p.Q, pantallas: PANTALLAS.filter(p => p.t === t.n).length};
+  $('#main').innerHTML = `<div class="th"><span class="big">${t.n}</span><div><span class="k">${esc(t.peso)} · ${esc(t.tiempo)} · ${p.pct}% hecho</span><h1>${esc(t.titulo)}</h1><p>${esc(t.frase)}</p></div></div>
+    <div class="tabs" role="tablist">${TABS.filter(([k]) => (k !== 'terminal' || t.retos.length) && (k !== 'pantallas' || PANTALLAS.some(p => p.t === t.n))).map(([k, n]) => `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" data-tab="${k}">${n}${cnt[k] ? `<span class="ct">${cnt[k]}</span>` : ''}</button>`).join('')}</div><div id="tb"></div>`;
+  $('#main').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {U.tab[t.n] = b.dataset.tab; saveUI(); tema(t)});
+  Profe.pagina('tab-' + tab, [...(TOURS.temaIntro(t).slice(1)), ...(TOURS[tab] || [])], {sel: '.th h1', t: `Estás en el tema ${t.n}, ${t.titulo}. Pestaña ${(TABS.find(x => x[0] === tab) || [, ''])[1]}.`});
+  ({aprende, flujo, pantallas, labs, terminal, averias, test: testTema, chuleta})[tab](t, $('#tb'));
+}
+function pantallas(t, el){
+  const ps = PANTALLAS.filter(p => p.t === t.n); let i = Math.min(U.pi?.[t.n] || 0, ps.length - 1);
+  const pinta = () => {const p = ps[i];
+    el.innerHTML = `<div class="chips ptchips">${ps.map((x, k) => `<button class="${k === i ? 'on' : ''}" data-pi="${k}">${k + 1}. ${esc(x.titulo)}</button>`).join('')}</div>
+    <article class="card ptcard"><span class="tag">Esquema ${i + 1} de ${ps.length}</span><h2>${esc(p.titulo)}</h2>${pantallaHTML(p)}
+    <div class="navc"><button class="btn l" data-pp ${i ? '' : 'disabled'}>‹ Anterior</button><button class="btn c" data-pn>${i < ps.length - 1 ? 'Siguiente esquema →' : 'A los ejercicios →'}</button></div></article>`;
+    const ve = k => {i = k; (U.pi = U.pi || {})[t.n] = k; saveUI(); pinta()};
+    el.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => ve(+b.dataset.pi));
+    el.querySelector('[data-pp]').onclick = () => ve(i - 1);
+    el.querySelector('[data-pn]').onclick = () => {if (i < ps.length - 1) ve(i + 1); else {U.tab[t.n] = 'labs'; saveUI(); tema(t)}};
+    teclas = e => {if (e.key === 'ArrowRight' && i < ps.length - 1) ve(i + 1); else if (e.key === 'ArrowLeft' && i) ve(i - 1)};
+    const marca = n => {const b = el.querySelector(`.ptley li[data-ptm="${n}"]`), pt = el.querySelector('.pt'); if (b && pt && pt.dataset.sel !== String(n)) b.click()};
+    Profe.explica({tema: t.n, titulo: p.titulo, texto: p.marcas.map(m => m.es + ': ' + m.d).join(' '), frases: [{t: 'Mira este esquema: ' + p.titulo + '.'}, ...p.marcas.map(m => ({t: `Número ${m.n}: ${m.es}. En inglés, ${m.en}. ${m.d}`, antes: () => {marca(m.n); Profe.senala(el.querySelector(`.pt [data-ptz~="${m.n}"]`))}}))],
+      si: () => el.querySelector('[data-pn]').click()});
+  };
+  pinta();
+}
+function aprende(t, el){
+  const lv = U.lv[t.n] ?? 0, ls = t.lecciones.filter(l => l.nv === lv), key = t.n + '-' + lv;
+  let i = Math.min(U.li[key] || 0, ls.length - 1); if (i < 0) i = 0;
+  const l = ls[i];
+  el.innerHTML = `<div class="lv">${LVN.map((n, k) => {const a = t.lecciones.filter(x => x.nv === k); return `<button class="${k === lv ? 'on' : ''}" style="--lc:${LVC[k]}" data-lv="${k}"><i></i>${n}<small>${a.filter(x => S.lecc[x.id]).length} de ${a.length} vistas</small></button>`}).join('')}</div>
+  ${l ? `<article class="card" style="--lc:${LVC[lv]}"><span class="tag">${LVN[lv]} · ${i + 1} de ${ls.length}</span>${S.lecc[l.id] ? ' <span class="done">Vista</span>' : ''}<h2>${esc(l.t)}</h2><div class="d">${conGlos(esc(l.d))}</div>${codeHTML(l.code)}${l.ojo ? `<div class="ojo"><b>Ojo:</b><span>${esc(l.ojo)}</span></div>` : ''}
+    <div class="navc"><button class="btn l" data-prev ${i === 0 ? 'disabled' : ''}>‹ Anterior</button><button class="btn c" data-ok>${S.lecc[l.id] ? 'Siguiente →' : '¡Entendido! +5 XP'}</button><span class="hint"><span class="kbd">←</span> <span class="kbd">→</span> para moverte</span></div>
+    <div class="dots">${ls.map((x, k) => `<button class="${S.lecc[x.id] ? 'v' : ''} ${k === i ? 'on' : ''}" data-i="${k}" aria-label="Lección ${k + 1}">${k + 1}</button>`).join('')}</div></article>` : '<p class="empty">No hay lecciones en este nivel.</p>'}`;
+  el.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => {U.lv[t.n] = +b.dataset.lv; saveUI(); aprende(t, el)});
+  el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {U.li[key] = +b.dataset.i; saveUI(); aprende(t, el)});
+  if (!l) return;
+  const ir = d => {const ni = i + d; if (ni >= 0 && ni < ls.length) {U.li[key] = ni; saveUI(); aprende(t, el)} else if (ni >= ls.length) {if (lv < 3) {U.lv[t.n] = lv + 1; saveUI(); flash(LVN[lv + 1] + '!'); aprende(t, el)} else {U.tab[t.n] = 'test'; saveUI(); confeti(60); tema(t)}}};
+  el.querySelector('[data-prev]').onclick = () => ir(-1);
+  el.querySelector('[data-ok]').onclick = () => {if (!S.lecc[l.id]) {S.lecc[l.id] = 1; S.vistas[t.id] = Math.max(S.vistas[t.id] || 0, 1); apunta('leccion', 'Tema ' + t.n + ' · ' + l.t, LVC[lv]); sumaXP(5); if (ls.every(x => S.lecc[x.id])) {confeti(50); flash('Nivel ' + LVN[lv] + ' ✓')} pintaSide()} ir(1)};
+  teclas = e => {if (e.key === 'ArrowRight') el.querySelector('[data-ok]').click(); if (e.key === 'ArrowLeft') ir(-1)};
+  Profe.explica({tema: t.n, titulo: l.t, texto: l.d, code: l.code, ojo: l.ojo, sel: {titulo: '#tb .card h2', texto: '#tb .card .d', code: '#tb .card .code', ojo: '#tb .card .ojo', boton: '#tb [data-ok]'}, si: () => el.querySelector('[data-ok]').click()});
+}
+function flujo(t, el){
+  let i = 0;
+  const pinta = () => {el.innerHTML = `<div class="flow">${t.flujo.map((f, k) => `<div class="fs">${k ? '<span class="ar"></span>' : ''}<button class="${k === i ? 'on' : ''}" style="background:${COL[(t.n + k) % COL.length]};${DK(COL[(t.n + k) % COL.length]) ? 'color:#22163b' : ''}" data-f="${k}"><b>${k + 1}</b>${esc(f.t)}</button></div>`).join('')}</div>
+    <article class="card"><span class="tag">Paso ${i + 1} de ${t.flujo.length}</span><h2>${esc(t.flujo[i].t)}</h2><div class="d">${conGlos(esc(t.flujo[i].d))}</div><div class="navc"><button class="btn l" data-p ${i ? '' : 'disabled'}>‹</button><button class="btn c" data-n>${i < t.flujo.length - 1 ? 'Siguiente paso →' : 'A las lecciones →'}</button></div></article>`;
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {i = +b.dataset.f; pinta()});
+    el.querySelector('[data-p]').onclick = () => {if (i) {i--; pinta()}};
+    el.querySelector('[data-n]').onclick = () => {if (i < t.flujo.length - 1) {i++; pinta()} else {U.tab[t.n] = 'aprende'; saveUI(); tema(t)}};
+    teclas = e => {if (e.key === 'ArrowRight') el.querySelector('[data-n]').click(); if (e.key === 'ArrowLeft') el.querySelector('[data-p]').click()};
+    Profe.explica({tema: t.n, titulo: 'Paso ' + (i + 1) + ': ' + t.flujo[i].t, texto: t.flujo[i].d, sel: {antes: '.flow button.on', texto: '#tb .card .d', boton: '#tb [data-n]'}, si: () => el.querySelector('[data-n]').click()});
+  };
+  pinta();
+}
+function labs(t, el){
+  el.innerHTML = t.labs.map(lab => {const h = S.labs[lab.id] || {}, n = Object.keys(h).length, tot = lab.pasos.length;
+    return `<section class="lab" data-lab="${lab.id}"><header><h2>${esc(lab.t)}</h2>${n === tot ? '<span class="done">Completado</span>' : ''}<span class="k">${lab.min} min · ${n}/${tot} pasos</span><div class="pb"><i style="width:${100 * n / tot}%"></i></div></header>
+    <p style="margin:0 0 6px;font-weight:700;color:var(--mute)">Objetivo: ${esc(lab.obj)}</p>
+    ${lab.pasos.map((p, k) => `<div class="step ${h[k] ? 'hecho' : ''}"><button class="ck" data-p="${k}" aria-pressed="${!!h[k]}" aria-label="Marcar paso ${k + 1}">${h[k] ? '✓' : k + 1}</button><div><div class="tx">${esc(p.t)}</div>${codeHTML(p.code)}${p.ok ? `<div class="okv">Deberías ver: ${esc(p.ok)}</div>` : ''}</div></div>`).join('')}</section>`}).join('') + '<p class="hint">Marca cada paso cuando lo hayas hecho (en papel, en la pizarra o en tu editor). Cada paso suma 10 XP y el ejercicio completo 30 más.</p>';
+  el.querySelectorAll('[data-lab]').forEach(sec => {const lab = t.labs.find(l => l.id === sec.dataset.lab);
+    sec.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {const h = S.labs[lab.id] = S.labs[lab.id] || {}, k = b.dataset.p;
+      if (h[k]) {delete h[k]; save()} else {h[k] = 1; apunta('lab', 'Ejercicio "' + lab.t + '" · paso ' + (+k + 1), col(t)); sumaXP(10);
+        if (Object.keys(h).length === lab.pasos.length) {apunta('lab', 'Ejercicio completado: ' + lab.t, '#00b37e'); sumaXP(30); confeti(90); flash('¡Ejercicio hecho!')}}
+      const y = $('#main').scrollTop; labs(t, el); $('#main').scrollTop = y; pintaSide()})});
+}
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ');
+function terminal(t, el){
+  const pend = t.retos.filter(r => !S.retos[r.id]); let r = pend[0] || t.retos[Math.floor(Math.random() * t.retos.length)], fallos = 0;
+  const pinta = () => {
+    if (!el.isConnected) return;
+    el.innerHTML = `<div class="term"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="k" style="color:#c3b6dc;margin-left:8px">Reto ${t.retos.indexOf(r) + 1} de ${t.retos.length} · ${t.retos.filter(x => S.retos[x.id]).length} superados</span></div>
+      <div class="q">${esc(r.q)}</div><form class="in" id="tf"><b>›</b><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Escribe tu respuesta"></form><div class="out" id="out"></div>
+      <div class="row" style="margin-top:14px"><button class="btn s l" data-pis>Pista</button><button class="btn s l" data-sol>Ver solución</button><button class="btn s c" data-otro>Otro reto →</button></div></div>
+      <div class="dots">${t.retos.map((x, k) => `<button class="${S.retos[x.id] ? 'v' : ''} ${x === r ? 'on' : ''}" style="--lc:${col(t)}" data-r="${k}">${k + 1}</button>`).join('')}</div>
+      <p class="hint" style="margin-top:14px">Escribe la respuesta (el nombre del patrón, el término o el número) y pulsa Enter. No importan mayúsculas ni tildes. Acertar a la primera da 15 XP.</p>`;
+    const out = $('#out'), inp = $('#cmd'); inp.focus();
+    $('#tf').onsubmit = e => {e.preventDefault(); const v = norm(inp.value); if (!v) return;
+      if (r.a.some(a => new RegExp(a, 'i').test(v))) {out.innerHTML = `<span class="ok">✓ Correcto.</span>\n<span>${esc(r.sol)}</span>${explicaComando(r.sol) ? `\n<span class="pi">↳ ${esc(explicaComando(r.sol))}</span>` : ''}`; if (!S.retos[r.id]) {S.retos[r.id] = 1; apunta('reto', 'Reto: ' + r.sol, '#1e1636'); sumaXP(fallos ? 8 : 15); pintaSide()} confeti(30); setTimeout(() => {const n = t.retos.find(x => !S.retos[x.id]); if (n) {r = n; fallos = 0; pinta()}}, 1400)}
+      else {fallos++; out.innerHTML = `<span class="ko">✗ No es eso${fallos >= 2 ? '. Prueba la pista o mira la solución.' : '. Inténtalo otra vez.'}</span>`; el.querySelector('.term').classList.remove('shake'); void el.offsetWidth; el.querySelector('.term').classList.add('shake')}};
+    el.querySelector('[data-pis]').onclick = () => {const s = r.sol.split(' '); out.innerHTML = `<span class="pi">Pista: empieza por "${esc(s.length > 2 ? s.slice(0, 1).join(' ') : r.sol.slice(0, 2))} …"${r.pista ? '\n' + esc(r.pista) : ''}</span>`; inp.focus()};
+    el.querySelector('[data-sol]').onclick = () => {fallos = 9; out.innerHTML = `<span class="pi">Solución: ${esc(r.sol)}</span>${explicaComando(r.sol) ? `\n<span class="pi">↳ ${esc(explicaComando(r.sol))}</span>` : ''}\nEscríbela tú para memorizarla.`; inp.focus()};
+    el.querySelector('[data-otro]').onclick = () => {const i = t.retos.indexOf(r); r = t.retos[(i + 1) % t.retos.length]; fallos = 0; pinta()};
+    el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {r = t.retos[+b.dataset.r]; fallos = 0; pinta()});
+  };
+  pinta();
+}
+function averias(t, el){
+  const pend = t.averias.filter(a => !S.averias[a.id]); let a = pend[0] || t.averias[0];
+  const pinta = () => {
+    const ord = shuffle(a.o.map((_, k) => k));
+    el.innerHTML = `<article class="card qcard av"><span class="alerta">● Caso real</span><div class="qtxt">${esc(a.s)}</div><p class="k" style="margin-top:-8px">¿Qué harías?</p>
+      <div class="opts">${ord.map((o, k) => `<button class="opt" data-o="${o}" style="background:${OPTC[k]}"><span class="n">${k + 1}</span>${esc(a.o[o])}</button>`).join('')}</div><div id="fb"></div>
+      <div class="dots">${t.averias.map((x, k) => `<button class="${S.averias[x.id] ? 'v' : ''} ${x === a ? 'on' : ''}" style="--lc:${col(t)}" data-a="${k}">${k + 1}</button>`).join('')}</div></article>
+      <h2 style="margin:30px 0 12px">Más casos: piensa y despliega</h2>${t.sipasa.map(s => `<details class="sp"><summary>${esc(s.s)}</summary><ol>${s.m.map(m => `<li>${esc(m)}</li>`).join('')}</ol><b>Clave:</b> ${esc(s.c)}</details>`).join('')}`;
+    responder(el.querySelector('.opts'), o => o === a.ok, ok => {
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'ko'}"><b>${ok ? '¡Bien visto!' : 'Casi. Lo primero era: ' + esc(a.o[a.ok])}</b>${esc(a.e)}</div><div class="navc"><button class="btn c" data-sig>Siguiente caso →</button></div>`;
+      if (ok && !S.averias[a.id]) {S.averias[a.id] = 1; apunta('averia', 'Caso resuelto: ' + a.s, '#ff3b5c'); sumaXP(15); confeti(35); pintaSide()}
+      $('#fb').querySelector('[data-sig]').onclick = () => {const n = t.averias.find(x => !S.averias[x.id] && x !== a) || t.averias[(t.averias.indexOf(a) + 1) % t.averias.length]; a = n; pinta()};
+    });
+    el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {a = t.averias[+b.dataset.a]; pinta()});
+  };
+  pinta();
+}
+function chuleta(t, el){
+  const pr = S.niveles[t.id] || {};
+  el.innerHTML = `<div class="cols"><div class="box"><h3>${t.n === 10 ? 'Tus historias' : 'Así suena un arquitecto'}</h3>${t.comandos.map(c => `<div class="cmd"><div><b>${esc(c.c)}</b><small>${esc(c.q)}</small></div></div>`).join('')}</div>
+    <div><div class="box" style="margin-bottom:18px"><h3>Trucos</h3>${t.trucos.map(x => `<div class="ojo" style="margin:0 0 10px">${esc(x)}</div>`).join('')}</div>
+    <div class="box chk"><h3>¿Qué dominas ya?</h3><p class="k" style="margin-top:-6px">Para entrar en el equipo, apunta al nivel Senior.</p>${t.niveles.map((n, a) => `<div style="margin-top:8px"><span class="tag" style="--lc:${LVC[a] || '#7a3cff'}">${esc(n.n)}</span>${n.p.map((x, b) => {const k = a + '-' + b; return `<label><input type="checkbox" id="nv-${t.id}-${k}" data-nv="${k}" ${pr[k] ? 'checked' : ''}><span>${esc(x)}</span></label>`}).join('')}</div>`).join('')}</div></div></div>`;
+  el.querySelectorAll('[data-nv]').forEach(i => i.onchange = () => {(S.niveles[t.id] = S.niveles[t.id] || {})[i.dataset.nv] = i.checked; if (i.checked) apunta('domino', 'Ya domino: ' + i.nextElementSibling.textContent, '#00b37e'); save(); pintaPanel()});
+}
+
+/* ===== Tema 0: glosario ===== */
+const GQ = PREGUNTAS.filter(q => !q.t);
+function progG(){const k = GLOSARIO.filter(g => S.glos[g.id]).length, a = GQ.filter(q => S.aciertos[q.id]).length; return {pct: Math.round(100 * (.6 * k / GLOSARIO.length + .4 * a / GQ.length)), k, a}}
+function glosario(){
+  const parte = U.gp ?? 1, cat = U.gc || '', tab = U.gt || 'tarjetas';
+  const pool = GLOSARIO.filter(g => (!parte || g.parte === parte) && (!cat || g.cat === cat)), pg = progG();
+  const n1 = GLOSARIO.filter(g => g.parte === 1), n2 = GLOSARIO.filter(g => g.parte === 2), kn = a => a.filter(g => S.glos[g.id]).length;
+  $('#main').innerHTML = `<div class="th"><span class="big" style="color:#7a3cff">0</span><div><span class="k">Empieza aquí · ${GLOSARIO.length} palabras · ${pg.k} sabidas · ${pg.pct}% hecho</span><h1>Glosario: las palabras del oficio</h1><p>Cada palabra en una línea y con un ejemplo. Gira la tarjeta, di si la sabes y pasa a la siguiente. En las lecciones, las palabras subrayadas se explican al pulsarlas.</p></div></div>
+    <div class="lv">${[[1, 'Parte 1 · Lo básico', n1], [2, 'Parte 2 · Lo avanzado', n2], [0, 'Todo junto', GLOSARIO]].map(([k, n, a]) => `<button class="${parte === k ? 'on' : ''}" style="--lc:${['#7a3cff', '#00b37e', '#ff3d7f'][k]}" data-gp="${k}"><i></i>${n}<small>${kn(a)} de ${a.length} sabidas</small></button>`).join('')}</div>
+    <div class="chips"><button class="${!cat ? 'on' : ''}" data-gc="">Todas</button>${GCAT.map(c => `<button class="${cat === c ? 'on' : ''}" style="--gc:${GCOL[c]}" data-gc="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${[['tarjetas', 'Tarjetas'], ['todo', 'Test de todo'], ['lista', 'Lista y buscador'], ['test', 'Mini test (10)']].map(([k, n]) => `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" data-gt="${k}">${n}${k === 'tarjetas' ? `<span class="ct">${kn(pool)}/${pool.length}</span>` : ''}</button>`).join('')}</div><div id="tb"></div>`;
+  const m = $('#main');
+  m.querySelectorAll('[data-gp]').forEach(b => b.onclick = () => {U.gp = +b.dataset.gp; saveUI(); glosario()});
+  m.querySelectorAll('[data-gc]').forEach(b => b.onclick = () => {U.gc = b.dataset.gc; saveUI(); glosario()});
+  m.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => {U.gt = b.dataset.gt; saveUI(); glosario()});
+  const el = $('#tb');
+  if (!pool.length) {el.innerHTML = '<p class="empty">No hay palabras con este filtro.</p>'; return}
+  if (tab === 'lista') return glosLista(el, pool);
+  if (tab === 'todo') return repasoTodo(el, pool, parte, cat);
+  if (tab === 'test') {const ids = new Set(pool.map(g => 'g-' + g.id)); return testTema(T0, el, GQ.filter(q => ids.has(q.id)), () => {U.gt = 'tarjetas'; saveUI(); glosario()})}
+  glosTarjetas(el, pool);
+}
+function glosTarjetas(el, pool){
+  let cola = [...pool.filter(g => !S.glos[g.id]), ...pool.filter(g => S.glos[g.id])], i = 0, girada = false;
+  const pinta = () => {
+    const sab = pool.filter(g => S.glos[g.id]).length;
+    const g = cola[i % cola.length], c = gcol(g), tm = g.tema ? TEMAS[g.tema - 1] : null;
+    el.innerHTML = `<div class="exh"><span class="k">Tarjeta ${i % cola.length + 1} de ${cola.length}</span><div class="prog"><i style="width:${100 * sab / pool.length}%;background:#00b37e"></i></div><span class="pill">${sab} sabidas</span></div>
+      <div class="flip ${girada ? 'on' : ''}" style="--fc:${c}" tabindex="0" role="button" aria-label="Girar tarjeta">
+        <div class="cara f"><span class="tag" style="--lc:#ffffff33">${esc(g.cat)} · Parte ${g.parte}</span>${S.glos[g.id] ? ' <span class="done">Ya la sabes</span>' : ''}<h2>${esc(g.t)}</h2><span class="k" style="color:#ffffffcc">¿Sabes qué es? Pulsa para girar <span class="kbd" style="border-color:#ffffff66">Espacio</span></span></div>
+        <div class="cara b"><span class="tag" style="--lc:${c}">${esc(g.t)}</span><div class="def">${esc(g.d)}</div><div class="ej"><b>Ejemplo:</b> ${esc(g.ej)}</div>${tm ? `<a class="k" href="#tema-${tm.n}">Lo verás en el Tema ${tm.n}: ${esc(tm.titulo)} →</a>` : ''}</div></div>
+      <div class="navc" style="justify-content:center"><button class="btn l" data-rep>↺ Repasar luego</button><button class="btn g" data-se>¡La sé! ${S.glos[g.id] ? '' : '+3 XP'}</button><span class="hint"><span class="kbd">←</span> repasar · <span class="kbd">→</span> la sé</span></div>`;
+    const f = el.querySelector('.flip'); f.onclick = e => {if (e.target.closest('a')) return; girada = !girada; f.classList.toggle('on', girada)};
+    el.querySelector('[data-rep]').onclick = () => {cola.push(cola.splice(i % cola.length, 1)[0]); girada = false; pinta()};
+    el.querySelector('[data-se]').onclick = () => {
+      if (!S.glos[g.id]) {S.glos[g.id] = 1; apunta('glosario', 'Palabra aprendida: ' + g.t, c); sumaXP(3); pintaSide()
+        const s2 = pool.filter(x => S.glos[x.id]).length; if (s2 === pool.length) {confeti(120); flash('¡Todas!')} else if (s2 % 10 === 0) {confeti(40); flash(s2 + ' palabras')}}
+      i++; girada = false; pinta()};
+    teclas = e => {if (e.key === ' ' || e.key === 'Enter') {e.preventDefault(); f.click()} else if (e.key === 'ArrowRight') el.querySelector('[data-se]').click(); else if (e.key === 'ArrowLeft') el.querySelector('[data-rep]').click()};
+    Profe.explica({qid: 'g-' + g.id, ejemplo: g.ej, texto: g.d, frases: [{t: 'La palabra es: ' + g.t + '.', antes: () => Profe.senala('.flip')}, {t: '¿Sabes qué es? Te lo cuento.'}, {t: 'Significa: ' + g.d, antes: () => {if (!girada) f.click()}}, {t: 'Por ejemplo: ' + g.ej}], titulo: g.t,
+      si: () => el.querySelector('[data-se]').click(), otraVez: () => el.querySelector('[data-rep]').click()});
+  };
+  pinta();
+}
+/* Test de todo: todas las palabras mezcladas; las falladas vuelven a salir hasta acertarlas */
+function repasoTodo(el, pool, parte, cat){
+  const clave = parte + '|' + cat, ids = new Set(pool.map(g => 'g-' + g.id));
+  let R = LS.get('rep', null);
+  if (R) R.cola = R.cola.filter(id => PQ[id]);
+  const nuevo = () => ({clave, cola: shuffle(GQ.filter(q => ids.has(q.id)).map(q => q.id)), total: ids.size, primera: 0, fall: {}, ini: Date.now()});
+  const intro = () => {
+    const hay = R && R.cola.length && R.clave === clave;
+    el.innerHTML = `<div class="card" style="--lc:#7a3cff;max-width:820px"><span class="tag">Test de todo · ${pool.length} palabras</span><h2>Todas las palabras de este filtro, mezcladas</h2><div class="d">Si fallas una, vuelve a salir un poco más adelante, mezclada con las demás, hasta que la aciertes. Puedes dejarlo a medias: se guarda solo.</div>
+      <div class="navc">${hay ? `<button class="btn c" data-go="seguir">Seguir (quedan ${R.cola.length})</button><button class="btn l" data-go="nuevo">Empezar de cero</button>` : '<button class="btn c" data-go="nuevo">Empezar</button>'}</div></div>`;
+    el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {if (b.dataset.go === 'nuevo') R = nuevo(); LS.set('rep', R); paso()});
+    teclas = e => {if (e.key === 'Enter') el.querySelector('[data-go]').click()};
+  };
+  const paso = () => {
+    if (!R.cola.length) {
+      const peores = Object.entries(R.fall).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      apunta('glosario', 'Test de todo el glosario terminado: ' + R.primera + '/' + R.total + ' a la primera', '#7a3cff'); sumaXP(80); confeti(150); flash('¡Todas!');
+      el.innerHTML = `<div class="res"><div class="big" style="color:#7a3cff">${R.primera}/${R.total}</div><h2>a la primera. ¡Y ya las has acertado todas!</h2>${peores.length ? `<p class="k">Las que más te costaron: ${peores.map(([id, n]) => esc((GID[id.slice(2)] || {t: id}).t) + ' (' + n + ')').join(' · ')}</p>` : '<p class="k">Ni un fallo. Impresionante.</p>'}<div class="row" style="justify-content:center;margin-top:16px"><button class="btn c" data-otra>Otra vez</button></div></div>`;
+      LS.set('rep', null); R = null; el.querySelector('[data-otra]').onclick = () => {R = nuevo(); LS.set('rep', R); paso()}; teclas = null; return}
+    const q = PQ[R.cola[0]], pend = new Set(R.cola), aprendidas = R.total - pend.size, porRep = [...pend].filter(id => R.fall[id]).length;
+    el.innerHTML = `<div class="exh"><span class="k">${aprendidas} de ${R.total} acertadas</span><div class="prog"><i style="width:${100 * aprendidas / R.total}%;background:#7a3cff"></i></div><span class="pill">Quedan ${pend.size}</span>${porRep ? `<span class="pill" style="border-color:var(--ko)">${porRep} falladas por repetir</span>` : ''}</div>` + preguntaHTML(q, R.fall[q.id] ? '<span class="tag" style="--lc:var(--ko)">Otra vez esta</span> ' : '');
+    responder(el.querySelector('.opts'), o => o === 0, bien => {
+      R.cola.shift();
+      if (bien) {if (!R.fall[q.id]) R.primera++; if (!S.aciertos[q.id]) {S.aciertos[q.id] = 1} const g = GID[q.id.slice(2)]; if (g && !S.glos[g.id]) {S.glos[g.id] = 1} sumaXP(R.fall[q.id] ? 4 : 6); confeti(12)}
+      else {R.fall[q.id] = (R.fall[q.id] || 0) + 1; const pos = Math.min(R.cola.length, 3 + Math.floor(Math.random() * Math.max(1, R.cola.length - 2))); R.cola.splice(pos, 0, q.id)}
+      LS.set('rep', R);
+      $('#fb').innerHTML = `<div class="fb ${bien ? 'ok' : 'ko'}"><b>${bien ? '¡Bien!' : 'Era: ' + esc(q.o[0]) + ' (te la volveré a preguntar)'}</b>${esc(q.e)}</div><div class="navc"><button class="btn c" data-sig>Siguiente →</button></div>`;
+      $('#fb [data-sig]').onclick = paso; pintaSide();
+    });
+  };
+  if (R && R.clave === clave && R.cola.length) intro(); else {R = R && R.clave === clave ? R : null; intro()}
+}
+function glosLista(el, pool){
+  el.innerHTML = `<input class="bus" id="glbus" type="search" placeholder="Busca una palabra: SLO, pod, drift…" aria-label="Buscar en el glosario"><div id="gll"></div>`;
+  const pinta = () => {
+    const q = $('#glbus').value.trim().toLowerCase(), res = pool.filter(g => !q || (g.t + ' ' + g.d + ' ' + g.ej).toLowerCase().includes(q));
+    $('#gll').innerHTML = res.length ? GCAT.filter(c => res.some(g => g.cat === c)).map(c => `<h3 class="gch" style="color:${GCOL[c]}">${esc(c)}</h3>${res.filter(g => g.cat === c).map(g => `<div class="gli" style="--gc:${gcol(g)}"><label class="gk"><input type="checkbox" data-k="${g.id}" ${S.glos[g.id] ? 'checked' : ''}><span class="sr">Ya la sé</span></label><div><b>${esc(g.t)}</b><p>${esc(g.d)}</p><small><b>Ejemplo:</b> ${esc(g.ej)}</small></div></div>`).join('')}`).join('') : '<p class="empty">Nada con esa búsqueda.</p>';
+    $('#gll').querySelectorAll('[data-k]').forEach(i => i.onchange = () => {const g = GID[i.dataset.k]; if (i.checked) {S.glos[g.id] = 1; apunta('glosario', 'Palabra aprendida: ' + g.t, gcol(g)); sumaXP(3)} else {delete S.glos[g.id]; save()} pintaSide()});
+  };
+  $('#glbus').oninput = pinta; pinta();
+}
+function popGlos(b){
+  const g = GID[b.dataset.g]; if (!g) return; let p = $('#gpop'); if (!p) {p = document.createElement('div'); p.id = 'gpop'; document.body.appendChild(p)}
+  p.innerHTML = `<b style="color:${gcol(g)}">${esc(g.t)}</b><p>${esc(g.d)}</p><small><b>Ejemplo:</b> ${esc(g.ej)}</small><div class="row" style="margin-top:10px"><button class="btn s g" data-pk>${S.glos[g.id] ? 'Ya la sabes ✓' : '¡La sé! +3 XP'}</button><button class="btn s l" data-pc>Cerrar</button></div>`;
+  const r = b.getBoundingClientRect(); p.style.left = Math.min(innerWidth - 360, Math.max(10, r.left)) + 'px'; p.style.top = (r.bottom + 8 + 220 > innerHeight ? r.top - 8 - p.offsetHeight : r.bottom + 8) + 'px'; p.hidden = false;
+  p.querySelector('[data-pc]').onclick = () => p.hidden = true;
+  p.querySelector('[data-pk]').onclick = () => {if (!S.glos[g.id]) {S.glos[g.id] = 1; apunta('glosario', 'Palabra aprendida: ' + g.t, gcol(g)); sumaXP(3); pintaSide()} p.hidden = true};
+}
+
+/* ===== Preguntas ===== */
+function preguntaHTML(q, cab){
+  const ord = shuffle([0, 1, 2, 3]);
+  return `<article class="card qcard">${cab || ''}<span class="tag" style="--lc:${q.t ? col(TEMAS[q.t - 1]) : '#7a3cff'}">${q.t ? 'Tema ' + q.t : 'Glosario'}</span><div class="qtxt">${esc(q.q)}</div>
+    <div class="opts">${ord.map((o, k) => `<button class="opt" data-o="${o}" style="background:${OPTC[k]}"><span class="n">${k + 1}</span>${esc(q.o[o])}</button>`).join('')}</div><div id="fb"></div><p class="hint" style="margin-top:14px">Responde con <span class="kbd">1</span>–<span class="kbd">4</span> y sigue con <span class="kbd">Enter</span></p></article>`;
+}
+function responder(box, esOk, fin){
+  const bs = [...box.querySelectorAll('.opt')];
+  bs.forEach(b => b.onclick = () => {if (box.dataset.done) return; box.dataset.done = 1; const o = +b.dataset.o, ok = esOk(o);
+    bs.forEach(x => {const xo = +x.dataset.o; if (esOk(xo)) x.classList.add('bien'); else if (x === b) x.classList.add('mal'); else x.classList.add('dim')}); fin(ok, o);
+    if (Profe.on()) {const fb = document.querySelector('#fb'), c = fb && fb.cloneNode(true); if (c) {c.querySelectorAll('.sgl,button,.navc').forEach(n => n.remove()); c.querySelectorAll('code,pre,b,div').forEach(n => n.before(' '))} Profe.respuesta(ok, c ? c.textContent.replace(/^(¡Bien!|Era:)/, '') : '')}});
+  if (Profe.on()) {const q = box.closest('.qcard'), qt = q && q.querySelector('.qtxt'); if (qt) {const c = qt.cloneNode(true); c.querySelectorAll('.sgl').forEach(n => n.remove()); Profe.lee('Pregunta: ' + c.textContent)}}
+  teclas = e => {const n = +e.key; if (n >= 1 && n <= bs.length && !box.dataset.done) bs[n - 1].click(); else if (e.key === 'Enter' && box.dataset.done) {const s = document.querySelector('#fb [data-sig]'); if (s) s.click()}};
+}
+function testTema(t, el, qsIn, volver){
+  const qs = qsIn || PT(t.n), no = shuffle(qs.filter(q => !S.aciertos[q.id])), si = shuffle(qs.filter(q => S.aciertos[q.id]));
+  const lista = [...no, ...si].slice(0, 10), n0 = lista.length, fallada = new Set(); let i = 0, ok = 0, combo = 0;
+  const pinta = () => {
+    if (i >= lista.length) {const pct = ok / n0; apunta('test', (t.n ? 'Test tema ' + t.n : 'Test glosario') + ': ' + ok + '/' + n0 + ' a la primera', t.n ? col(t) : '#7a3cff'); save(); if (pct >= .8) confeti(80);
+      el.innerHTML = `<div class="res"><div class="big" style="color:var(--c)">${ok}/${n0}</div><p class="k">a la primera${fallada.size ? ' · y las ' + fallada.size + ' falladas, repetidas hasta acertarlas' : ''}</p><h2>${pct === 1 ? '¡Perfecto!' : pct >= .8 ? '¡Muy bien!' : pct >= .5 ? 'Vas bien, otra ronda y lo clavas' : 'Repasa las lecciones y vuelve'}</h2><div class="row" style="justify-content:center;margin-top:20px"><button class="btn c" data-otra>Otra ronda</button><button class="btn l" data-lec>Repasar lecciones</button></div></div>`;
+      el.querySelector('[data-otra]').onclick = () => testTema(t, el, qsIn, volver); el.querySelector('[data-lec]').onclick = () => {if (volver) return volver(); U.tab[t.n] = 'aprende'; saveUI(); tema(t)}; teclas = null; return}
+    const q = lista[i];
+    el.innerHTML = `<div class="exh"><span class="k">Pregunta ${i + 1} de ${lista.length}${fallada.has(lista[i].id) ? ' · repaso de una fallada' : ''}</span><div class="prog"><i style="width:${100 * i / lista.length}%;background:var(--c)"></i></div><span class="pill">${ok} aciertos${combo > 1 ? ' · combo x' + Math.min(combo, 5) : ''}</span></div>` + preguntaHTML(q);
+    responder(el.querySelector('.opts'), o => o === 0, bien => {
+      if (bien && !fallada.has(q.id)) ok++; if (!bien && !fallada.has(q.id)) fallada.add(q.id); if (!bien) {const pos = Math.min(lista.length, i + 3 + Math.floor(Math.random() * Math.max(1, lista.length - i - 2))); lista.splice(pos, 0, q)}
+      if (bien) {combo++; const pts = (S.aciertos[q.id] ? 2 : 10) * Math.min(combo, 3); S.aciertos[q.id] = 1; sumaXP(pts); if (combo > 1) flash('x' + Math.min(combo, 5)); confeti(combo > 2 ? 30 : 14)} else combo = 0;
+      $('#fb').innerHTML = `<div class="fb ${bien ? 'ok' : 'ko'}"><b>${bien ? '¡Bien!' : 'Era: ' + esc(q.o[0])}</b>${esc(q.e)}</div><div class="navc"><button class="btn c" data-sig>${i < lista.length - 1 ? 'Siguiente →' : 'Ver resultado'}</button></div>`;
+      $('#fb [data-sig]').onclick = () => {i++; pinta()}; pintaSide();
+    });
+  };
+  pinta();
+}
+
+/* ===== Examen tipo carnet ===== */
+function examenIntro(){
+  const ult = S.examenes.slice(-5).reverse();
+  $('#main').innerHTML = `<div class="res"><span class="k">EXAMEN TIPO CARNET</span><h1 style="font-size:48px;margin:10px 0">30 preguntas de todo. Máximo 3 fallos.</h1><p style="font-size:19px;color:var(--mute)">Tienes 30 minutos y 3 vidas. Al cuarto fallo, suspendes. Al final repasas solo lo que fallaste.</p>
+    <div class="hearts" style="justify-content:center;margin:20px 0"><i></i><i></i><i></i></div><button class="btn c" id="go" style="font-size:20px;padding:14px 30px">Empezar examen</button>
+    ${ult.length ? `<div class="box" style="margin-top:30px;text-align:left"><h3>Tus últimos exámenes</h3><table><tr><th>Fecha</th><th>Aciertos</th><th>Fallos</th><th>Resultado</th></tr>${ult.map(e => `<tr><td>${esc(e.fecha)}</td><td>${esc(e.ok)}</td><td>${esc(e.f)}</td><td><b style="color:${e.apto ? 'var(--ok)' : 'var(--ko)'}">${e.apto ? 'APTA' : 'No apta'}</b></td></tr>`).join('')}</table></div>` : ''}</div>`;
+  $('#go').onclick = examen;
+}
+function examen(){
+  juego = {qs: shuffle([...shuffle(PREGUNTAS.filter(q => q.t)).slice(0, 25), ...shuffle(PREGUNTAS.filter(q => !q.t)).slice(0, 5)]), i: 0, ok: 0, fallos: [], fin: Date.now() + 30 * 60e3};
+  const m = $('#main');
+  const pinta = () => {
+    const g = juego; if (!g) return;
+    if (g.fallos.length > 3 || g.i >= g.qs.length || Date.now() > g.fin) return finExamen();
+    const q = g.qs[g.i];
+    m.innerHTML = `<div class="exh"><div class="hearts">${[0, 1, 2].map(k => `<i class="${g.fallos.length > k ? 'off' : ''}"></i>`).join('')}</div><div class="prog"><i style="width:${100 * g.i / 30}%"></i></div><span class="pill">${g.i + 1}/30</span><span class="pill mono" id="tm"></span></div>` + preguntaHTML(q);
+    responder(m.querySelector('.opts'), o => o === 0, bien => {
+      if (bien) {g.ok++; S.aciertos[q.id] = 1; save()} else g.fallos.push(q);
+      $('#fb').innerHTML = `<div class="fb ${bien ? 'ok' : 'ko'}"><b>${bien ? 'Correcto' : g.fallos.length > 3 ? 'Cuarto fallo' : 'Fallo ' + g.fallos.length + ' de 3'}</b>${bien ? '' : 'Era: ' + esc(q.o[0])}</div><div class="navc"><button class="btn c" data-sig>${g.fallos.length > 3 || g.i === 29 ? 'Ver resultado' : 'Siguiente →'}</button></div>`;
+      $('#fb [data-sig]').onclick = () => {g.i++; pinta()};
+    });
+  };
+  const reloj = () => {if (!juego) return; const s = Math.max(0, Math.round((juego.fin - Date.now()) / 1000)); const e = $('#tm'); if (e) e.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) finExamen()};
+  tick = setInterval(reloj, 1000); pinta(); reloj();
+}
+function finExamen(){
+  clearInterval(tick); const g = juego; if (!g) return; juego = null;
+  const apto = g.fallos.length <= 3 && g.i >= 30;
+  S.examenes.push({f: g.fallos.length, ok: g.ok, apto, fecha: hoy()}); S.examenes = S.examenes.slice(-100);
+  apunta('examen', 'Examen carnet: ' + (apto ? 'APTA' : 'no apta') + ' (' + g.fallos.length + ' fallos)', apto ? '#00b37e' : '#ff3b5c');
+  sumaXP(apto ? 100 : g.ok * 2); if (apto) {confeti(150); flash('¡APTA!')}
+  const porT = {}; g.fallos.forEach(q => porT[q.t] = (porT[q.t] || 0) + 1);
+  $('#main').innerHTML = `<div class="res"><div class="big" style="color:${apto ? 'var(--ok)' : 'var(--ko)'}">${apto ? 'APTA' : 'No apta'}</div><h2>${g.ok} aciertos · ${g.fallos.length} fallos</h2><p style="color:var(--mute);font-size:18px">${apto ? '¡Así se hace! Aprueba 3 seguidos y estás lista.' : 'Mira qué fallaste y repasa esos temas.'}</p>
+    <div class="row" style="justify-content:center"><button class="btn c" id="otra">Otro examen</button><a class="btn l" href="#inicio">Inicio</a></div></div>
+    ${g.fallos.length ? `<h2 style="margin:20px 0 10px">Repasa lo que fallaste</h2>${Object.keys(porT).length ? `<p class="k">Temas a repasar: ${Object.entries(porT).map(([n, c]) => `<a href="#tema-${n}">Tema ${n} (${c})</a>`).join(' · ')}</p>` : ''}${g.fallos.map(q => `<details class="sp" open><summary>${esc(q.q)}</summary><p><b style="color:var(--ok)">${esc(q.o[0])}</b></p><p style="margin:0">${esc(q.e)}</p></details>`).join('')}` : ''}`;
+  $('#otra').onclick = examen; teclas = null; pintaSide();
+}
+
+/* ===== Rayo ===== */
+function rayoIntro(){
+  $('#main').innerHTML = `<div class="res"><span class="k">CONTRARRELOJ</span><h1 style="font-size:48px;margin:10px 0">Rayo: 60 segundos</h1><p style="font-size:19px;color:var(--mute)">Contesta todas las que puedas. Cada acierto suma y las rachas multiplican.</p><p style="font-size:22px;font-weight:800">Tu récord: ${S.rayo}</p><button class="btn c" id="go" style="font-size:20px;padding:14px 30px;background:#2f6bff">¡Ya!</button></div>`;
+  $('#go').onclick = rayo;
+}
+function rayo(){
+  juego = {qs: shuffle(PREGUNTAS), i: 0, pts: 0, combo: 0, fin: Date.now() + 60e3};
+  const m = $('#main');
+  const pinta = () => {
+    const g = juego; if (!g) return; const q = g.qs[g.i % g.qs.length];
+    m.innerHTML = `<div class="exh"><span class="pill mono" id="tm" style="font-size:22px"></span><div class="prog"><i id="tb" style="background:#2f6bff"></i></div><span class="pill">${g.pts} puntos${g.combo > 1 ? ' · x' + Math.min(g.combo, 5) : ''}</span></div>` + preguntaHTML(q);
+    responder(m.querySelector('.opts'), o => o === 0, bien => {if (!juego) return; if (bien) {g.combo++; g.pts += Math.min(g.combo, 5); if (g.combo > 2) flash('x' + Math.min(g.combo, 5))} else g.combo = 0; g.i++; setTimeout(pinta, bien ? 250 : 900)});
+    reloj();
+  };
+  const reloj = () => {const g = juego; if (!g) return; const ms = Math.max(0, g.fin - Date.now()); const e = $('#tm'); if (e) e.textContent = Math.ceil(ms / 1000) + ' s'; const b = $('#tb'); if (b) b.style.width = (100 * ms / 60e3) + '%'; if (!ms) finRayo()};
+  tick = setInterval(reloj, 250); pinta();
+}
+function finRayo(){
+  clearInterval(tick); const g = juego; if (!g) return; juego = null;
+  const rec = g.pts > S.rayo; if (rec) S.rayo = g.pts; apunta('rayo', 'Rayo: ' + g.pts + ' puntos' + (rec ? ' (¡récord!)' : ''), '#2f6bff'); save(); sumaXP(g.pts * 2); if (rec) {confeti(120); flash('¡Récord!')}
+  $('#main').innerHTML = `<div class="res"><div class="big" style="color:#2f6bff">${g.pts}</div><h2>${rec ? '¡Nuevo récord!' : 'Récord: ' + S.rayo + '. ¡A por él!'}</h2><p style="font-size:18px">+${g.pts * 2} XP</p><div class="row" style="justify-content:center"><button class="btn c" id="otra" style="background:#2f6bff">Otra vez</button><a class="btn l" href="#inicio">Inicio</a></div></div>`;
+  $('#otra').onclick = rayo; teclas = null;
+}
+
+/* ===== Mi progreso ===== */
+function progreso(){
+  const ap = S.examenes.filter(e => e.apto).length;
+  $('#main').innerHTML = `<div class="th"><div><span class="k">TU MEMORIA</span><h1>Mi progreso</h1><p>Todo lo que haces se guarda solo en este navegador y en tu cuenta. Exporta el JSON para tener una copia o para llevarlo a otro sitio. También puedes importar el JSON del curso del móvil.</p></div></div>
+    <div class="stats"><div class="stat"><b>${S.xp}</b><span class="k">XP · nivel ${nivel().n} ${esc(nivel().nom)}</span></div><div class="stat"><b>${S.racha || 0}</b><span class="k">días de racha</span></div><div class="stat"><b>${ap}/${S.examenes.length}</b><span class="k">exámenes aprobados</span></div><div class="stat"><b>${S.rayo}</b><span class="k">récord en Rayo</span></div></div>
+    <div class="cols"><div class="box bars"><h3>Por tema</h3><div class="b"><a href="#tema-0">0. Glosario</a><div class="t"><i style="width:${progG().pct}%;background:#7a3cff"></i></div><span>${progG().pct}%</span></div>${TEMAS.map(t => {const p = prog(t); return `<div class="b"><a href="#tema-${t.n}">${t.n}. ${esc(t.titulo.split(':')[0])}</a><div class="t"><i style="width:${p.pct}%;background:${col(t)}"></i></div><span>${p.pct}%</span></div>`}).join('')}
+      <table style="margin-top:14px"><tr><th>Tema</th><th>Lecciones</th><th>Preguntas</th><th>Pasos de ejercicios</th><th>Retos</th></tr>${TEMAS.map(t => {const p = prog(t); return `<tr><td>${t.n}</td><td>${p.lv}/${p.L}</td><td>${p.qa}/${p.Q}</td><td>${p.pd}/${p.ps}</td><td>${p.jd}/${p.jr}</td></tr>`}).join('')}</table></div>
+    <div><div class="box" style="margin-bottom:18px"><h3>Copia de seguridad</h3><div class="row"><button class="btn c" data-exp>Exportar JSON</button><button class="btn l" data-cop>Copiar JSON</button><label class="btn l" style="cursor:pointer">Importar archivo<input type="file" accept=".json,application/json" data-imp hidden></label></div>
+      <textarea id="pega" placeholder="…o pega aquí un JSON o un código de progreso y pulsa Fusionar"></textarea><div class="row" style="margin-top:8px"><button class="btn s" data-pega>Fusionar</button><button class="btn s l" data-borra style="margin-left:auto">Empezar de cero</button></div><div class="msg" id="pmsg"></div></div>
+      <div class="box"><h3>Historial completo</h3>${S.log.length ? `<ul class="log" style="max-height:520px;overflow:auto">${S.log.slice().reverse().map(l => `<li><i style="background:${esc(l.c)}"></i><span>${esc(l.txt)}</span><time>${new Date(l.ts).toLocaleString('es-ES', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</time></li>`).join('')}</ul>` : '<p class="k">Aún no hay nada. ¡Empieza una lección!</p>'}</div></div></div>`;
+  const m = $('#main'), msg = t => $('#pmsg').textContent = t;
+  m.querySelector('[data-exp]').onclick = () => exportar(msg);
+  m.querySelector('[data-cop]').onclick = e => copiar(JSON.stringify(S, null, 2), e.target);
+  m.querySelector('[data-imp]').onchange = e => {const f = e.target.files[0]; if (f) f.text().then(t => {try{importar(deCodigo(t), msg)}catch(er){msg('No he podido leer ese archivo')}})};
+  m.querySelector('[data-pega]').onclick = () => {try{importar(deCodigo($('#pega').value), msg)}catch(e){msg('Eso no parece un JSON de progreso')}};
+  let conf = 0; m.querySelector('[data-borra]').onclick = e => {if (!conf) {conf = 1; e.target.textContent = 'Pulsa otra vez para borrar todo'; msg('Exporta antes una copia si la quieres guardar.'); return} Object.assign(S, BASE()); S.ts = Date.now(); LS.set('s', S); nube.sube && nube.ref && nube.sube(); msg('Progreso borrado'); pintaTodo()};
+}
+
+/* ===== Arranque ===== */
+let teclas = null;
+document.addEventListener('keydown', e => {if ($('#modo') || e.target.closest('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return; if (teclas) teclas(e)});
+document.addEventListener('click', e => {
+  const nb = e.target.closest('[data-notas]'); if (nb) {U.notas = U.notas === false; saveUI(); document.documentElement.classList.toggle('sin-notas', U.notas === false); document.querySelectorAll('[data-notas]').forEach(x => x.textContent = U.notas === false ? 'Ver notas' : 'Ocultar notas'); return}
+  const lb = e.target.closest('[data-lumi]'); if (lb) {Profe.codigo(lb.closest('.code')); return}
+  const b = e.target.closest('[data-copy]'); if (b) copiar(b.dataset.copy, b); const gl = e.target.closest('.gl'); if (gl) {e.stopPropagation(); popGlos(gl); return} const p = $('#gpop'); if (p && !p.hidden && !e.target.closest('#gpop')) p.hidden = true});
+addEventListener('hashchange', () => {teclas = null; render()});
+siglasEn($('#main')); document.documentElement.classList.toggle('sin-notas', U.notas === false);
+addEventListener('claude:export', e => e.detail.setRows && e.detail.setRows('main', TEMAS.map(t => {const p = prog(t); return {Tema: t.n + '. ' + t.titulo, Progreso: p.pct + '%', Lecciones: p.lv + '/' + p.L, Preguntas: p.qa + '/' + p.Q, Ejercicios: p.pd + '/' + p.ps}})));
+if (S.hoyxp.dia !== hoy()) S.hoyxp = {dia: hoy(), xp: 0};
+/* ===== Modo calma / completo ===== */
+function ponModo(m){U.modo = m; saveUI(); document.documentElement.dataset.modo = m; const b = $('#modob'); if (b) b.textContent = m === 'calma' ? 'Modo calma' : m === 'profe' ? 'Con Lumi' : 'Modo completo'; Profe.activa(m === 'profe'); pintaPanel()}
+function pintaMub(){const b = $('#mub'); if (!b) return; const t = U.musica || 'no'; b.hidden = t === 'no'; b.textContent = (Musica.pausada() ? '▶ ' : '♪ ') + Musica.TIPOS[t]}
+function ponMusica(t, vol){U.musica = t; if (vol != null) U.vol = vol; saveUI(); Musica.vol(U.vol ?? .5); Musica.pon(t); setTimeout(pintaMub, 150)}
+function eligeModo(){
+  if ($('#modo')) return;
+  const d = document.createElement('div'); d.id = 'modo'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Elige cómo quieres estudiar');
+  const mu = U.musica || 'no';
+  d.innerHTML = `<div class="in"><h1>¿Cómo te apetece estudiar hoy?</h1><p class="k" style="font-size:17px">Tu progreso es el mismo en todos los modos. Puedes cambiarlo cuando quieras con el botón de arriba.</p>
+    <h3 class="paso">1. Música de fondo para concentrarte</h3>
+    <div class="mus">${Object.entries(Musica.TIPOS).map(([k, n]) => `<button class="${k === mu ? 'on' : ''}" data-mu="${k}">${{no: '🔇', lluvia: '🌧️', marron: '🌊', lofi: '🎧', piano: '🎹'}[k]} ${n}</button>`).join('')}
+      <label class="volu">Volumen <input type="range" id="vol" min="0" max="1" step=".05" value="${U.vol ?? .5}"></label></div>
+    <h3 class="paso">2. Elige tu modo (y empezamos)</h3>
+    <div class="ops"><button class="op calma ${U.modo === 'calma' ? 'ult' : ''}" data-m="calma"><h2>Minimalista</h2><p>Para cuando estés agobiada. Colores suaves, sin animaciones ni confeti. Solo lo que estás estudiando.</p></button>
+    <button class="op full ${U.modo === 'completo' || !U.modo ? 'ult' : ''}" data-m="completo"><h2>Completo</h2><p>Colores, puntos, rachas, combos y confeti. Todo el juego para engancharte.</p></button>
+    <button class="op lumi ${U.modo === 'profe' ? 'ult' : ''}" data-m="profe"><span class="cara" aria-hidden="true"><i></i><i></i></span><h2>Con Lumi, tu mini profe</h2><p>Una bolita muy cuqui que te explica cada cosa en voz alta, con cariño, y te pregunta si te ha quedado claro. Ideal si te cansas de leer.</p></button></div>
+    <label><input type="checkbox" id="nopreg" ${U.noPreg ? 'checked' : ''}> No volver a preguntar (lo cambias arriba)</label></div>`;
+  document.body.appendChild(d);
+  d.querySelectorAll('[data-mu]').forEach(b => b.onclick = () => {d.querySelectorAll('[data-mu]').forEach(x => x.classList.toggle('on', x === b)); ponMusica(b.dataset.mu, +$('#vol').value)});
+  $('#vol').oninput = e => {U.vol = +e.target.value; saveUI(); Musica.vol(U.vol)};
+  d.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {U.noPreg = $('#nopreg').checked; const sel = d.querySelector('[data-mu].on'); if (sel && sel.dataset.mu !== Musica.tipo()) ponMusica(sel.dataset.mu); d.remove(); ponModo(b.dataset.m); render()});
+  (d.querySelector('.ult') || d.querySelector('[data-m]')).focus();
+}
+$('#modob').onclick = eligeModo;
+Profe.conecta({xp: n => sumaXP(n)});
+$('#mub').onclick = () => {if (Musica.tipo() === 'no') Musica.pon(U.musica); else if (Musica.pausada()) Musica.sigue(); else Musica.pausa(); setTimeout(pintaMub, 150)};
+if (U.musica && U.musica !== 'no') {Musica.vol(U.vol ?? .5); const arranca = () => {if (Musica.tipo() === 'no' && U.musica !== 'no') Musica.pon(U.musica); setTimeout(pintaMub, 150)}; addEventListener('pointerdown', arranca, {once: true}); addEventListener('keydown', arranca, {once: true}); pintaMub()}
+document.documentElement.dataset.modo = U.modo || 'completo';
+render(); pintaPanel(); nube.inicia(); ponModo(U.modo || 'completo');
+if (!U.noPreg) eligeModo();
+}
+</script>
+</body>
+</html>

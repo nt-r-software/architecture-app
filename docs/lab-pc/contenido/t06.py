@@ -1,0 +1,55 @@
+# Tema 6. Datos: SQL, NoSQL, CAP y cachés
+T = dict(
+    lecciones=[
+        L(0, "SQL por defecto", "Relacional (PostgreSQL, MySQL, Aurora): tablas, JOINs, transacciones ACID, esquema claro. Si no tienes un motivo fuerte para otra cosa, empieza aquí."),
+        L(0, "Familias NoSQL", "Documentos (MongoDB, DynamoDB): un objeto por registro. Clave-valor (Redis): rapidísimo por clave. Columnas anchas (Cassandra): escrituras masivas. Grafos (Neo4j): relaciones. Búsqueda (Elasticsearch/OpenSearch): texto y filtros."),
+        L(0, "Transacción", "Todo o nada. Bloquear la habitación y crear la reserva van juntos: si falla uno, no queda ninguno.",
+          code="BEGIN;\nUPDATE inventario SET libres = libres - 1 WHERE hotel = 'PMI1' AND fecha = '2027-07-01' AND libres > 0;\nINSERT INTO reservas (id, hotel, fecha) VALUES ('123', 'PMI1', '2027-07-01');\nCOMMIT;"),
+        L(1, "Índices", "Aceleran las búsquedas a cambio de escrituras algo más lentas y espacio. Pon índice en lo que filtras y ordenas. EXPLAIN te dice si se usa.",
+          code="CREATE INDEX idx_reservas_cliente ON reservas (cliente_id);\nEXPLAIN SELECT * FROM reservas WHERE cliente_id = 42;"),
+        L(1, "CAP sin equivocarse", "Solo aplica cuando hay partición de red: o rechazas (consistencia) o respondes con datos quizá viejos (disponibilidad). Sin partición, PACELC: eliges entre latencia y consistencia."),
+        L(1, "Réplicas", "Réplica de lectura: reparte consultas (con retraso de replicación). Standby multi-AZ: para alta disponibilidad, no para leer. Tras escribir, lee de la primaria si el usuario necesita ver su cambio (read-your-writes)."),
+        L(1, "Patrones de caché", "Cache-aside (la app mira caché, si no, BD y guarda), write-through (escribe en ambas), TTL siempre. Invalidar al cambiar el dato. Ojo a la estampida cuando caduca una clave muy usada.",
+          ojo="Para disponibilidad hotelera, caché con TTL corto en la búsqueda; la reserva SIEMPRE comprueba contra el inventario real."),
+        L(2, "Sharding y particiones calientes", "Partir por una clave con muchos valores y tráfico repartido. Mala clave: fecha de hoy, un único hotel muy popular. Truco: añadir un sufijo aleatorio (write sharding) y agregar al leer."),
+        L(2, "Concurrencia: evitar vender dos veces", "Bloqueo pesimista (SELECT … FOR UPDATE) o optimista (columna versión: el UPDATE falla si alguien cambió antes). O un UPDATE condicional atómico (libres > 0).",
+          code="UPDATE inventario SET libres = libres - 1, version = version + 1\nWHERE hotel = 'PMI1' AND fecha = '2027-07-01' AND version = 7 AND libres > 0;"),
+        L(2, "Persistencia políglota", "Cada servicio su almacén: PostgreSQL para reservas, Redis para sesiones y caché, OpenSearch para búsqueda, S3 para documentos. Más piezas que operar: que cada una tenga motivo."),
+        L(3, "OLTP, OLAP y CDC", "La operación (OLTP) no se mezcla con la analítica (OLAP). CDC (Debezium, DMS) copia los cambios a un data lake/warehouse (S3 + Athena, Redshift, Snowflake, BigQuery) casi en tiempo real."),
+        L(3, "Data mesh y calidad de datos", "Data mesh: cada dominio publica sus datos como producto con dueño, esquema y calidad. Datos maestros (MDM): una sola verdad para clientes, hoteles, habitaciones y sus códigos en cada canal."),
+    ],
+    labs=[
+        LAB("t6-modelo", "Modelo de datos de reservas", "Diseñar el modelo relacional y sus índices.", 35, [
+            P("Dibuja el ER.", "erDiagram\n  CLIENTE ||--o{ RESERVA : hace\n  HOTEL ||--o{ HABITACION : tiene\n  RESERVA }o--|| HABITACION : ocupa"),
+            P("Escribe el CREATE TABLE de reservas e inventario.", "CREATE TABLE inventario (\n  hotel TEXT, tipo TEXT, fecha DATE, libres INT, version INT,\n  PRIMARY KEY (hotel, tipo, fecha)\n);"),
+            P("Escribe el UPDATE atómico que evita vender una habitación que no queda."),
+            P("Decide los índices para «reservas de un cliente» y «llegadas de mañana en un hotel».", ok="Cada consulta frecuente tiene su índice."),
+        ]),
+        LAB("t6-cache", "Estrategia de caché de disponibilidad", "Aguantar miles de búsquedas sin tumbar el inventario.", 25, [
+            P("Define la clave de caché: hotel + fechas + ocupantes."),
+            P("Elige TTL y justifícalo (frescura vs carga)."),
+            P("Decide cómo invalidar cuando cambia el inventario (evento InventarioCambiado)."),
+            P("Escribe qué pasa al reservar: la caché no se usa, se comprueba el inventario real.", ok="Búsqueda rápida y reserva consistente."),
+        ]),
+    ],
+    retos=[
+        R("¿Qué letra de ACID garantiza «todo o nada»? (la palabra)", [r"atomicidad", r"atomicity"], "atomicidad"),
+        R("Teorema que obliga a elegir entre consistencia y disponibilidad ante una partición de red:", [r"\bcap\b"], "CAP"),
+        R("Comando SQL para ver el plan de ejecución de una consulta:", [r"explain"], "EXPLAIN"),
+        R("Capturar los cambios de una BD y emitirlos como eventos (siglas):", [r"\bcdc\b", r"change data capture"], "CDC"),
+        R("Tiempo que vive un dato en caché (siglas):", [r"\bttl\b", r"time to live"], "TTL"),
+    ],
+    averias=[
+        A("Dos clientes reservan a la vez la última suite y ambas reservas se confirman.", ["Descuento atómico del inventario (UPDATE condicional o bloqueo optimista)", "Más caché", "Un cron que detecte duplicados", "Más réplicas de lectura"], 0,
+          "Condición de carrera: la comprobación y el descuento deben ser una sola operación."),
+        A("El informe de ocupación de dirección ralentiza la web de reservas cada mañana.", ["Sacar la analítica a una réplica o a un data warehouse con CDC", "Prohibir el informe", "Escalar verticalmente la BD", "Ejecutarlo más rápido"], 0,
+          "Separar OLTP de OLAP."),
+        A("Tras cambiar una tarifa, la web sigue mostrando la antigua durante una hora.", ["TTL demasiado largo o falta invalidación por evento", "La base de datos está rota", "El navegador del cliente", "Falta un índice"], 0,
+          "Caché sin invalidar: TTL corto o invalidar al publicar la tarifa."),
+    ],
+    preguntas=[
+        Q("El bloqueo optimista usa…", ["Una columna de versión que se comprueba al actualizar", "SELECT … FOR UPDATE siempre", "Una caché distribuida", "Un cron"], "Si alguien cambió antes, el UPDATE no afecta filas y reintentas."),
+        Q("Una réplica standby multi-AZ sirve sobre todo para…", ["Alta disponibilidad (failover)", "Escalar lecturas", "Analítica", "Backups en otra región"], "Las réplicas de lectura son otra cosa."),
+        Q("Read-your-writes significa…", ["Que tras escribir, el usuario ve su propio cambio", "Leer y escribir en la misma tabla", "Escribir en la caché", "No tener réplicas"], "Lee de la primaria justo después de escribir."),
+    ],
+)

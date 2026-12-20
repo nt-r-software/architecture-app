@@ -147,3 +147,4 @@ TRADE-OFFS: 301 (cachea, menos analítica) vs 302 (más carga, más datos)
 
 [Cuestionario del tema 10](../cuestionarios/tema-10.md)
 
+**Siguiente:** [Tema 11. Travel tech: arquitectura de una cadena hotelera](tema-11.md)

@@ -121,4 +121,13 @@ PANTALLAS = [
             M(4, "Diseño de alto nivel", "High-level design", "El recorrido de una petición de punta a punta.", [5, 6]),
             M(5, "Profundizar", "Deep dive", "Las partes difíciles de ESTE sistema.", 8),
             M(6, "Trade-offs", "Trade-offs", "Decir qué ganas y qué pierdes con cada opción.", 9)]},
+{"id": "p11-hotel", "t": 11, "tipo": "archivo", "titulo": "Contexto de una cadena hotelera: quién habla con quién", "nombre": "Pizarra · distribución hotelera",
+ "fuente": "https://opentravel.org/",
+ "lineas": ["  Huésped -> [Web / App: motor de reservas] --+", "                                              v", "  [Revenue mgmt] --tarifas--> [   CRS: inventario y reservas   ]", "                                 |        ^            |", "                         ARI (eventos)   reservas      | reservas", "                                 v        |            v", "                        [Channel manager]         [PMS de cada hotel]", "                         /       |       \\", "                   [Booking] [Expedia] [GDS: Amadeus, Sabre]", "  [Pasarela de pago: tokeniza]   [CRM + fidelización]   [Data warehouse]"],
+ "marcas": [M(1, "Canal directo", "Booking engine", "Web y app propias: el canal más rentable, con muchísimas búsquedas.", 0),
+            M(2, "El corazón: CRS", "Central Reservation System", "Inventario y reservas de toda la cadena. Aquí se evita el overbooking.", 2),
+            M(3, "Precios", "Revenue management", "Decide tarifas y las publica al CRS.", 2),
+            M(4, "Distribución a terceros", "Channel manager", "Empuja ARI a OTAs y GDS y recibe sus reservas.", [4, 6, 7, 8]),
+            M(5, "El hotel", "PMS", "Check-in, habitaciones y facturas. Recibe las reservas del CRS.", 6),
+            M(6, "Alrededor", "Payments, CRM, data", "Pagos PCI tokenizados, perfil del huésped y analítica.", 9)]},
 ]

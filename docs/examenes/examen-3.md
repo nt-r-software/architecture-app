@@ -114,19 +114,19 @@
 - C) La caché sustituye a la BD
 - D) La BD escribe en la caché sola
 
-**17. ¿Para qué se hacen estimaciones (back-of-the-envelope)?**
+**17. Look-to-book de 1000:1 significa que…**
 
-- A) No sirven para nada
-- B) Para dimensionar: peticiones/s, almacenamiento, ancho de banda
-- C) Para calcular el sueldo
-- D) Para impresionar con matemáticas
+- A) La web tarda 1000 ms
+- B) Hay 1000 búsquedas por cada reserva: necesitas caché
+- C) Hay 1000 reservas por búsqueda
+- D) Hay 1000 hoteles
 
-**18. ¿Qué significa la «S» de STRIDE?**
+**18. ¿Qué significa STAR en las preguntas de experiencia?**
 
-- A) Scaling
-- B) Security
-- C) SQL injection
-- D) Spoofing (suplantación)
+- A) Start, Test, Apply, Review
+- B) Sistema, Tiempo, Arquitectura, Riesgo
+- C) Seguridad, Test, API, Red
+- D) Situación, Tarea, Acción, Resultado
 
 **19. En C4, un «contenedor» es…**
 
@@ -156,12 +156,12 @@
 - C) Para ahorrar memoria
 - D) Para que los clientes no reintenten todos a la vez
 
-**23. OpenID Connect añade a OAuth 2.0…**
+**23. Primer paso en una entrevista de diseño de sistemas…**
 
-- A) Balanceo de carga
-- B) Cifrado de discos
-- C) Colas de mensajes
-- D) Identidad: saber quién es el usuario
+- A) Escribir código
+- B) Dibujar los microservicios
+- C) Elegir la base de datos
+- D) Aclarar requisitos funcionales y no funcionales
 
 **24. ¿Qué significa «pets vs cattle»?**
 
@@ -177,12 +177,12 @@
 - C) Sostenibilidad
 - D) Fiabilidad
 
-**26. Encuentran una clave de AWS en GitHub. Lo primero…**
+**26. En un acortador de URLs, ¿qué domina normalmente?**
 
-- A) Borrar el commit y olvidarlo
-- B) Esperar a ver si alguien la usa
-- C) Hacer el repo privado
-- D) Revocarla y rotarla inmediatamente
+- A) Las escrituras sobre las lecturas
+- B) Las subidas de vídeo
+- C) Los pagos
+- D) Las lecturas (redirecciones) sobre las escrituras
 
 **27. Según la ley de Conway…**
 
@@ -205,12 +205,12 @@
 - C) Un antivirus
 - D) Un traductor que protege tu modelo del modelo de otro sistema
 
-**30. ¿Qué hace el sharding?**
+**30. Según el modelo de responsabilidad compartida, ¿quién parchea el SO de una EC2?**
 
-- A) Reparte los datos entre varios servidores según una clave
-- B) Borra datos antiguos
-- C) Copia la BD entera en otro servidor
-- D) Comprime las tablas
+- A) Tú (el cliente)
+- B) El fabricante del hardware
+- C) AWS
+- D) Nadie, no hace falta
 
 <details><summary><b>Soluciones</b> (ábrelas solo al terminar)</summary>
 
@@ -230,19 +230,19 @@
 14. **C**. Negocio, usuarios, seguridad, operaciones, legal… todos tienen algo que decir.
 15. **B**. Atomicidad, Consistencia, Aislamiento, Durabilidad.
 16. **B**. El patrón de caché más habitual.
-17. **B**. Los números guían decisiones: ¿hace falta sharding?, ¿caché?
-18. **D**. Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.
+17. **B**. Las búsquedas no deben ir contra el CRS directamente.
+18. **D**. Con números en el resultado.
 19. **B**. No confundir con Docker: es una unidad que se ejecuta o almacena datos.
 20. **D**. Nunca el big bang rewrite.
 21. **C**. Precursora de los microservicios, con servicios más grandes y bus central.
 22. **D**. Evita la estampida (thundering herd).
-23. **D**. OAuth autoriza; OIDC autentica.
+23. **D**. Y acotar el alcance.
 24. **C**. En la nube, ganado: si falla, se reemplaza.
 25. **A**. La portabilidad no es pilar; los 6 son operaciones, seguridad, fiabilidad, rendimiento, coste y sostenibilidad.
-26. **D**. Luego CloudTrail, escáner de secretos y OIDC en vez de claves.
+26. **D**. Ratio lectura/escritura alto → caché y réplicas.
 27. **B**. Tres equipos tienden a producir tres componentes. Por eso arquitectura y organización van juntas.
 28. **C**. Sin recomendaciones, la tienda sigue vendiendo.
 29. **D**. Típica al integrarse con legados.
-30. **A**. Escala escrituras horizontalmente.
+30. **A**. AWS asegura la nube; tú lo que pones en ella.
 
 </details>

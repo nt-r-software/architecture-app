@@ -8,8 +8,8 @@
   "Anti-Corruption Layer / Access Control List"
  ],
  "ADR": [
-  "registro de decisión de arquitectura",
-  "Architecture Decision Record"
+  "registro de decisión de arquitectura (en hoteles: tarifa media diaria)",
+  "Architecture Decision Record / Average Daily Rate"
  ],
  "ALB": [
   "balanceador de carga de aplicación",
@@ -23,6 +23,10 @@
   "interfaz para que los programas hablen entre sí",
   "Application Programming Interface"
  ],
+ "ARI": [
+  "disponibilidad, tarifas e inventario",
+  "Availability, Rates and Inventory"
+ ],
  "ASG": [
   "grupo de autoescalado",
   "Auto Scaling Group"
@@ -34,6 +38,10 @@
  "AZ": [
   "zona de disponibilidad",
   "Availability Zone"
+ ],
+ "B2B": [
+  "entre empresas",
+  "Business to Business"
  ],
  "BASE": [
   "disponible, estado blando, consistencia eventual",
@@ -74,6 +82,10 @@
  "CRM": [
   "software de gestión de clientes",
   "Customer Relationship Management"
+ ],
+ "CRS": [
+  "sistema central de reservas de la cadena",
+  "Central Reservation System"
  ],
  "CRUD": [
   "crear, leer, actualizar, borrar",
@@ -135,6 +147,10 @@
   "extraer, transformar, cargar",
   "Extract, Transform, Load"
  ],
+ "GDS": [
+  "sistema global de distribución (agencias de viaje)",
+  "Global Distribution System"
+ ],
  "HA": [
   "alta disponibilidad",
   "High Availability"
@@ -179,6 +195,10 @@
   "servicio de claves de cifrado",
   "Key Management Service"
  ],
+ "MDM": [
+  "gestión de datos maestros",
+  "Master Data Management"
+ ],
  "MFA": [
   "autenticación en varios pasos",
   "Multi-Factor Authentication"
@@ -203,6 +223,14 @@
   "procesado de transacciones",
   "Online Transaction Processing"
  ],
+ "OTA": [
+  "agencia de viajes online (o estándar OpenTravel)",
+  "Online Travel Agency"
+ ],
+ "OTAs": [
+  "agencias de viajes online",
+  "Online Travel Agencies"
+ ],
  "OTel": [
   "OpenTelemetry",
   "OpenTelemetry"
@@ -218,6 +246,10 @@
  "PKCE": [
   "protección del flujo OAuth en apps públicas",
   "Proof Key for Code Exchange"
+ ],
+ "PMS": [
+  "software de gestión de cada hotel",
+  "Property Management System"
  ],
  "PR": [
   "petición de cambios en git",
@@ -246,6 +278,10 @@
  "RGPD": [
   "reglamento europeo de protección de datos",
   "GDPR, General Data Protection Regulation"
+ ],
+ "RMS": [
+  "sistema de revenue management (precios)",
+  "Revenue Management System"
  ],
  "RPO": [
   "datos máximos que puedes perder",
@@ -286,6 +322,10 @@
  "SOA": [
   "arquitectura orientada a servicios",
   "Service-Oriented Architecture"
+ ],
+ "SOAP": [
+  "protocolo de servicios web en XML",
+  "Simple Object Access Protocol"
  ],
  "SOLID": [
   "5 principios de diseño",
@@ -350,6 +390,10 @@
  "WAF": [
   "cortafuegos de aplicaciones web",
   "Web Application Firewall"
+ ],
+ "XML": [
+  "formato de datos con etiquetas",
+  "eXtensible Markup Language"
  ],
  "YAGNI": [
   "no lo vas a necesitar",

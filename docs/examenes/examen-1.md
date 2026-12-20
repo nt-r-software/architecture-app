@@ -9,240 +9,240 @@
 - C) CPU, RAM y disco
 - D) Métricas, logs y trazas
 
-**2. Un arquitecto empresarial se centra en…**
+**2. ¿Para qué sirve un channel manager?**
 
-- A) El código de una sola clase
-- B) Programar el frontend
+- A) Gestionar el check-in
+- B) Calcular las nóminas
+- C) Cobrar con tarjeta
+- D) Repartir ARI a las OTAs y recibir sus reservas
+
+**3. Un arquitecto empresarial se centra en…**
+
+- A) Programar el frontend
+- B) El conjunto de sistemas de toda la empresa y su alineación con la estrategia
 - C) La configuración de un servidor concreto
-- D) El conjunto de sistemas de toda la empresa y su alineación con la estrategia
+- D) El código de una sola clase
 
-**3. Un JWT…**
+**4. Un JWT…**
 
 - A) Solo funciona en AWS
 - B) Está firmado, pero cualquiera puede leer su contenido
-- C) Guarda la contraseña del usuario
-- D) Está siempre cifrado
+- C) Está siempre cifrado
+- D) Guarda la contraseña del usuario
 
-**4. ¿Cómo cierras un diseño en la entrevista?**
+**5. RevPAR es…**
 
-- A) Borras la pizarra
-- B) Resumes decisiones, trade-offs y qué mejorarías con más tiempo
-- C) Dices «y ya está»
-- D) Pides la siguiente pregunta
+- A) Un sistema de reservas
+- B) El precio máximo de una habitación
+- C) El número de reservas por día
+- D) Ingresos por habitación disponible (ocupación × ADR)
 
-**5. ¿Qué consigues con hexagonal / clean architecture?**
+**6. ¿Qué consigues con hexagonal / clean architecture?**
 
-- A) Usar solo microservicios
-- B) Que la app vaya más rápido
-- C) Eliminar la necesidad de tests
+- A) Eliminar la necesidad de tests
+- B) Usar solo microservicios
+- C) Que la app vaya más rápido
 - D) Que el dominio no dependa de frameworks ni de la base de datos
 
-**6. ¿Qué significa STAR en las preguntas de experiencia?**
+**7. ¿Qué significa STAR en las preguntas de experiencia?**
 
-- A) Seguridad, Test, API, Red
-- B) Start, Test, Apply, Review
+- A) Situación, Tarea, Acción, Resultado
+- B) Seguridad, Test, API, Red
 - C) Sistema, Tiempo, Arquitectura, Riesgo
-- D) Situación, Tarea, Acción, Resultado
+- D) Start, Test, Apply, Review
 
-**7. En C4, un «contenedor» es…**
+**8. En C4, un «contenedor» es…**
 
 - A) Cualquier cosa desplegable: una app, una BD, una función
-- B) Una clase Java
+- B) Un bucket de S3 únicamente
 - C) Siempre un contenedor Docker
-- D) Un bucket de S3 únicamente
+- D) Una clase Java
 
-**8. Escalar horizontalmente es…**
+**9. Escalar horizontalmente es…**
 
 - A) Añadir más instancias iguales
-- B) Cambiar de región
-- C) Poner más RAM a la misma máquina
-- D) Reescribir la app
+- B) Reescribir la app
+- C) Cambiar de región
+- D) Poner más RAM a la misma máquina
 
-**9. ¿Para qué sirve una DLQ?**
+**10. Para «dar el pego» con la jerga, lo importante es…**
 
-- A) Guardar los mensajes que fallan repetidamente para revisarlos
-- B) Cifrar mensajes
-- C) Borrar mensajes antiguos
-- D) Acelerar la cola principal
+- A) Usar el máximo de siglas posible
+- B) Usar cada término solo si sabes explicarlo con un ejemplo
+- C) Evitar cualquier término técnico
+- D) Hablar solo en inglés
 
-**10. ¿Qué significa la «S» de STRIDE?**
+**11. ¿Para qué sirve una DLQ?**
+
+- A) Cifrar mensajes
+- B) Guardar los mensajes que fallan repetidamente para revisarlos
+- C) Acelerar la cola principal
+- D) Borrar mensajes antiguos
+
+**12. ¿Qué significa la «S» de STRIDE?**
 
 - A) Security
-- B) Spoofing (suplantación)
-- C) Scaling
-- D) SQL injection
+- B) SQL injection
+- C) Spoofing (suplantación)
+- D) Scaling
 
-**11. ¿Por qué es importante la leyenda en un diagrama?**
+**13. ¿Por qué es importante la leyenda en un diagrama?**
 
 - A) Hace que el diagrama pese menos
 - B) Explica qué significan colores, formas y líneas
-- C) Es obligatoria por ley
-- D) Sirve para poner el logo de la empresa
+- C) Sirve para poner el logo de la empresa
+- D) Es obligatoria por ley
 
-**12. ¿Cuándo encaja mejor gRPC?**
+**14. ¿Cuándo encaja mejor gRPC?**
 
-- A) APIs públicas para navegadores sin proxy
-- B) Enviar emails
-- C) Comunicación interna entre servicios, rápida y tipada
-- D) Guardar ficheros
+- A) Comunicación interna entre servicios, rápida y tipada
+- B) Guardar ficheros
+- C) Enviar emails
+- D) APIs públicas para navegadores sin proxy
 
-**13. Coste silencioso típico en AWS que conviene vigilar…**
+**15. Coste silencioso típico en AWS que conviene vigilar…**
 
-- A) Las etiquetas
-- B) NAT Gateway y transferencia de datos
-- C) Los security groups
-- D) Los usuarios de IAM
+- A) NAT Gateway y transferencia de datos
+- B) Los usuarios de IAM
+- C) Las etiquetas
+- D) Los security groups
 
-**14. Código HTTP para «sé quién eres pero no tienes permiso»**
+**16. Código HTTP para «sé quién eres pero no tienes permiso»**
 
-- A) 403
-- B) 500
-- C) 404
-- D) 401
+- A) 404
+- B) 401
+- C) 500
+- D) 403
 
-**15. ¿Por qué se mira el p99 y no la media de latencia?**
+**17. ¿Por qué se mira el p99 y no la media de latencia?**
 
-- A) Porque la media esconde las peticiones más lentas
+- A) Porque la media siempre es mayor
 - B) Porque es más fácil de calcular
-- C) Porque lo exige AWS
-- D) Porque la media siempre es mayor
+- C) Porque la media esconde las peticiones más lentas
+- D) Porque lo exige AWS
 
-**16. ¿Qué es chaos engineering?**
+**18. ¿Qué es chaos engineering?**
 
-- A) Borrar datos al azar en producción sin control
+- A) Provocar fallos controlados para comprobar que el sistema resiste
 - B) Programar sin planificación
-- C) Un patrón de base de datos
-- D) Provocar fallos controlados para comprobar que el sistema resiste
+- C) Borrar datos al azar en producción sin control
+- D) Un patrón de base de datos
 
-**17. ¿Qué es Zero Trust?**
+**19. ¿Qué es Zero Trust?**
 
 - A) Desconectar internet
 - B) No confiar en ningún proveedor cloud
 - C) No confiar por estar dentro de la red: verificar cada petición
 - D) No usar contraseñas
 
-**18. El patrón outbox resuelve…**
+**20. El patrón outbox resuelve…**
 
-- A) Guardar un cambio y publicar su evento sin perder ninguno (dual write)
+- A) El cacheo de consultas
 - B) La autenticación entre servicios
-- C) El cacheo de consultas
-- D) El versionado de APIs
+- C) El versionado de APIs
+- D) Guardar un cambio y publicar su evento sin perder ninguno (dual write)
 
-**19. ¿Qué hace un circuit breaker?**
+**21. Mínimo privilegio significa…**
 
-- A) Reinicia la base de datos
-- B) Corta la luz del servidor
+- A) Dar solo los permisos imprescindibles
+- B) Dar permisos de admin para no bloquear
+- C) Usar un único usuario para todo
+- D) Quitar todos los permisos
+
+**22. ¿Qué hace un circuit breaker?**
+
+- A) Corta la luz del servidor
+- B) Reinicia la base de datos
 - C) Deja de llamar temporalmente a un servicio que falla
 - D) Cifra el tráfico
 
-**20. Te preguntan algo que no sabes. Lo mejor es…**
+**23. ¿Cuál es la causa típica del overbooking entre canales?**
 
-- A) Cambiar de tema
-- B) Inventarte una respuesta segura
-- C) Quedarte en silencio
-- D) Decirlo y razonar en voz alta desde principios
+- A) Usar REST en vez de SOAP
+- B) Demasiada caché en el navegador
+- C) ARI desactualizado: un canal vende lo que ya no está libre
+- D) Tener muchas habitaciones
 
-**21. 99,9 % de disponibilidad anual equivale aproximadamente a…**
+**24. 99,9 % de disponibilidad anual equivale aproximadamente a…**
 
-- A) 8,7 horas de caída al año
-- B) 52 minutos al año
+- A) 3,6 días al año
+- B) 8,7 horas de caída al año
 - C) 5 minutos al año
-- D) 3,6 días al año
+- D) 52 minutos al año
 
-**22. ¿Qué diferencia una decisión de «dos direcciones»?**
+**25. ¿Qué diferencia una decisión de «dos direcciones»?**
 
 - A) La toman dos personas
-- B) Necesita dos ADRs
+- B) Afecta a dos sistemas
 - C) Se puede deshacer barato, así que se decide rápido
-- D) Afecta a dos sistemas
+- D) Necesita dos ADRs
 
-**23. «Rápido» como requisito es un problema porque…**
+**26. «Rápido» como requisito es un problema porque…**
 
-- A) Solo aplica a bases de datos
-- B) Es demasiado exigente
+- A) Lo decide siempre el proveedor cloud
+- B) Solo aplica a bases de datos
 - C) No se puede medir ni comprobar
-- D) Lo decide siempre el proveedor cloud
+- D) Es demasiado exigente
 
-**24. ¿Qué es una SCP?**
+**27. De más control a menos gestión, el orden es…**
 
-- A) Un protocolo de red
+- A) Todos dan el mismo control
+- B) EC2 → contenedores (ECS/EKS) → Lambda
+- C) Contenedores → Lambda → EC2
+- D) Lambda → EC2 → contenedores
+
+**28. ¿Qué es una SCP?**
+
+- A) Un servicio de colas
 - B) Una política que limita lo que pueden hacer las cuentas de una organización
-- C) Un servicio de colas
+- C) Un protocolo de red
 - D) Un tipo de instancia
 
-**25. Una «partición caliente» es…**
+**29. ¿Qué es FinOps?**
 
-- A) Un disco que se sobrecalienta
-- B) Una tabla en memoria
-- C) Una partición que recibe mucho más tráfico que las demás
-- D) Una partición cifrada
+- A) Un tipo de base de datos
+- B) Un servicio de contabilidad de AWS
+- C) Un lenguaje de programación financiero
+- D) Gestionar y optimizar el coste de la nube entre técnicos y finanzas
 
-**26. ¿Para qué sirve una landing zone multi-cuenta?**
+**30. Una «partición caliente» es…**
 
-- A) Evitar usar IAM
-- B) Tener más regiones
-- C) Aislar entornos y equipos con gobierno, seguridad y costes separados
-- D) Pagar menos impuestos
-
-**27. La deuda técnica…**
-
-- A) Es el coste de las licencias
-- B) Son atajos que habrá que pagar después con trabajo extra
-- C) Son bugs de seguridad únicamente
-- D) Es el dinero que se debe al proveedor
-
-**28. ¿Qué es un SPOF?**
-
-- A) Una política de seguridad
-- B) Un componente que si falla, tumba todo el sistema
-- C) Una prueba de rendimiento
-- D) Un tipo de balanceador
-
-**29. En arquitectura hexagonal, un «puerto» es…**
-
-- A) Un contenedor Docker
-- B) Un puerto TCP
-- C) Un servidor web
-- D) Una interfaz por la que el dominio habla con el exterior
-
-**30. En el patrón cache-aside…**
-
-- A) La caché sustituye a la BD
-- B) Nunca se invalida la caché
-- C) La BD escribe en la caché sola
-- D) La app mira la caché; si no está, lee la BD y la guarda en caché
+- A) Una tabla en memoria
+- B) Una partición cifrada
+- C) Un disco que se sobrecalienta
+- D) Una partición que recibe mucho más tráfico que las demás
 
 <details><summary><b>Soluciones</b> (ábrelas solo al terminar)</summary>
 
 1. **D**. OpenTelemetry cubre los tres.
-2. **D**. Mira el mapa completo: qué sistemas hay, cuáles se retiran, qué estándares se siguen.
-3. **B**. Nunca metas secretos en un JWT.
-4. **B**. Demuestra que priorizas y conoces los límites de tu diseño.
-5. **D**. Puedes cambiar la BD o probar el negocio sin infraestructura.
-6. **D**. Con números en el resultado.
-7. **A**. No confundir con Docker: es una unidad que se ejecuta o almacena datos.
-8. **A**. Scale out. Exige servicios sin estado.
-9. **A**. Evita que un mensaje veneno bloquee la cola. Ponle alarma.
-10. **B**. Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.
-11. **B**. Sin leyenda, una línea discontinua puede significar cualquier cosa.
-12. **C**. Protobuf + HTTP/2: rápido y con contrato fuerte.
-13. **B**. ~32 $/mes por NAT más el tráfico procesado.
-14. **A**. 401 = no autenticado; 403 = autenticado sin permiso.
-15. **A**. El 1 % más lento son usuarios reales enfadados.
-16. **D**. Game days, Chaos Monkey, AWS Fault Injection Service.
-17. **C**. Cada llamada se autentica y autoriza.
-18. **A**. Evento y cambio en la misma transacción; otro proceso publica.
-19. **C**. Evita fallos en cascada y da un fallback.
-20. **D**. Inventar se nota; razonar puntúa.
-21. **A**. 99,99 % ≈ 52 min; 99 % ≈ 3,65 días.
-22. **C**. Las irreversibles merecen análisis; las reversibles, velocidad.
-23. **C**. Requisito no funcional sin número = deseo. Hay que cuantificarlo (p99 < 300 ms).
-24. **B**. Service Control Policy: ej. prohibir regiones fuera de la UE.
-25. **C**. Elige bien la clave de partición.
-26. **C**. Organizations, Control Tower, SCPs.
-27. **B**. Se registra, se prioriza y se paga poco a poco.
-28. **B**. Single Point of Failure. Se elimina con redundancia.
-29. **D**. Los adaptadores (REST, SQL, Kafka) implementan los puertos.
-30. **D**. El patrón de caché más habitual.
+2. **D**. Una sola integración en vez de una por OTA.
+3. **B**. Mira el mapa completo: qué sistemas hay, cuáles se retiran, qué estándares se siguen.
+4. **B**. Nunca metas secretos en un JWT.
+5. **D**. Métrica clave del revenue management.
+6. **D**. Puedes cambiar la BD o probar el negocio sin infraestructura.
+7. **A**. Con números en el resultado.
+8. **A**. No confundir con Docker: es una unidad que se ejecuta o almacena datos.
+9. **A**. Scale out. Exige servicios sin estado.
+10. **B**. La jerga sin fondo se detecta en la segunda pregunta.
+11. **B**. Evita que un mensaje veneno bloquee la cola. Ponle alarma.
+12. **C**. Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.
+13. **B**. Sin leyenda, una línea discontinua puede significar cualquier cosa.
+14. **A**. Protobuf + HTTP/2: rápido y con contrato fuerte.
+15. **A**. ~32 $/mes por NAT más el tráfico procesado.
+16. **D**. 401 = no autenticado; 403 = autenticado sin permiso.
+17. **C**. El 1 % más lento son usuarios reales enfadados.
+18. **A**. Game days, Chaos Monkey, AWS Fault Injection Service.
+19. **C**. Cada llamada se autentica y autoriza.
+20. **D**. Evento y cambio en la misma transacción; otro proceso publica.
+21. **A**. Reduce el daño si una credencial se filtra.
+22. **C**. Evita fallos en cascada y da un fallback.
+23. **C**. Sincronización rápida del inventario y descuento atómico en el CRS.
+24. **B**. 99,99 % ≈ 52 min; 99 % ≈ 3,65 días.
+25. **C**. Las irreversibles merecen análisis; las reversibles, velocidad.
+26. **C**. Requisito no funcional sin número = deseo. Hay que cuantificarlo (p99 < 300 ms).
+27. **B**. Más gestionado = menos trabajo operativo y menos control.
+28. **B**. Service Control Policy: ej. prohibir regiones fuera de la UE.
+29. **D**. Etiquetas, presupuestos, rightsizing, Savings Plans.
+30. **D**. Elige bien la clave de partición.
 
 </details>

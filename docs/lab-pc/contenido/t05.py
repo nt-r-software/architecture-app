@@ -1,0 +1,57 @@
+# Tema 5. Integración: APIs, mensajería y sagas
+T = dict(
+    lecciones=[
+        L(0, "Síncrono vs asíncrono", "Síncrono: llamas y esperas (REST, gRPC); si el otro está caído, tú también fallas. Asíncrono: dejas un mensaje y sigues (colas, eventos); el otro lo procesa cuando puede."),
+        L(0, "REST en 5 reglas", "Recursos en plural (/reservas), verbos HTTP con su significado, códigos de estado correctos, JSON, y paginación en listas. GET no cambia nada.",
+          code="GET /reservas?hotel=PMI1&pagina=2\nPOST /reservas\nGET /reservas/123\nPATCH /reservas/123\nDELETE /reservas/123"),
+        L(0, "Códigos HTTP que hay que saber", "200 OK, 201 creado, 204 sin contenido, 400 datos mal, 401 no autenticado, 403 sin permiso, 404 no existe, 409 conflicto, 429 demasiadas peticiones, 500 error del servidor, 503 no disponible."),
+        L(1, "Contrato primero (OpenAPI)", "Se acuerda el contrato en openapi.yaml, se revisa en PR y luego se programa. De ahí salen documentación, clientes y mocks.",
+          code="openapi: 3.1.0\npaths:\n  /reservas:\n    post:\n      responses:\n        '201': {description: Creada}\n        '409': {description: Sin disponibilidad}"),
+        L(1, "Idempotencia", "Con reintentos, una petición puede llegar dos veces. El cliente manda una Idempotency-Key; el servidor guarda el resultado por clave y, si se repite, devuelve el mismo sin volver a cobrar ni reservar.",
+          code="POST /pagos\nIdempotency-Key: 6f1c-reserva-123\nAuthorization: Bearer eyJ..."),
+        L(1, "Colas y DLQ", "SQS/RabbitMQ: un consumidor procesa cada mensaje. Si falla N veces, el mensaje va a la DLQ (dead letter queue) para revisarlo sin bloquear al resto. Toda DLQ necesita alarma."),
+        L(1, "Pub/sub y Kafka", "Pub/sub: un evento a muchos suscriptores (SNS, EventBridge). Kafka: log ordenado y persistente por particiones; varios grupos de consumidores leen a su ritmo y se puede releer el pasado."),
+        L(2, "Saga", "Transacción de negocio en pasos locales con compensaciones. Reserva: bloquear habitación → cobrar → confirmar. Si falla el cobro: liberar habitación.",
+          code="sequenceDiagram\n  participant O as Orquestador\n  participant C as CRS\n  participant P as Pagos\n  O->>C: bloquear habitación\n  C-->>O: OK\n  O->>P: cobrar\n  P--xO: rechazado\n  O->>C: liberar habitación (compensación)"),
+        L(2, "Outbox", "Para no perder eventos: en la misma transacción guardas el cambio y una fila en la tabla outbox; un proceso (o CDC con Debezium) la publica después.",
+          code="BEGIN;\nINSERT INTO reservas (id, estado) VALUES ('123', 'CONFIRMADA');\nINSERT INTO outbox (tipo, datos) VALUES ('ReservaConfirmada', '{...}');\nCOMMIT;"),
+        L(2, "Versionado de APIs", "Añadir campos opcionales no rompe. Quitar o renombrar sí (breaking change): nueva versión (/v2 o cabecera) y periodo de convivencia. Contract testing (Pact) detecta roturas antes de desplegar."),
+        L(3, "Integraciones B2B y legado", "Muchos socios hablan XML/SOAP o ficheros. Un adaptador por socio con capa anticorrupción, colas para desacoplar y reintentos, y observabilidad por integración (latencia, errores, retrasos)."),
+        L(3, "Exactly-once en la práctica", "No existe gratis. Se consigue «efectivamente una vez» con entrega al menos una vez + consumidores idempotentes + deduplicación por id de mensaje."),
+    ],
+    labs=[
+        LAB("t5-api", "Diseña la API de reservas", "Escribir un contrato OpenAPI realista.", 40, [
+            P("Lista los recursos: hoteles, disponibilidad, reservas, pagos."),
+            P("Escribe las rutas con verbos y códigos de respuesta en openapi.yaml.", "openapi: 3.1.0\ninfo: {title: API Reservas, version: 1.0.0}\npaths:\n  /disponibilidad:\n    get:\n      responses: {'200': {description: OK}}\n  /reservas:\n    post:\n      responses: {'201': {description: Creada}, '409': {description: Sin disponibilidad}}"),
+            P("Añade Idempotency-Key en el POST de reservas y pagos."),
+            P("Pégalo en editor.swagger.io y comprueba que no tiene errores.", ok="Contrato válido y documentado."),
+        ]),
+        LAB("t5-saga", "Saga de una reserva", "Diseñar los pasos y las compensaciones.", 30, [
+            P("Pasos: bloquear habitación (CRS), cobrar (pagos), confirmar (CRS), notificar (email)."),
+            P("Para cada paso, escribe su compensación (o «no necesita»)."),
+            P("Decide: ¿coreografía u orquestación? Justifícalo en 2 frases."),
+            P("Dibuja el diagrama de secuencia del caso «cobro rechazado».", ok="La habitación se libera y el cliente recibe un error claro."),
+        ]),
+    ],
+    retos=[
+        R("Código HTTP de «sé quién eres pero no tienes permiso»:", [r"^403$"], "403"),
+        R("Código HTTP de «demasiadas peticiones»:", [r"^429$"], "429"),
+        R("Cola donde van los mensajes que fallan repetidamente (siglas):", [r"\bdlq\b", r"dead letter"], "DLQ"),
+        R("Patrón para guardar el cambio y el evento en la misma transacción:", [r"outbox"], "outbox"),
+        R("Propiedad de una operación que, repetida, da el mismo resultado:", [r"idempoten"], "idempotencia"),
+        R("Cabecera HTTP para reintentar un pago sin cobrar dos veces:", [r"idempotency.?key"], "Idempotency-Key"),
+    ],
+    averias=[
+        A("Un cliente se queja de que le han cobrado dos veces la misma reserva.", ["Revisar reintentos y que el endpoint de pago sea idempotente", "Devolver el dinero y olvidarlo", "Quitar los reintentos de todo", "Cambiar de pasarela"], 0,
+          "Reintentos sin idempotencia = duplicados."),
+        A("La cola de reservas a notificar crece sin parar y nadie avisa.", ["Mirar el consumidor (errores, mensaje veneno) y la DLQ; poner alarma de edad del mensaje", "Borrar la cola", "Aumentar la retención", "Reiniciar el productor"], 0,
+          "Alarma por antigüedad del mensaje más viejo y por mensajes en DLQ."),
+        A("Una OTA cambia su XML y vuestras reservas de ese canal empiezan a fallar.", ["Aislar el cambio en el adaptador de esa OTA (ACL) y añadir tests de contrato", "Cambiar el modelo de reservas de todo el sistema", "Desconectar la OTA para siempre", "Pasar todo a GraphQL"], 0,
+          "Un adaptador por socio limita el impacto."),
+    ],
+    preguntas=[
+        Q("Añadir un campo opcional nuevo a la respuesta de una API es…", ["Un cambio compatible (no rompe)", "Un breaking change", "Ilegal en REST", "Motivo de nueva versión mayor"], "Quitar o renombrar sí rompe."),
+        Q("Kafka permite a varios equipos…", ["Leer los mismos eventos a su ritmo con grupos de consumidores distintos", "Borrar los mensajes de los demás", "Compartir base de datos", "Evitar la idempotencia"], "Cada grupo lleva su offset."),
+        Q("Una saga orquestada necesita…", ["Un componente que guarde el estado del proceso y dirija los pasos", "Una transacción distribuida XA", "Que todo sea síncrono", "Una única base de datos"], "Step Functions, Temporal…"),
+    ],
+)

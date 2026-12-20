@@ -79,138 +79,138 @@
 - C) Colas de mensajes
 - D) Identidad: saber quién es el usuario
 
-**12. ¿Qué es Zero Trust?**
+**12. La deuda técnica…**
 
-- A) No usar contraseñas
+- A) Son bugs de seguridad únicamente
+- B) Es el dinero que se debe al proveedor
+- C) Son atajos que habrá que pagar después con trabajo extra
+- D) Es el coste de las licencias
+
+**13. Primer paso en una entrevista de diseño de sistemas…**
+
+- A) Aclarar requisitos funcionales y no funcionales
+- B) Escribir código
+- C) Elegir la base de datos
+- D) Dibujar los microservicios
+
+**14. ¿Qué es Zero Trust?**
+
+- A) Desconectar internet
 - B) No confiar en ningún proveedor cloud
-- C) No confiar por estar dentro de la red: verificar cada petición
-- D) Desconectar internet
+- C) No usar contraseñas
+- D) No confiar por estar dentro de la red: verificar cada petición
 
-**13. Un «bounded context» en DDD es…**
+**15. Un «bounded context» en DDD es…**
 
-- A) Un límite donde un modelo y sus términos tienen un significado único
-- B) Una subred privada
-- C) Una transacción de base de datos
-- D) El límite de memoria de un servicio
+- A) Una transacción de base de datos
+- B) El límite de memoria de un servicio
+- C) Un límite donde un modelo y sus términos tienen un significado único
+- D) Una subred privada
 
-**14. ¿Qué es SOA?**
+**16. ¿Qué es SOA?**
 
-- A) Un servicio de AWS
-- B) Un tipo de base de datos
-- C) Un protocolo de red
+- A) Un protocolo de red
+- B) Un servicio de AWS
+- C) Un tipo de base de datos
 - D) Arquitectura orientada a servicios, a menudo con un bus central (ESB)
 
-**15. ¿Qué es chaos engineering?**
+**17. ¿Qué es chaos engineering?**
 
-- A) Borrar datos al azar en producción sin control
+- A) Provocar fallos controlados para comprobar que el sistema resiste
 - B) Programar sin planificación
-- C) Provocar fallos controlados para comprobar que el sistema resiste
-- D) Un patrón de base de datos
+- C) Un patrón de base de datos
+- D) Borrar datos al azar en producción sin control
 
-**16. Un arquitecto empresarial se centra en…**
+**18. Un arquitecto empresarial se centra en…**
 
-- A) La configuración de un servidor concreto
-- B) Programar el frontend
-- C) El código de una sola clase
-- D) El conjunto de sistemas de toda la empresa y su alineación con la estrategia
+- A) El conjunto de sistemas de toda la empresa y su alineación con la estrategia
+- B) La configuración de un servidor concreto
+- C) Programar el frontend
+- D) El código de una sola clase
 
-**17. ¿Para qué sirve una landing zone multi-cuenta?**
+**19. ¿Para qué sirve una landing zone multi-cuenta?**
 
 - A) Aislar entornos y equipos con gobierno, seguridad y costes separados
-- B) Pagar menos impuestos
-- C) Evitar usar IAM
+- B) Evitar usar IAM
+- C) Pagar menos impuestos
 - D) Tener más regiones
 
-**18. SLO vs SLA…**
+**20. Para «dar el pego» con la jerga, lo importante es…**
 
-- A) SLO es el objetivo interno; SLA el acuerdo con el cliente con penalización
-- B) SLA es interno y SLO externo
-- C) SLO mide coste y SLA latencia
-- D) Son lo mismo
+- A) Evitar cualquier término técnico
+- B) Hablar solo en inglés
+- C) Usar el máximo de siglas posible
+- D) Usar cada término solo si sabes explicarlo con un ejemplo
 
-**19. ¿Qué significa «pets vs cattle»?**
+**21. ¿Qué significa «pets vs cattle»?**
 
-- A) Servidores únicos cuidados a mano frente a servidores iguales y reemplazables
-- B) Costes fijos frente a variables
-- C) Bases de datos SQL frente a NoSQL
-- D) Producción frente a desarrollo
+- A) Bases de datos SQL frente a NoSQL
+- B) Servidores únicos cuidados a mano frente a servidores iguales y reemplazables
+- C) Producción frente a desarrollo
+- D) Costes fijos frente a variables
 
-**20. ¿Qué es un diagrama ER?**
+**22. Una fitness function es…**
 
-- A) Uno de entornos y regiones
-- B) Uno de eventos y respuestas
-- C) Uno de errores y reintentos
-- D) Uno de entidades y relaciones del modelo de datos
+- A) Un test automático que comprueba una característica de arquitectura
+- B) Una función Lambda de gimnasio
+- C) Un indicador de rendimiento del equipo
+- D) Una métrica de CPU
 
-**21. La estrategia de DR más barata (y con más RTO) es…**
+**23. ¿Qué es un diagrama ER?**
+
+- A) Uno de entidades y relaciones del modelo de datos
+- B) Uno de errores y reintentos
+- C) Uno de eventos y respuestas
+- D) Uno de entornos y regiones
+
+**24. La estrategia de DR más barata (y con más RTO) es…**
 
 - A) Multi-región activo-activo
 - B) Backup & restore
 - C) Warm standby
 - D) Pilot light
 
-**22. Código HTTP para «sé quién eres pero no tienes permiso»**
+**25. Código HTTP para «sé quién eres pero no tienes permiso»**
 
 - A) 403
-- B) 401
-- C) 404
-- D) 500
+- B) 404
+- C) 500
+- D) 401
 
-**23. ¿Qué es un stakeholder?**
+**26. ¿Qué es un stakeholder?**
 
-- A) Cualquier persona o grupo con interés o influencia en el sistema
+- A) El jefe de proyecto únicamente
 - B) Un tipo de servidor
-- C) El jefe de proyecto únicamente
-- D) Un accionista de la empresa proveedora
+- C) Un accionista de la empresa proveedora
+- D) Cualquier persona o grupo con interés o influencia en el sistema
 
-**24. En el patrón cache-aside…**
+**27. En el patrón cache-aside…**
 
 - A) La BD escribe en la caché sola
-- B) La app mira la caché; si no está, lee la BD y la guarda en caché
-- C) La caché sustituye a la BD
-- D) Nunca se invalida la caché
+- B) La caché sustituye a la BD
+- C) Nunca se invalida la caché
+- D) La app mira la caché; si no está, lee la BD y la guarda en caché
 
-**25. YAGNI significa…**
+**28. YAGNI significa…**
 
-- A) No construyas lo que todavía no necesitas
-- B) Repite el código si es más rápido
+- A) Repite el código si es más rápido
+- B) No construyas lo que todavía no necesitas
 - C) Haz todo configurable
 - D) Usa siempre el último framework
 
-**26. ¿Cuál de estos es un requisito NO funcional?**
+**29. Para cumplir PCI-DSS con menos esfuerzo se suele…**
+
+- A) Guardar la tarjeta cifrada en la BD de reservas
+- B) Pedir la tarjeta por email
+- C) Guardar solo el CVV
+- D) Tokenizar la tarjeta con el proveedor de pagos y no guardarla
+
+**30. ¿Cuál de estos es un requisito NO funcional?**
 
 - A) El admin puede exportar pedidos a Excel
-- B) El usuario puede pagar con tarjeta
-- C) El cliente recibe un email al registrarse
+- B) El cliente recibe un email al registrarse
+- C) El usuario puede pagar con tarjeta
 - D) El 99 % de las peticiones responde en menos de 300 ms
-
-**27. Un diagrama de despliegue muestra…**
-
-- A) El orden de las llamadas
-- B) Las clases y sus métodos
-- C) Las historias de usuario
-- D) Dónde se ejecuta cada pieza: red, zonas, servidores, clúster
-
-**28. «Rápido» como requisito es un problema porque…**
-
-- A) Solo aplica a bases de datos
-- B) No se puede medir ni comprobar
-- C) Lo decide siempre el proveedor cloud
-- D) Es demasiado exigente
-
-**29. Ventaja principal de los «diagramas como código» (Mermaid, PlantUML)…**
-
-- A) Son más bonitos
-- B) No necesitan leyenda
-- C) Los genera la nube automáticamente
-- D) Se versionan en git y se revisan junto al código
-
-**30. Autenticación vs autorización…**
-
-- A) Son lo mismo
-- B) Contraseña vs usuario
-- C) Qué puedes hacer vs quién eres
-- D) Quién eres vs qué puedes hacer
 
 <details><summary><b>Soluciones</b> (ábrelas solo al terminar)</summary>
 
@@ -225,24 +225,24 @@
 9. **D**. Un día ≈ 86 400 s. Y para el pico, multiplica.
 10. **D**. Los adaptadores (REST, SQL, Kafka) implementan los puertos.
 11. **D**. OAuth autoriza; OIDC autentica.
-12. **C**. Cada llamada se autentica y autoriza.
-13. **A**. «Producto» significa cosas distintas en Catálogo y en Almacén.
-14. **D**. Precursora de los microservicios, con servicios más grandes y bus central.
-15. **C**. Game days, Chaos Monkey, AWS Fault Injection Service.
-16. **D**. Mira el mapa completo: qué sistemas hay, cuáles se retiran, qué estándares se siguen.
-17. **A**. Organizations, Control Tower, SCPs.
-18. **A**. El SLO suele ser más exigente que el SLA.
-19. **A**. En la nube, ganado: si falla, se reemplaza.
-20. **D**. Cliente 1—N Pedido: cardinalidades entre entidades.
-21. **B**. Orden de coste: backup & restore < pilot light < warm standby < activo-activo.
-22. **A**. 401 = no autenticado; 403 = autenticado sin permiso.
-23. **A**. Negocio, usuarios, seguridad, operaciones, legal… todos tienen algo que decir.
-24. **B**. El patrón de caché más habitual.
-25. **A**. You Aren't Gonna Need It: freno a la sobreingeniería.
-26. **D**. Los no funcionales dicen cómo de bien: rendimiento, disponibilidad, seguridad… y llevan número.
-27. **D**. La vista física: VPC, subredes, AZ, balanceador, nodos.
-28. **B**. Requisito no funcional sin número = deseo. Hay que cuantificarlo (p99 < 300 ms).
-29. **D**. Si viven con el código, se actualizan en la misma PR.
-30. **D**. Primero te identificas; luego se comprueban tus permisos.
+12. **C**. Se registra, se prioriza y se paga poco a poco.
+13. **A**. Y acotar el alcance.
+14. **D**. Cada llamada se autentica y autoriza.
+15. **C**. «Producto» significa cosas distintas en Catálogo y en Almacén.
+16. **D**. Precursora de los microservicios, con servicios más grandes y bus central.
+17. **A**. Game days, Chaos Monkey, AWS Fault Injection Service.
+18. **A**. Mira el mapa completo: qué sistemas hay, cuáles se retiran, qué estándares se siguen.
+19. **A**. Organizations, Control Tower, SCPs.
+20. **D**. La jerga sin fondo se detecta en la segunda pregunta.
+21. **B**. En la nube, ganado: si falla, se reemplaza.
+22. **A**. Ej.: ArchUnit falla si el dominio importa la BD.
+23. **A**. Cliente 1—N Pedido: cardinalidades entre entidades.
+24. **B**. Orden de coste: backup & restore < pilot light < warm standby < activo-activo.
+25. **A**. 401 = no autenticado; 403 = autenticado sin permiso.
+26. **D**. Negocio, usuarios, seguridad, operaciones, legal… todos tienen algo que decir.
+27. **D**. El patrón de caché más habitual.
+28. **B**. You Aren't Gonna Need It: freno a la sobreingeniería.
+29. **D**. Si no tocas tarjetas, el alcance de PCI se reduce mucho.
+30. **D**. Los no funcionales dicen cómo de bien: rendimiento, disponibilidad, seguridad… y llevan número.
 
 </details>

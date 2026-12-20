@@ -147,6 +147,21 @@ Cada palabra en una línea y con un ejemplo. Parte 1 = lo básico; parte 2 = lo 
 | **Bus factor** | Cuántas personas tendrían que irse para que el proyecto se quedara bloqueado. | Bus factor 1: solo Ana sabe desplegar. |
 | **Silver bullet** | «Bala de plata»: solución mágica que lo arregla todo. No existe. | «Kubernetes no es una bala de plata». |
 
+### Travel tech
+
+| Palabra | Qué es | Ejemplo |
+|---|---|---|
+| **PMS** | Property Management System: el software de gestión de cada hotel (check-in, habitaciones, facturas). | Recepción hace el check-in en el PMS. |
+| **CRS** | Central Reservation System: inventario, tarifas y reservas de toda la cadena. | Todas las reservas, vengan de donde vengan, acaban en el CRS. |
+| **Motor de reservas (booking engine)** | La parte de la web o app donde el cliente busca y reserva directamente. | riu.com muestra precios y reserva a través del booking engine. |
+| **Channel manager** | Software que reparte disponibilidad y tarifas a las OTAs y recibe sus reservas. | Cambias un precio y el channel manager lo envía a Booking y Expedia. |
+| **OTA (agencia online)** | Online Travel Agency: web que vende hoteles de muchas cadenas. | Booking.com y Expedia son OTAs. |
+| **GDS** | Global Distribution System: red que conecta hoteles, aerolíneas y agencias de viaje. | Amadeus y Sabre son GDS. |
+| **ARI** | Availability, Rates and Inventory: disponibilidad, tarifas e inventario que se publican a los canales. | Cada cambio de precio es una actualización de ARI. |
+| **Overbooking** | Vender más habitaciones de las que hay. | Dos canales venden a la vez la última habitación doble. |
+| **Touroperador** | Empresa que vende paquetes de viaje y suele contratar cupos de habitaciones. | Un touroperador alemán con 50 habitaciones reservadas por temporada. |
+| **Programa de fidelización** | Puntos y ventajas para clientes que repiten. | Un cliente con nivel alto recibe mejoras de habitación. |
+
 ## Parte 2: lo avanzado
 
 ### Básicos
@@ -324,3 +339,18 @@ Cada palabra en una línea y con un ejemplo. Parte 1 = lo básico; parte 2 = lo 
 | **North star** | La visión o arquitectura objetivo hacia la que se avanza. | North star: todos los dominios publicando eventos en Kafka. |
 | **Shift left** | Mover pruebas y seguridad a fases más tempranas del desarrollo. | Escanear dependencias en cada PR en vez de antes de la release. |
 | **Toil** | Trabajo manual, repetitivo y automatizable que no aporta valor duradero. | Reiniciar a mano el servicio cada noche. |
+
+### Travel tech
+
+| Palabra | Qué es | Ejemplo |
+|---|---|---|
+| **Look-to-book** | Proporción entre búsquedas y reservas. | 1000 búsquedas por cada reserva: hace falta caché. |
+| **Cupo (allotment)** | Bloque de habitaciones reservado para un cliente o canal durante un periodo. | 20 habitaciones para un touroperador que libera las no vendidas 7 días antes. |
+| **Paridad de tarifas** | Mantener el mismo precio en todos los canales. | La misma habitación no debe costar menos en una OTA que en la web propia. |
+| **Revenue management (RMS)** | Gestión de ingresos: fijar el precio óptimo según demanda y ocupación. | El RMS sube la tarifa cuando la ocupación pasa del 85 %. |
+| **ADR y RevPAR** | Tarifa media por habitación vendida / ingresos por habitación disponible. | ADR 120 € y ocupación 80 % → RevPAR 96 €. |
+| **OpenTravel (mensajes OTA)** | Estándar XML del sector para buscar, reservar y notificar entre sistemas de viajes. | OTA_HotelResNotifRQ avisa al CRS de una reserva nueva. |
+| **Banco de camas** | Mayorista que compra y revende habitaciones a agencias y webs. | Hotelbeds es un banco de camas. |
+| **PCI-DSS** | Norma de seguridad para tratar datos de tarjetas de pago. | Tokenizar la tarjeta para no guardarla nunca en tus sistemas. |
+| **Tokenización** | Sustituir un dato sensible (la tarjeta) por un token sin valor fuera del proveedor. | Guardas tok_8f2a en vez del número de la tarjeta. |
+| **Datos maestros (MDM)** | Gestión de los datos de referencia únicos: hoteles, habitaciones, clientes. | El código de habitación DBL-SEA es el mismo en el CRS, el PMS y cada canal. |

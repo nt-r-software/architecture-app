@@ -1,0 +1,55 @@
+# Tema 3. Principios de diseño: SOLID, DDD y hexagonal
+T = dict(
+    lecciones=[
+        L(0, "Acoplamiento y cohesión", "Acoplamiento: cuánto se rompe una pieza si cambias otra. Cohesión: cuánto pertenece junto lo que hay dentro de un módulo. Objetivo: alta cohesión, bajo acoplamiento. Casi todos los principios persiguen esto."),
+        L(0, "KISS, DRY, YAGNI", "KISS: lo más simple que funcione. DRY: cada regla de negocio en un solo sitio. YAGNI: no construyas lo que nadie ha pedido aún. Juntos frenan la sobreingeniería."),
+        L(0, "SOLID de un vistazo", "S: una responsabilidad. O: abierto a extensión, cerrado a modificación. L: un subtipo debe poder sustituir al tipo. I: interfaces pequeñas. D: depende de abstracciones."),
+        L(1, "Inversión e inyección de dependencias", "El negocio depende de una interfaz; la implementación concreta se le pasa desde fuera (por el constructor). En tests le pasas una falsa.",
+          code="public interface Notificador { void enviar(Reserva r); }\n\npublic class ConfirmarReserva {\n  private final Notificador notificador;\n  public ConfirmarReserva(Notificador notificador) { this.notificador = notificador; }\n}"),
+        L(1, "Hexagonal: puertos y adaptadores", "El dominio en el centro. Los puertos son interfaces que el núcleo define. Los adaptadores los implementan: REST (entrada), SQL, Kafka, email (salida). Cambiar de base de datos = cambiar un adaptador.",
+          code="public interface RepositorioReservas {\n  Reserva buscar(String id);\n  void guardar(Reserva r);\n}\n\npublic class RepositorioPostgres implements RepositorioReservas { /* SQL aquí */ }"),
+        L(1, "Clean Architecture", "Círculos: entidades, casos de uso, adaptadores, frameworks. La regla: las dependencias solo apuntan hacia dentro. El dominio no importa Spring ni JDBC.",
+          ojo="Si ves import org.springframework en una clase del dominio, hay acoplamiento a infraestructura."),
+        L(2, "DDD estratégico", "Partir el negocio en subdominios (core, de soporte, genéricos) y bounded contexts. En un hotel: Reservas, Tarifas, Estancia (PMS), Fidelización, Facturación. Cada uno con su modelo y su lenguaje."),
+        L(2, "Context map", "Cómo se relacionan los contextos: cliente/proveedor, conformista, shared kernel, capa anticorrupción (ACL) para protegerte de un legado. El mapa ayuda a decidir equipos e integraciones."),
+        L(2, "DDD táctico", "Entidad (identidad: Reserva 123), value object (sin identidad, inmutable: Dinero, RangoFechas), agregado (frontera de consistencia: Reserva con sus noches), repositorio (guarda agregados), evento de dominio (ReservaConfirmada).",
+          code="public record RangoFechas(LocalDate entrada, LocalDate salida) {\n  public RangoFechas {\n    if (!salida.isAfter(entrada)) throw new IllegalArgumentException(\"salida <= entrada\");\n  }\n}"),
+        L(3, "Agregados pequeños", "Un agregado = una transacción. Grande = bloqueos y conflictos. Entre agregados, referencia por id y consistencia eventual con eventos. Regla de Vaughn Vernon: diseña agregados pequeños."),
+        L(3, "Event Storming", "Taller con negocio: post-its naranjas para eventos en pasado («Reserva confirmada»), azules para comandos, amarillos para agregados, rosas para sistemas externos. Salen solos los bounded contexts y los límites de servicios."),
+        L(3, "Cuándo NO usar DDD", "Para un CRUD sin reglas, DDD táctico es complejidad accidental. Úsalo en el subdominio core, donde está la ventaja competitiva y la lógica complicada."),
+    ],
+    labs=[
+        LAB("t3-hex", "Hexagonal en papel", "Diseñar la estructura de un servicio de reservas con puertos y adaptadores.", 30, [
+            P("Lista los casos de uso: buscar disponibilidad, crear reserva, cancelar."),
+            P("Escribe los puertos de salida que necesitan (interfaces).", "RepositorioReservas\nConsultaDisponibilidad\nPasarelaPago\nNotificador"),
+            P("Escribe los adaptadores para cada puerto (PostgreSQL, cliente HTTP del CRS, Stripe, email)."),
+            P("Dibuja la estructura de paquetes: dominio/, aplicacion/, infraestructura/.", ok="El dominio no depende de ningún adaptador."),
+        ]),
+        LAB("t3-storming", "Event Storming de un hotel", "Descubrir bounded contexts de una cadena hotelera.", 40, [
+            P("Escribe 15 eventos en pasado del día a día: Reserva creada, Pago autorizado, Check-in realizado, Tarifa publicada…"),
+            P("Ordénalos en una línea de tiempo."),
+            P("Agrupa por quién es responsable: Reservas, Tarifas, Estancia, Pagos, Fidelización."),
+            P("Dibuja el context map con las flechas entre contextos y dónde pondrías una capa anticorrupción.", ok="Tienes candidatos a servicios con fronteras justificadas."),
+        ]),
+    ],
+    retos=[
+        R("Principio que dice «no construyas lo que aún no necesitas» (siglas):", [r"yagni"], "YAGNI"),
+        R("En DDD, objeto sin identidad e inmutable, como Dinero(10, EUR):", [r"value ?object", r"objeto (de )?valor"], "value object"),
+        R("En DDD, límite donde un modelo y sus palabras tienen un único significado:", [r"bounded ?context", r"contexto delimitado"], "bounded context"),
+        R("Arquitectura de «puertos y adaptadores»:", [r"hexagonal"], "hexagonal"),
+        R("Traductor que protege tu modelo del de un sistema legado (en español o siglas):", [r"anti.?corrupcion", r"\bacl\b", r"anti.?corruption"], "capa anticorrupción"),
+    ],
+    averias=[
+        A("Los tests del negocio necesitan levantar una base de datos real y tardan 20 min.", ["Introducir puertos y probar el dominio con adaptadores en memoria", "Comprar máquinas más rápidas", "Quitar los tests", "Ejecutarlos solo de noche"], 0,
+          "Hexagonal hace el dominio testeable sin infraestructura."),
+        A("Integráis con un PMS legado cuyo modelo «RES_REC» está contaminando todo vuestro código.", ["Capa anticorrupción que traduce a vuestro modelo de Reserva", "Adoptar el modelo del legado en todas partes", "Reescribir el PMS", "Copiar sus tablas"], 0,
+          "La ACL aísla el modelo ajeno en un solo sitio."),
+        A("Guardar una reserva bloquea el hotel entero porque el agregado es «Hotel» con todas sus reservas.", ["Hacer de Reserva su propio agregado y referenciar el hotel por id", "Subir el timeout de la BD", "Usar NoSQL", "Añadir más índices"], 0,
+          "Agregados pequeños: menos bloqueos y conflictos."),
+    ],
+    preguntas=[
+        Q("En Clean Architecture, las dependencias apuntan…", ["Hacia dentro, hacia el dominio", "Hacia fuera, hacia los frameworks", "En cualquier dirección", "Solo hacia la base de datos"], "El dominio no conoce los detalles."),
+        Q("Un agregado define…", ["Una frontera de consistencia que se guarda en una transacción", "Una consulta con GROUP BY", "Un microservicio", "Una tabla de logs"], "Entre agregados, consistencia eventual."),
+        Q("¿Dónde merece la pena aplicar DDD táctico a fondo?", ["En el subdominio core con lógica compleja", "En todos los CRUD", "Solo en el frontend", "En los scripts de despliegue"], "Donde está la ventaja competitiva."),
+    ],
+)
