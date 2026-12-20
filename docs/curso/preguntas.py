@@ -157,3 +157,16 @@ Q(11, "RevPAR es…", ["Ingresos por habitación disponible (ocupación × ADR)"
 Q(11, "Para cumplir PCI-DSS con menos esfuerzo se suele…", ["Tokenizar la tarjeta con el proveedor de pagos y no guardarla", "Guardar la tarjeta cifrada en la BD de reservas", "Pedir la tarjeta por email", "Guardar solo el CVV"], "Si no tocas tarjetas, el alcance de PCI se reduce mucho.")
 Q(11, "El estándar XML del sector para mensajes de reservas es…", ["OpenTravel (mensajes OTA_…)", "GraphQL", "AsyncAPI", "UML"], "OTA_HotelAvailRQ, OTA_HotelResNotifRQ…")
 Q(11, "Para migrar el PMS de cientos de hoteles conviene…", ["Oleadas hotel a hotel con una capa anticorrupción (Strangler Fig)", "Cambiarlo todo el mismo día en agosto", "Mantener los dos para siempre sin sincronizar", "Reescribirlo desde cero sin legado"], "Incremental y fuera de temporada alta.")
+
+# ---------------- Tema 12 ----------------
+Q(12, "¿Qué es un HLD?", ["El diseño de alto nivel: piezas, comunicaciones, datos y no funcionales", "El código fuente de la solución", "Un tipo de base de datos", "El plan de pruebas"], "High-Level Design. El detalle (clases, tablas) es el LLD.")
+Q(12, "¿Qué haces en los primeros minutos de un live de HLD?", ["Preguntas aclaratorias y apuntar supuestos", "Dibujar microservicios directamente", "Elegir el lenguaje de programación", "Escribir código"], "Diseñar sin entender el problema es el error número uno.")
+Q(12, "En un HLD, ¿qué NO hace falta?", ["El detalle de cada clase y método", "Los requisitos no funcionales", "Los sistemas externos", "Los riesgos"], "Eso es LLD.")
+Q(12, "Si te falta un dato (por ejemplo, el volumen), lo mejor es…", ["Hacer un supuesto explícito y seguir", "Parar hasta que te lo den", "Ignorarlo", "Inventarlo sin decirlo"], "«Voy a asumir X; si cambia, ajusto esta parte».")
+Q(12, "¿Qué valora más el entrevistador en un live?", ["Cómo razonas y explicas los trade-offs", "Que uses muchas tecnologías", "Que el diagrama quede bonito", "Que no hagas preguntas"], "Por eso hay que pensar en voz alta.")
+Q(12, "Te preguntan por una tecnología que no conoces. ¿Qué haces?", ["Lo reconoces y razonas desde el problema que resolverías", "Te lo inventas", "Cambias de tema", "Dices que no hace falta"], "La honestidad con razonamiento puntúa; inventar se detecta.")
+Q(12, "Quedan 10 minutos y solo tienes cajas. ¿Qué priorizas?", ["No funcionales, seguridad, riesgos y un resumen de decisiones", "Dibujar más cajas", "Hablar del lenguaje de programación", "Empezar de cero"], "Un diseño completo a alto nivel gana a uno perfecto a medias.")
+Q(12, "Una flecha bien dibujada en un HLD lleva…", ["Verbo y protocolo: «envía reserva (HTTPS)»", "Solo una línea", "El nombre del desarrollador", "El coste en euros"], "Así se entiende quién llama a quién y cómo.")
+Q(12, "Te cambian un requisito a mitad del live. Lo correcto es…", ["Repetirlo, decir qué piezas cambian y qué cuesta", "Quejarte", "Ignorarlo", "Rehacer todo en silencio"], "Evalúan cómo adaptas el diseño.")
+Q(12, "¿Cómo cierras un live de HLD?", ["Resumen: problema, solución, decisiones clave, riesgos y fase 2", "«Pues eso es todo»", "Borrando la pizarra", "Pidiendo el resultado"], "Cierre en 4 frases y preguntas al entrevistador.")
+

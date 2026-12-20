@@ -2,247 +2,247 @@
 
 30 preguntas mezcladas de todos los temas. **30 minutos. Apruebas con 3 fallos como máximo.** Apunta tus respuestas y corrige al final. La versión interactiva genera un examen nuevo cada vez.
 
-**1. En NoSQL (ej. DynamoDB) el modelo se diseña a partir de…**
+**1. Una flecha bien dibujada en un HLD lleva…**
 
-- A) El tamaño del disco
-- B) La normalización a tercera forma normal
-- C) El diagrama de clases
-- D) Los patrones de acceso (qué consultas se harán)
+- A) El coste en euros
+- B) Solo una línea
+- C) El nombre del desarrollador
+- D) Verbo y protocolo: «envía reserva (HTTPS)»
 
-**2. RPO significa…**
+**2. Mínimo privilegio significa…**
 
-- A) Coste por hora
-- B) Peticiones por segundo
-- C) Cuánto tardas en recuperarte
-- D) Cuántos datos (en tiempo) puedes permitirte perder
+- A) Usar un único usuario para todo
+- B) Quitar todos los permisos
+- C) Dar permisos de admin para no bloquear
+- D) Dar solo los permisos imprescindibles
 
-**3. ¿Qué ventaja da GraphQL?**
+**3. Un «breaking change» en una API es…**
 
-- A) No necesita servidor
-- B) Es siempre más rápido que REST
-- C) Sustituye a la base de datos
-- D) El cliente pide exactamente los campos que necesita
+- A) Una mejora de rendimiento
+- B) Un parche de seguridad
+- C) Un cambio en los logs
+- D) Un cambio que rompe a los clientes existentes
 
-**4. Para «dar el pego» con la jerga, lo importante es…**
+**4. Si para desplegar Pedidos hay que desplegar a la vez Pagos y Stock, tienes…**
 
-- A) Usar el máximo de siglas posible
-- B) Evitar cualquier término técnico
-- C) Usar cada término solo si sabes explicarlo con un ejemplo
-- D) Hablar solo en inglés
+- A) Microservicios bien hechos
+- B) Un sistema event-driven
+- C) Un monolito distribuido
+- D) Una arquitectura serverless
 
-**5. Un agregado en DDD es…**
+**5. Proponen DDD + CQRS + event sourcing para un CRUD de 3 tablas. Es…**
 
-- A) Un grupo de objetos que se cambia como una unidad consistente
-- B) Un microservicio
-- C) Una tabla con muchas columnas
-- D) Una consulta SQL con GROUP BY
+- A) Sobreingeniería: la complejidad no se corresponde con el problema
+- B) Lo mínimo recomendable
+- C) La única forma correcta
+- D) Obligatorio en la nube
 
-**6. Un diagrama de despliegue muestra…**
+**6. Escalar horizontalmente es…**
 
-- A) Las clases y sus métodos
-- B) Las historias de usuario
-- C) El orden de las llamadas
-- D) Dónde se ejecuta cada pieza: red, zonas, servidores, clúster
+- A) Reescribir la app
+- B) Cambiar de región
+- C) Poner más RAM a la misma máquina
+- D) Añadir más instancias iguales
 
-**7. Ventaja principal de los «diagramas como código» (Mermaid, PlantUML)…**
+**7. Para cumplir PCI-DSS con menos esfuerzo se suele…**
 
-- A) Se versionan en git y se revisan junto al código
-- B) Los genera la nube automáticamente
-- C) No necesitan leyenda
-- D) Son más bonitos
+- A) Tokenizar la tarjeta con el proveedor de pagos y no guardarla
+- B) Guardar solo el CVV
+- C) Pedir la tarjeta por email
+- D) Guardar la tarjeta cifrada en la BD de reservas
 
-**8. Una característica clave de los microservicios es…**
+**8. ¿Qué es el Event Storming?**
 
-- A) Despliegue independiente y datos propios de cada servicio
-- B) Todos comparten la misma base de datos
-- C) Están escritos en el mismo lenguaje
-- D) Se despliegan siempre juntos
+- A) Un taller con post-its para descubrir eventos y procesos de negocio
+- B) Una tormenta de eventos que tumba Kafka
+- C) Un patrón de caché
+- D) Un test de carga
 
-**9. Consistencia eventual significa…**
+**9. La «D» de SOLID (inversión de dependencias) dice…**
 
-- A) Solo hay consistencia en eventos
-- B) Se pierde un dato de vez en cuando
-- C) Los datos nunca son consistentes
-- D) Todos verán el mismo dato, pero no necesariamente al instante
+- A) Desplegar a diario
+- B) Documentar cada clase
+- C) Duplicar código cuando haga falta
+- D) Depender de abstracciones, no de implementaciones concretas
 
-**10. Look-to-book de 1000:1 significa que…**
-
-- A) Hay 1000 búsquedas por cada reserva: necesitas caché
-- B) La web tarda 1000 ms
-- C) Hay 1000 reservas por búsqueda
-- D) Hay 1000 hoteles
-
-**11. El patrón bulkhead consiste en…**
-
-- A) Cachear en el navegador
-- B) Comprimir datos
-- C) Unir servicios en uno
-- D) Aislar recursos para que un fallo no afecte a todo
-
-**12. ¿Para qué se añade jitter a los reintentos?**
-
-- A) Para que los clientes no reintenten todos a la vez
-- B) Para ahorrar memoria
-- C) Para que los reintentos sean más rápidos
-- D) Para cifrar las peticiones
-
-**13. La estrategia de DR más barata (y con más RTO) es…**
-
-- A) Multi-región activo-activo
-- B) Backup & restore
-- C) Warm standby
-- D) Pilot light
-
-**14. En C4, un «contenedor» es…**
-
-- A) Un bucket de S3 únicamente
-- B) Una clase Java
-- C) Siempre un contenedor Docker
-- D) Cualquier cosa desplegable: una app, una BD, una función
-
-**15. ¿Qué es una SCP?**
+**10. ¿Qué es una SCP?**
 
 - A) Una política que limita lo que pueden hacer las cuentas de una organización
-- B) Un protocolo de red
+- B) Un servicio de colas
 - C) Un tipo de instancia
-- D) Un servicio de colas
+- D) Un protocolo de red
 
-**16. ¿Qué hace un API Gateway?**
+**11. ¿Qué hace un API Gateway?**
 
-- A) Guarda los datos de la API
-- B) Hace backups
+- A) Hace backups
+- B) Guarda los datos de la API
 - C) Compila el código
 - D) Punto de entrada: autenticación, rate limiting y enrutado
 
-**17. ¿Por qué toda caché debe tener TTL?**
+**12. ¿Por qué toda caché debe tener TTL?**
 
-- A) Para cifrarlos
-- B) Porque lo exige el RGPD
-- C) Para que los datos caduquen y no se sirvan obsoletos para siempre
-- D) Para que ocupe más memoria
+- A) Para que los datos caduquen y no se sirvan obsoletos para siempre
+- B) Para cifrarlos
+- C) Para que ocupe más memoria
+- D) Porque lo exige el RGPD
 
-**18. ¿Qué diferencia una decisión de «dos direcciones»?**
+**13. ¿Qué diferencia una decisión de «dos direcciones»?**
 
 - A) La toman dos personas
-- B) Necesita dos ADRs
-- C) Se puede deshacer barato, así que se decide rápido
-- D) Afecta a dos sistemas
+- B) Se puede deshacer barato, así que se decide rápido
+- C) Afecta a dos sistemas
+- D) Necesita dos ADRs
 
-**19. YAGNI significa…**
+**14. YAGNI significa…**
 
-- A) No construyas lo que todavía no necesitas
-- B) Haz todo configurable
-- C) Repite el código si es más rápido
-- D) Usa siempre el último framework
+- A) Haz todo configurable
+- B) Repite el código si es más rápido
+- C) Usa siempre el último framework
+- D) No construyas lo que todavía no necesitas
 
-**20. Amadeus, Sabre y Travelport son…**
+**15. Un agregado en DDD es…**
 
-- A) OTAs
-- B) Pasarelas de pago
-- C) GDS
-- D) PMS
+- A) Un grupo de objetos que se cambia como una unidad consistente
+- B) Una consulta SQL con GROUP BY
+- C) Una tabla con muchas columnas
+- D) Un microservicio
 
-**21. ¿Qué significa la «S» de STRIDE?**
+**16. ¿Qué significa la «S» de STRIDE?**
 
 - A) Security
-- B) SQL injection
-- C) Scaling
+- B) Scaling
+- C) SQL injection
 - D) Spoofing (suplantación)
 
-**22. Ante «diseña una app como Uber», lo PRIMERO es…**
+**17. Ante «diseña una app como Uber», lo PRIMERO es…**
 
-- A) Preguntar requisitos: usuarios, volumen, qué es crítico
-- B) Decir que se hará en Kubernetes
-- C) Dibujar los microservicios
-- D) Elegir la base de datos
+- A) Decir que se hará en Kubernetes
+- B) Elegir la base de datos
+- C) Preguntar requisitos: usuarios, volumen, qué es crítico
+- D) Dibujar los microservicios
 
-**23. Para cumplir PCI-DSS con menos esfuerzo se suele…**
+**18. ¿Qué ventaja da GraphQL?**
 
-- A) Guardar la tarjeta cifrada en la BD de reservas
-- B) Pedir la tarjeta por email
-- C) Tokenizar la tarjeta con el proveedor de pagos y no guardarla
-- D) Guardar solo el CVV
+- A) Es siempre más rápido que REST
+- B) Sustituye a la base de datos
+- C) El cliente pide exactamente los campos que necesita
+- D) No necesita servidor
 
-**24. «Rápido» como requisito es un problema porque…**
+**19. «Rápido» como requisito es un problema porque…**
 
-- A) Es demasiado exigente
-- B) Solo aplica a bases de datos
-- C) Lo decide siempre el proveedor cloud
-- D) No se puede medir ni comprobar
+- A) No se puede medir ni comprobar
+- B) Lo decide siempre el proveedor cloud
+- C) Solo aplica a bases de datos
+- D) Es demasiado exigente
 
-**25. ¿Por qué se mira el p99 y no la media de latencia?**
+**20. ¿Por qué se mira el p99 y no la media de latencia?**
 
-- A) Porque la media siempre es mayor
-- B) Porque lo exige AWS
-- C) Porque es más fácil de calcular
-- D) Porque la media esconde las peticiones más lentas
+- A) Porque es más fácil de calcular
+- B) Porque la media siempre es mayor
+- C) Porque la media esconde las peticiones más lentas
+- D) Porque lo exige AWS
 
-**26. Escalar horizontalmente es…**
+**21. ¿Qué valora más el entrevistador en un live?**
 
-- A) Añadir más instancias iguales
-- B) Reescribir la app
-- C) Poner más RAM a la misma máquina
-- D) Cambiar de región
+- A) Que uses muchas tecnologías
+- B) Que el diagrama quede bonito
+- C) Que no hagas preguntas
+- D) Cómo razonas y explicas los trade-offs
 
-**27. Una zona de disponibilidad (AZ) es…**
+**22. Una zona de disponibilidad (AZ) es…**
 
 - A) Uno o más centros de datos aislados dentro de una región
-- B) Una cuenta de AWS
+- B) Una subred pública
 - C) Un país
-- D) Una subred pública
+- D) Una cuenta de AWS
 
-**28. ¿Qué sistema tiene el inventario y las reservas de TODA la cadena?**
+**23. Ventaja principal de los «diagramas como código» (Mermaid, PlantUML)…**
 
-- A) GDS
-- B) CRM
-- C) PMS
-- D) CRS
+- A) Son más bonitos
+- B) No necesitan leyenda
+- C) Se versionan en git y se revisan junto al código
+- D) Los genera la nube automáticamente
 
-**29. Autenticación vs autorización…**
+**24. Autenticación vs autorización…**
 
 - A) Qué puedes hacer vs quién eres
-- B) Quién eres vs qué puedes hacer
+- B) Son lo mismo
 - C) Contraseña vs usuario
-- D) Son lo mismo
+- D) Quién eres vs qué puedes hacer
 
-**30. En un acortador de URLs, ¿qué domina normalmente?**
+**25. ¿Para qué se añade jitter a los reintentos?**
 
-- A) Las lecturas (redirecciones) sobre las escrituras
-- B) Los pagos
-- C) Las subidas de vídeo
-- D) Las escrituras sobre las lecturas
+- A) Para ahorrar memoria
+- B) Para cifrar las peticiones
+- C) Para que los reintentos sean más rápidos
+- D) Para que los clientes no reintenten todos a la vez
+
+**26. ¿Por qué es importante la leyenda en un diagrama?**
+
+- A) Explica qué significan colores, formas y líneas
+- B) Hace que el diagrama pese menos
+- C) Es obligatoria por ley
+- D) Sirve para poner el logo de la empresa
+
+**27. En Event Sourcing, ¿qué se guarda?**
+
+- A) La secuencia de eventos que cambiaron el estado
+- B) Solo los logs de error
+- C) Solo el estado final
+- D) Una foto diaria de la BD
+
+**28. El teorema CAP dice que, ante una partición de red…**
+
+- A) Hay que elegir entre SQL y NoSQL
+- B) El sistema siempre se cae
+- C) Se pierden todos los datos
+- D) Hay que elegir entre consistencia y disponibilidad
+
+**29. «¿Y si hay 100 veces más tráfico?» te están pidiendo…**
+
+- A) Que reduzcas los requisitos
+- B) Identificar cuellos de botella y cómo escalar
+- C) Que digas que no es posible
+- D) Que cambies de proveedor cloud
+
+**30. ¿Qué es chaos engineering?**
+
+- A) Provocar fallos controlados para comprobar que el sistema resiste
+- B) Borrar datos al azar en producción sin control
+- C) Un patrón de base de datos
+- D) Programar sin planificación
 
 <details><summary><b>Soluciones</b> (ábrelas solo al terminar)</summary>
 
-1. **D**. Modelas para las consultas.
-2. **D**. RTO es el tiempo de recuperación.
-3. **D**. Útil con muchos clientes distintos (web, móvil).
-4. **C**. La jerga sin fondo se detecta en la segunda pregunta.
-5. **A**. Pedido y sus líneas: todo cambio pasa por la raíz (Pedido).
-6. **D**. La vista física: VPC, subredes, AZ, balanceador, nodos.
-7. **A**. Si viven con el código, se actualizan en la misma PR.
-8. **A**. Database per service y despliegue independiente.
-9. **D**. Aceptable para likes; no para saldos.
-10. **A**. Las búsquedas no deben ir contra el CRS directamente.
-11. **D**. Como los compartimentos estancos de un barco.
-12. **A**. Evita la estampida (thundering herd).
-13. **B**. Orden de coste: backup & restore < pilot light < warm standby < activo-activo.
-14. **D**. No confundir con Docker: es una unidad que se ejecuta o almacena datos.
-15. **A**. Service Control Policy: ej. prohibir regiones fuera de la UE.
-16. **D**. Kong, Amazon API Gateway, Apigee…
-17. **C**. Una caché sin TTL es un bug esperando.
-18. **C**. Las irreversibles merecen análisis; las reversibles, velocidad.
-19. **A**. You Aren't Gonna Need It: freno a la sobreingeniería.
-20. **C**. Conectan con agencias de viaje de todo el mundo.
-21. **D**. Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.
-22. **A**. Sin requisitos no hay diseño. Las preguntas iniciales cuentan mucho en una entrevista.
-23. **C**. Si no tocas tarjetas, el alcance de PCI se reduce mucho.
-24. **D**. Requisito no funcional sin número = deseo. Hay que cuantificarlo (p99 < 300 ms).
-25. **D**. El 1 % más lento son usuarios reales enfadados.
-26. **A**. Scale out. Exige servicios sin estado.
-27. **A**. Diseña multi-AZ siempre.
-28. **D**. El PMS es de cada hotel; el CRS es central.
-29. **B**. Primero te identificas; luego se comprueban tus permisos.
-30. **A**. Ratio lectura/escritura alto → caché y réplicas.
+1. **D**. Así se entiende quién llama a quién y cómo.
+2. **D**. Reduce el daño si una credencial se filtra.
+3. **D**. Quitar o renombrar un campo. Requiere nueva versión.
+4. **C**. Lo peor de los dos mundos: red y acoplamiento.
+5. **A**. Complejidad accidental. KISS y YAGNI.
+6. **D**. Scale out. Exige servicios sin estado.
+7. **A**. Si no tocas tarjetas, el alcance de PCI se reduce mucho.
+8. **A**. Eventos en naranja, comandos en azul, agregados en amarillo.
+9. **D**. El negocio depende de una interfaz Repositorio, no de PostgreSQL.
+10. **A**. Service Control Policy: ej. prohibir regiones fuera de la UE.
+11. **D**. Kong, Amazon API Gateway, Apigee…
+12. **A**. Una caché sin TTL es un bug esperando.
+13. **B**. Las irreversibles merecen análisis; las reversibles, velocidad.
+14. **D**. You Aren't Gonna Need It: freno a la sobreingeniería.
+15. **A**. Pedido y sus líneas: todo cambio pasa por la raíz (Pedido).
+16. **D**. Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.
+17. **C**. Sin requisitos no hay diseño. Las preguntas iniciales cuentan mucho en una entrevista.
+18. **C**. Útil con muchos clientes distintos (web, móvil).
+19. **A**. Requisito no funcional sin número = deseo. Hay que cuantificarlo (p99 < 300 ms).
+20. **C**. El 1 % más lento son usuarios reales enfadados.
+21. **D**. Por eso hay que pensar en voz alta.
+22. **A**. Diseña multi-AZ siempre.
+23. **C**. Si viven con el código, se actualizan en la misma PR.
+24. **D**. Primero te identificas; luego se comprueban tus permisos.
+25. **D**. Evita la estampida (thundering herd).
+26. **A**. Sin leyenda, una línea discontinua puede significar cualquier cosa.
+27. **A**. Como un extracto bancario: el saldo se calcula.
+28. **D**. Con red partida: o respondes (A) o respondes bien (C).
+29. **B**. Caché, réplicas, sharding, colas, CDN… con sus trade-offs.
+30. **A**. Game days, Chaos Monkey, AWS Fault Injection Service.
 
 </details>

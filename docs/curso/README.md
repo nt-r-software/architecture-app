@@ -4,7 +4,7 @@ Abre **[index.html](index.html)** en el navegador para la versión interactiva (
 
 | Tema | Prioridad | Tiempo | Cuestionario |
 |---|---|---|---|
-| [0. Glosario: la jerga del arquitecto](tema-00-glosario.md) | Empieza aquí | 239 palabras | en la versión interactiva |
+| [0. Glosario: la jerga del arquitecto](tema-00-glosario.md) | Empieza aquí | 251 palabras | en la versión interactiva |
 | [1. Qué hace un arquitecto de software](tema-01.md) | Base | 30 min | [preguntas](../cuestionarios/tema-01.md) |
 | [2. Diagramas y esquemas: C4, UML y ADR](tema-02.md) | Crítico | 1 h | [preguntas](../cuestionarios/tema-02.md) |
 | [3. Principios de diseño: SOLID, DDD y hexagonal](tema-03.md) | Crítico | 1 h 30 | [preguntas](../cuestionarios/tema-03.md) |
@@ -16,5 +16,6 @@ Abre **[index.html](index.html)** en el navegador para la versión interactiva (
 | [9. Seguridad, observabilidad y arquitectura evolutiva](tema-09.md) | Importante | 1 h 15 | [preguntas](../cuestionarios/tema-09.md) |
 | [10. Entrevista de diseño de sistemas y cómo hablar como arquitecto](tema-10.md) | Crítico | 1 h | [preguntas](../cuestionarios/tema-10.md) |
 | [11. Travel tech: arquitectura de una cadena hotelera](tema-11.md) | Crítico | 1 h 15 | [preguntas](../cuestionarios/tema-11.md) |
+| [12. Live de HLD: diseño de alto nivel en directo](tema-12.md) | Crítico | 2 h | [preguntas](../cuestionarios/tema-12.md) |
 
 **Exámenes tipo carnet** (30 preguntas, máximo 3 fallos): [nº 1](../examenes/examen-1.md) · [nº 2](../examenes/examen-2.md) · [nº 3](../examenes/examen-3.md) · [nº 4](../examenes/examen-4.md) · [nº 5](../examenes/examen-5.md)

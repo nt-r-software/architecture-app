@@ -2,247 +2,247 @@
 
 30 preguntas mezcladas de todos los temas. **30 minutos. Apruebas con 3 fallos como máximo.** Apunta tus respuestas y corrige al final. La versión interactiva genera un examen nuevo cada vez.
 
-**1. ¿Qué ventaja da GraphQL?**
+**1. Mínimo privilegio significa…**
 
-- A) Es siempre más rápido que REST
-- B) Sustituye a la base de datos
-- C) No necesita servidor
-- D) El cliente pide exactamente los campos que necesita
+- A) Dar permisos de admin para no bloquear
+- B) Usar un único usuario para todo
+- C) Quitar todos los permisos
+- D) Dar solo los permisos imprescindibles
 
-**2. ¿Qué debería indicar cada flecha de un diagrama de contenedores?**
+**2. ¿Cuál es un value object?**
 
-- A) Solo el color del equipo
-- B) Nada, las flechas se explican solas
-- C) Qué hace y con qué protocolo (ej.: «Envía pedidos [HTTPS/JSON]»)
-- D) El coste mensual
+- A) Cliente con id 123
+- B) Un controlador REST
+- C) Dinero(10, EUR): sin identidad e inmutable
+- D) El repositorio de pedidos
 
-**3. Coste silencioso típico en AWS que conviene vigilar…**
+**3. ¿Qué valora más el entrevistador en un live?**
 
-- A) Los usuarios de IAM
-- B) Las etiquetas
-- C) NAT Gateway y transferencia de datos
-- D) Los security groups
+- A) Que uses muchas tecnologías
+- B) Que el diagrama quede bonito
+- C) Cómo razonas y explicas los trade-offs
+- D) Que no hagas preguntas
 
-**4. ¿Qué es un SPOF?**
+**4. ¿Para qué sirve una DLQ?**
 
-- A) Una política de seguridad
-- B) Una prueba de rendimiento
-- C) Un tipo de balanceador
-- D) Un componente que si falla, tumba todo el sistema
+- A) Borrar mensajes antiguos
+- B) Cifrar mensajes
+- C) Acelerar la cola principal
+- D) Guardar los mensajes que fallan repetidamente para revisarlos
 
-**5. ¿Qué es CDC (Change Data Capture)?**
+**5. ¿Qué ventaja da GraphQL?**
 
-- A) Un control de calidad del código
-- B) Un tipo de caché
-- C) Capturar los cambios de una BD y emitirlos como eventos
-- D) Una copia de seguridad diaria
+- A) No necesita servidor
+- B) Es siempre más rápido que REST
+- C) El cliente pide exactamente los campos que necesita
+- D) Sustituye a la base de datos
 
-**6. «Lift-and-shift» es…**
+**6. Según el modelo de responsabilidad compartida, ¿quién parchea el SO de una EC2?**
 
-- A) Comprar un SaaS
-- B) Eliminar la aplicación
-- C) Rediseñar todo como microservicios
-- D) Migrar a la nube tal cual, sin rediseñar
+- A) El fabricante del hardware
+- B) Nadie, no hace falta
+- C) AWS
+- D) Tú (el cliente)
 
-**7. ¿Cuál NO es un pilar de Well-Architected?**
+**7. ¿Qué es arc42?**
 
-- A) Optimización de costes
-- B) Sostenibilidad
-- C) Fiabilidad
-- D) Portabilidad
-
-**8. ¿Por qué toda caché debe tener TTL?**
-
-- A) Para que ocupe más memoria
-- B) Porque lo exige el RGPD
-- C) Para cifrarlos
-- D) Para que los datos caduquen y no se sirvan obsoletos para siempre
-
-**9. 10 millones de peticiones al día son aproximadamente…**
-
-- A) 10 000 por segundo
-- B) 1 millón por segundo
-- C) 1 por segundo
-- D) Unas 115 peticiones por segundo de media
-
-**10. En arquitectura hexagonal, un «puerto» es…**
-
-- A) Un contenedor Docker
-- B) Un servidor web
-- C) Un puerto TCP
-- D) Una interfaz por la que el dominio habla con el exterior
-
-**11. OpenID Connect añade a OAuth 2.0…**
-
-- A) Balanceo de carga
-- B) Cifrado de discos
-- C) Colas de mensajes
-- D) Identidad: saber quién es el usuario
-
-**12. La deuda técnica…**
-
-- A) Son bugs de seguridad únicamente
-- B) Es el dinero que se debe al proveedor
-- C) Son atajos que habrá que pagar después con trabajo extra
-- D) Es el coste de las licencias
-
-**13. Primer paso en una entrevista de diseño de sistemas…**
-
-- A) Aclarar requisitos funcionales y no funcionales
-- B) Escribir código
-- C) Elegir la base de datos
-- D) Dibujar los microservicios
-
-**14. ¿Qué es Zero Trust?**
-
-- A) Desconectar internet
-- B) No confiar en ningún proveedor cloud
-- C) No usar contraseñas
-- D) No confiar por estar dentro de la red: verificar cada petición
-
-**15. Un «bounded context» en DDD es…**
-
-- A) Una transacción de base de datos
-- B) El límite de memoria de un servicio
-- C) Un límite donde un modelo y sus términos tienen un significado único
-- D) Una subred privada
-
-**16. ¿Qué es SOA?**
-
-- A) Un protocolo de red
+- A) Un patrón de microservicios
 - B) Un servicio de AWS
-- C) Un tipo de base de datos
-- D) Arquitectura orientada a servicios, a menudo con un bus central (ESB)
+- C) Un lenguaje de programación
+- D) Una plantilla de documentación de arquitectura con 12 secciones
 
-**17. ¿Qué es chaos engineering?**
+**8. ¿Qué hace CQRS?**
 
-- A) Provocar fallos controlados para comprobar que el sistema resiste
-- B) Programar sin planificación
-- C) Un patrón de base de datos
-- D) Borrar datos al azar en producción sin control
+- A) Cifra las consultas
+- B) Replica la base de datos
+- C) Comprime los mensajes
+- D) Separa el modelo de escritura del de lectura
 
-**18. Un arquitecto empresarial se centra en…**
+**9. De más control a menos gestión, el orden es…**
 
-- A) El conjunto de sistemas de toda la empresa y su alineación con la estrategia
-- B) La configuración de un servidor concreto
-- C) Programar el frontend
-- D) El código de una sola clase
+- A) Lambda → EC2 → contenedores
+- B) Todos dan el mismo control
+- C) Contenedores → Lambda → EC2
+- D) EC2 → contenedores (ECS/EKS) → Lambda
 
-**19. ¿Para qué sirve una landing zone multi-cuenta?**
+**10. ¿Qué es un stakeholder?**
 
-- A) Aislar entornos y equipos con gobierno, seguridad y costes separados
-- B) Evitar usar IAM
-- C) Pagar menos impuestos
-- D) Tener más regiones
-
-**20. Para «dar el pego» con la jerga, lo importante es…**
-
-- A) Evitar cualquier término técnico
-- B) Hablar solo en inglés
-- C) Usar el máximo de siglas posible
-- D) Usar cada término solo si sabes explicarlo con un ejemplo
-
-**21. ¿Qué significa «pets vs cattle»?**
-
-- A) Bases de datos SQL frente a NoSQL
-- B) Servidores únicos cuidados a mano frente a servidores iguales y reemplazables
-- C) Producción frente a desarrollo
-- D) Costes fijos frente a variables
-
-**22. Una fitness function es…**
-
-- A) Un test automático que comprueba una característica de arquitectura
-- B) Una función Lambda de gimnasio
-- C) Un indicador de rendimiento del equipo
-- D) Una métrica de CPU
-
-**23. ¿Qué es un diagrama ER?**
-
-- A) Uno de entidades y relaciones del modelo de datos
-- B) Uno de errores y reintentos
-- C) Uno de eventos y respuestas
-- D) Uno de entornos y regiones
-
-**24. La estrategia de DR más barata (y con más RTO) es…**
-
-- A) Multi-región activo-activo
-- B) Backup & restore
-- C) Warm standby
-- D) Pilot light
-
-**25. Código HTTP para «sé quién eres pero no tienes permiso»**
-
-- A) 403
-- B) 404
-- C) 500
-- D) 401
-
-**26. ¿Qué es un stakeholder?**
-
-- A) El jefe de proyecto únicamente
-- B) Un tipo de servidor
-- C) Un accionista de la empresa proveedora
+- A) Un accionista de la empresa proveedora
+- B) El jefe de proyecto únicamente
+- C) Un tipo de servidor
 - D) Cualquier persona o grupo con interés o influencia en el sistema
 
-**27. En el patrón cache-aside…**
+**11. En el patrón cache-aside…**
 
-- A) La BD escribe en la caché sola
-- B) La caché sustituye a la BD
-- C) Nunca se invalida la caché
+- A) Nunca se invalida la caché
+- B) La BD escribe en la caché sola
+- C) La caché sustituye a la BD
 - D) La app mira la caché; si no está, lee la BD y la guarda en caché
 
-**28. YAGNI significa…**
+**12. YAGNI significa…**
 
 - A) Repite el código si es más rápido
-- B) No construyas lo que todavía no necesitas
-- C) Haz todo configurable
-- D) Usa siempre el último framework
+- B) Usa siempre el último framework
+- C) No construyas lo que todavía no necesitas
+- D) Haz todo configurable
 
-**29. Para cumplir PCI-DSS con menos esfuerzo se suele…**
+**13. Coste silencioso típico en AWS que conviene vigilar…**
 
-- A) Guardar la tarjeta cifrada en la BD de reservas
-- B) Pedir la tarjeta por email
-- C) Guardar solo el CVV
-- D) Tokenizar la tarjeta con el proveedor de pagos y no guardarla
+- A) NAT Gateway y transferencia de datos
+- B) Los security groups
+- C) Las etiquetas
+- D) Los usuarios de IAM
 
-**30. ¿Cuál de estos es un requisito NO funcional?**
+**14. ¿Cuál de estos es un requisito NO funcional?**
 
-- A) El admin puede exportar pedidos a Excel
-- B) El cliente recibe un email al registrarse
-- C) El usuario puede pagar con tarjeta
+- A) El cliente recibe un email al registrarse
+- B) El usuario puede pagar con tarjeta
+- C) El admin puede exportar pedidos a Excel
 - D) El 99 % de las peticiones responde en menos de 300 ms
+
+**15. Un diagrama de despliegue muestra…**
+
+- A) Las clases y sus métodos
+- B) El orden de las llamadas
+- C) Dónde se ejecuta cada pieza: red, zonas, servidores, clúster
+- D) Las historias de usuario
+
+**16. ¿Qué significa «pets vs cattle»?**
+
+- A) Producción frente a desarrollo
+- B) Costes fijos frente a variables
+- C) Bases de datos SQL frente a NoSQL
+- D) Servidores únicos cuidados a mano frente a servidores iguales y reemplazables
+
+**17. «Rápido» como requisito es un problema porque…**
+
+- A) No se puede medir ni comprobar
+- B) Es demasiado exigente
+- C) Lo decide siempre el proveedor cloud
+- D) Solo aplica a bases de datos
+
+**18. Ventaja principal de los «diagramas como código» (Mermaid, PlantUML)…**
+
+- A) Se versionan en git y se revisan junto al código
+- B) No necesitan leyenda
+- C) Los genera la nube automáticamente
+- D) Son más bonitos
+
+**19. ¿Qué es un diagrama ER?**
+
+- A) Uno de entidades y relaciones del modelo de datos
+- B) Uno de entornos y regiones
+- C) Uno de errores y reintentos
+- D) Uno de eventos y respuestas
+
+**20. En C4, un «contenedor» es…**
+
+- A) Un bucket de S3 únicamente
+- B) Una clase Java
+- C) Siempre un contenedor Docker
+- D) Cualquier cosa desplegable: una app, una BD, una función
+
+**21. ¿Cómo cierras un live de HLD?**
+
+- A) «Pues eso es todo»
+- B) Resumen: problema, solución, decisiones clave, riesgos y fase 2
+- C) Borrando la pizarra
+- D) Pidiendo el resultado
+
+**22. ¿Por qué toda caché debe tener TTL?**
+
+- A) Para que los datos caduquen y no se sirvan obsoletos para siempre
+- B) Para que ocupe más memoria
+- C) Porque lo exige el RGPD
+- D) Para cifrarlos
+
+**23. Principal inconveniente de serverless (Lambda)…**
+
+- A) Arranques en frío, límites y dependencia del proveedor
+- B) Tienes que parchear el sistema operativo
+- C) Pagas aunque no se use
+- D) No escala
+
+**24. ¿Qué hace un API Gateway?**
+
+- A) Guarda los datos de la API
+- B) Punto de entrada: autenticación, rate limiting y enrutado
+- C) Compila el código
+- D) Hace backups
+
+**25. En un HLD, ¿qué NO hace falta?**
+
+- A) El detalle de cada clase y método
+- B) Los sistemas externos
+- C) Los riesgos
+- D) Los requisitos no funcionales
+
+**26. Look-to-book de 1000:1 significa que…**
+
+- A) Hay 1000 hoteles
+- B) Hay 1000 reservas por búsqueda
+- C) La web tarda 1000 ms
+- D) Hay 1000 búsquedas por cada reserva: necesitas caché
+
+**27. Si te falta un dato (por ejemplo, el volumen), lo mejor es…**
+
+- A) Parar hasta que te lo den
+- B) Ignorarlo
+- C) Inventarlo sin decirlo
+- D) Hacer un supuesto explícito y seguir
+
+**28. Kafka se diferencia de una cola clásica en que…**
+
+- A) Solo admite un consumidor
+- B) Es un log: los mensajes se conservan y se pueden releer
+- C) No ordena los mensajes
+- D) Borra el mensaje al leerlo
+
+**29. ¿Para qué se hacen estimaciones (back-of-the-envelope)?**
+
+- A) Para calcular el sueldo
+- B) Para impresionar con matemáticas
+- C) No sirven para nada
+- D) Para dimensionar: peticiones/s, almacenamiento, ancho de banda
+
+**30. Consistencia eventual significa…**
+
+- A) Solo hay consistencia en eventos
+- B) Se pierde un dato de vez en cuando
+- C) Los datos nunca son consistentes
+- D) Todos verán el mismo dato, pero no necesariamente al instante
 
 <details><summary><b>Soluciones</b> (ábrelas solo al terminar)</summary>
 
-1. **D**. Útil con muchos clientes distintos (web, móvil).
-2. **C**. Verbo + protocolo. Y si es síncrona o asíncrona.
-3. **C**. ~32 $/mes por NAT más el tráfico procesado.
-4. **D**. Single Point of Failure. Se elimina con redundancia.
-5. **C**. Debezium lee el log de la BD y publica en Kafka.
-6. **D**. Rehost, una de las 7 R.
-7. **D**. La portabilidad no es pilar; los 6 son operaciones, seguridad, fiabilidad, rendimiento, coste y sostenibilidad.
-8. **D**. Una caché sin TTL es un bug esperando.
-9. **D**. Un día ≈ 86 400 s. Y para el pico, multiplica.
-10. **D**. Los adaptadores (REST, SQL, Kafka) implementan los puertos.
-11. **D**. OAuth autoriza; OIDC autentica.
-12. **C**. Se registra, se prioriza y se paga poco a poco.
-13. **A**. Y acotar el alcance.
-14. **D**. Cada llamada se autentica y autoriza.
-15. **C**. «Producto» significa cosas distintas en Catálogo y en Almacén.
-16. **D**. Precursora de los microservicios, con servicios más grandes y bus central.
-17. **A**. Game days, Chaos Monkey, AWS Fault Injection Service.
-18. **A**. Mira el mapa completo: qué sistemas hay, cuáles se retiran, qué estándares se siguen.
-19. **A**. Organizations, Control Tower, SCPs.
-20. **D**. La jerga sin fondo se detecta en la segunda pregunta.
-21. **B**. En la nube, ganado: si falla, se reemplaza.
-22. **A**. Ej.: ArchUnit falla si el dominio importa la BD.
-23. **A**. Cliente 1—N Pedido: cardinalidades entre entidades.
-24. **B**. Orden de coste: backup & restore < pilot light < warm standby < activo-activo.
-25. **A**. 401 = no autenticado; 403 = autenticado sin permiso.
-26. **D**. Negocio, usuarios, seguridad, operaciones, legal… todos tienen algo que decir.
-27. **D**. El patrón de caché más habitual.
-28. **B**. You Aren't Gonna Need It: freno a la sobreingeniería.
-29. **D**. Si no tocas tarjetas, el alcance de PCI se reduce mucho.
-30. **D**. Los no funcionales dicen cómo de bien: rendimiento, disponibilidad, seguridad… y llevan número.
+1. **D**. Reduce el daño si una credencial se filtra.
+2. **C**. Dos Dinero(10, EUR) son iguales; dos clientes con el mismo nombre no.
+3. **C**. Por eso hay que pensar en voz alta.
+4. **D**. Evita que un mensaje veneno bloquee la cola. Ponle alarma.
+5. **C**. Útil con muchos clientes distintos (web, móvil).
+6. **D**. AWS asegura la nube; tú lo que pones en ella.
+7. **D**. Contexto, restricciones, estrategia, vistas, decisiones, riesgos, glosario…
+8. **D**. Command Query Responsibility Segregation.
+9. **D**. Más gestionado = menos trabajo operativo y menos control.
+10. **D**. Negocio, usuarios, seguridad, operaciones, legal… todos tienen algo que decir.
+11. **D**. El patrón de caché más habitual.
+12. **C**. You Aren't Gonna Need It: freno a la sobreingeniería.
+13. **A**. ~32 $/mes por NAT más el tráfico procesado.
+14. **D**. Los no funcionales dicen cómo de bien: rendimiento, disponibilidad, seguridad… y llevan número.
+15. **C**. La vista física: VPC, subredes, AZ, balanceador, nodos.
+16. **D**. En la nube, ganado: si falla, se reemplaza.
+17. **A**. Requisito no funcional sin número = deseo. Hay que cuantificarlo (p99 < 300 ms).
+18. **A**. Si viven con el código, se actualizan en la misma PR.
+19. **A**. Cliente 1—N Pedido: cardinalidades entre entidades.
+20. **D**. No confundir con Docker: es una unidad que se ejecuta o almacena datos.
+21. **B**. Cierre en 4 frases y preguntas al entrevistador.
+22. **A**. Una caché sin TTL es un bug esperando.
+23. **A**. A cambio: cero servidores que gestionar y pago por uso.
+24. **B**. Kong, Amazon API Gateway, Apigee…
+25. **A**. Eso es LLD.
+26. **D**. Las búsquedas no deben ir contra el CRS directamente.
+27. **D**. «Voy a asumir X; si cambia, ajusto esta parte».
+28. **B**. Retención configurable y varios grupos de consumidores.
+29. **D**. Los números guían decisiones: ¿hace falta sharding?, ¿caché?
+30. **D**. Aceptable para likes; no para saldos.
 
 </details>

@@ -366,7 +366,7 @@ const NIV = [[0,'Novata'],[150,'Aprendiz'],[400,'Junior'],[900,'Mid'],[1600,'Sen
 const META = 60;
 const PQ = {}; PREGUNTAS.forEach(q => PQ[q.id] = q);
 const GCAT = [...new Set(GLOSARIO.map(g => g.cat))];
-const GCOL = {'Básicos': '#ff3d7f', 'Diagramas y documentación': '#2f6bff', 'Diseño y DDD': '#ff7a00', 'Estilos y patrones': '#7a3cff', 'Integración y APIs': '#00a6c7', 'Datos': '#e8364f', 'Escala y resiliencia': '#1f9e3a', 'Cloud': '#b8860b', 'Seguridad y operación': '#5a4fcf', 'Siglas y jerga': '#d6008a'};
+const GCOL = {'Básicos': '#ff3d7f', 'Diagramas y documentación': '#2f6bff', 'Diseño y DDD': '#ff7a00', 'Estilos y patrones': '#7a3cff', 'Integración y APIs': '#00a6c7', 'Datos': '#e8364f', 'Escala y resiliencia': '#1f9e3a', 'Cloud': '#b8860b', 'Seguridad y operación': '#5a4fcf', 'Siglas y jerga': '#d6008a', 'Travel tech': '#0a8f8a', 'Live de HLD': '#c2410c'};
 const gcol = g => GCOL[g.cat] || '#7a3cff';
 const GID = {}; GLOSARIO.forEach(g => GID[g.id] = g);
 const T0 = {n: 0, id: 'tema-0', titulo: 'Glosario: la jerga del arquitecto', peso: 'Empieza aquí', tiempo: '2 partes'};

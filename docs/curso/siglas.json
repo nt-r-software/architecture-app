@@ -398,5 +398,21 @@
  "YAGNI": [
   "no lo vas a necesitar",
   "You Aren't Gonna Need It"
+ ],
+ "HLD": [
+  "diseño de alto nivel",
+  "High-Level Design"
+ ],
+ "LLD": [
+  "diseño de bajo nivel",
+  "Low-Level Design"
+ ],
+ "NFR": [
+  "requisitos no funcionales",
+  "Non-Functional Requirements"
+ ],
+ "VT": [
+  "validación técnica",
+  "prueba técnica antes de incorporarte"
  ]
 }

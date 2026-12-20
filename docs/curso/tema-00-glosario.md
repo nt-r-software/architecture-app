@@ -162,6 +162,19 @@ Cada palabra en una línea y con un ejemplo. Parte 1 = lo básico; parte 2 = lo 
 | **Touroperador** | Empresa que vende paquetes de viaje y suele contratar cupos de habitaciones. | Un touroperador alemán con 50 habitaciones reservadas por temporada. |
 | **Programa de fidelización** | Puntos y ventajas para clientes que repiten. | Un cliente con nivel alto recibe mejoras de habitación. |
 
+### Live de HLD
+
+| Palabra | Qué es | Ejemplo |
+|---|---|---|
+| **HLD (diseño de alto nivel)** | High-Level Design: las piezas de una solución, cómo se comunican, dónde están los datos y cómo se cumplen los no funcionales. | En la validación técnica te piden un HLD en directo del motor de reservas. |
+| **LLD (diseño de bajo nivel)** | Low-Level Design: el detalle de cada pieza: clases, tablas, endpoints, algoritmos. | Después del HLD, cada equipo hace el LLD de su servicio. |
+| **Validación técnica (VT)** | Prueba técnica que hace el cliente o la consultora antes de incorporar a alguien. | La VT para arquitectura es un live de HLD de 45-60 minutos. |
+| **Pensar en voz alta** | Explicar lo que vas pensando mientras diseñas para que el entrevistador vea tu razonamiento. | «Pongo una caché aquí porque hay 1000 búsquedas por reserva». |
+| **Supuesto (assumption)** | Dato que das por bueno cuando nadie te lo ha dicho, y lo dices en voz alta. | «Asumo 2 millones de búsquedas al día; si es más, cambio la caché». |
+| **Fuera de alcance (out of scope)** | Lo que decides no resolver en esta versión del diseño. | «El programa de fidelización queda fuera de alcance del MVP». |
+| **Preguntas aclaratorias** | Las preguntas que haces al principio para entender usuarios, volumen, sistemas existentes y restricciones. | «¿Esto lo usan solo huéspedes o también agencias?» |
+| **Caso de uso clave** | El flujo más importante del sistema, el que recorres de punta a punta en el diseño. | Buscar disponibilidad y reservar una habitación. |
+
 ## Parte 2: lo avanzado
 
 ### Básicos
@@ -354,3 +367,12 @@ Cada palabra en una línea y con un ejemplo. Parte 1 = lo básico; parte 2 = lo 
 | **PCI-DSS** | Norma de seguridad para tratar datos de tarjetas de pago. | Tokenizar la tarjeta para no guardarla nunca en tus sistemas. |
 | **Tokenización** | Sustituir un dato sensible (la tarjeta) por un token sin valor fuera del proveedor. | Guardas tok_8f2a en vez del número de la tarjeta. |
 | **Datos maestros (MDM)** | Gestión de los datos de referencia únicos: hoteles, habitaciones, clientes. | El código de habitación DBL-SEA es el mismo en el CRS, el PMS y cada canal. |
+
+### Live de HLD
+
+| Palabra | Qué es | Ejemplo |
+|---|---|---|
+| **Diagrama de despliegue** | Dónde corre cada pieza: cloud, regiones, zonas, red, balanceadores. | API en contenedores en 2 zonas detrás de un balanceador. |
+| **Riesgo y mitigación** | Lo que puede salir mal en tu diseño y qué haces para evitarlo o reducirlo. | Riesgo: el PMS no responde. Mitigación: cola con reintentos. |
+| **Timeboxing** | Repartir el tiempo de la sesión en bloques y respetarlos. | 5 min preguntas, 5 no funcionales, 15 diagrama, 5 riesgos… |
+| **Fase 2 (roadmap)** | Lo que dejas para más adelante y cómo evolucionaría el diseño. | «En fase 2 añadiría multi-región y personalización». |

@@ -455,6 +455,47 @@ TEMAS = [
   "Diseña el flujo de una reserva desde Booking hasta el PMS del hotel con un diagrama de secuencia.",
   "Escribe un ADR: «Publicamos ARI por eventos en vez de por lotes nocturnos»."],
  "urls": ["https://opentravel.org/", "https://www.hospitalitynet.org/"]},
+{"n": 12, "titulo": "Live de HLD: diseño de alto nivel en directo", "tiempo": "2 h", "peso": "Crítico", "color": "#c2410c",
+ "frase": "Un HLD (High-Level Design) es el diseño de alto nivel de una solución: qué piezas hay, cómo se hablan, dónde viven los datos y cómo se cumplen los requisitos no funcionales. En una validación técnica «live» te dan un caso y lo diseñas en directo, en 45-60 minutos, pensando en voz alta.",
+ "flujo": [
+  {"t": "1. Aclarar el problema (5 min)", "d": "Preguntas antes de dibujar: quién lo usa, qué tiene que hacer, cuánto volumen, qué sistemas existen ya, qué restricciones (cloud, presupuesto, plazos, legal). Apuntas supuestos y lo que queda fuera de alcance."},
+  {"t": "2. Requisitos no funcionales (5 min)", "d": "Disponibilidad, latencia, escala, seguridad, RGPD/PCI, coste, RTO/RPO. Con números: «99,9 %, p95 < 500 ms, picos x10 en campañas»."},
+  {"t": "3. Contexto: la caja negra (5 min)", "d": "Diagrama C4 de contexto: usuarios, tu sistema y los sistemas externos (PMS, CRS, channel manager, pasarela de pago, CRM)."},
+  {"t": "4. Contenedores y flujos (15 min)", "d": "Las piezas principales (front, API gateway, servicios, BD, caché, bus de eventos) y el recorrido de 1-2 casos de uso clave: qué es síncrono y qué asíncrono."},
+  {"t": "5. Datos e integraciones (5 min)", "d": "Qué datos maneja cada pieza, quién es el dueño, qué BD y por qué; contratos con terceros (REST, eventos, XML/SOAP) e idempotencia."},
+  {"t": "6. Transversales (5 min)", "d": "Seguridad (identidad, cifrado, secretos), observabilidad (logs, métricas, trazas), despliegue (cloud, multi-AZ, CI/CD), escalado y coste."},
+  {"t": "7. Riesgos, trade-offs y ADR (5 min)", "d": "Qué decides, qué alternativa descartas y por qué; riesgos con su mitigación; qué harías en la fase 2."},
+  {"t": "8. Cierre (2 min)", "d": "Resumen en 4 frases: problema, solución, decisiones clave, siguientes pasos. Preguntas al entrevistador."}],
+ "niveles": [
+  {"n": "Cero", "p": ["Qué es un HLD y en qué se diferencia de un LLD", "Qué te van a pedir en un live", "Las partes de un documento HLD"]},
+  {"n": "Junior", "p": ["Hacer preguntas aclaratorias y apuntar supuestos", "Dibujar contexto y contenedores de un caso", "Elegir síncrono o asíncrono con un motivo"]},
+  {"n": "Senior", "p": ["Cubrir los no funcionales con números", "Explicar trade-offs y descartar alternativas", "Seguridad, observabilidad y despliegue sin que te lo pidan"]},
+  {"n": "Experto", "p": ["Gestionar el tiempo y cambiar de rumbo si cambian los requisitos", "Plan de migración y fases (MVP → fase 2)", "Defender el diseño ante preguntas difíciles con calma"]}],
+ "comandos": [
+  {"c": "«Antes de dibujar, déjame aclarar un par de cosas»", "q": "Abre así siempre: demuestra método y evita diseñar el problema equivocado."},
+  {"c": "«Voy a asumir que… ¿te parece bien?»", "q": "Cuando falta un dato, haces un supuesto explícito y sigues."},
+  {"c": "«Esto lo dejo fuera de alcance para esta primera versión»", "q": "Acotar es de arquitecto: no intentas resolverlo todo en 45 minutos."},
+  {"c": "«Aquí hay un trade-off: gano X pero pierdo Y»", "q": "La frase más valorada en un live: no hay soluciones perfectas, hay decisiones."},
+  {"c": "«Esto lo dejaría en un ADR»", "q": "Las decisiones importantes se documentan con contexto, alternativas y consecuencias."},
+  {"c": "«No lo he usado en producción, pero lo plantearía así…»", "q": "Honestidad + razonamiento: mucho mejor que inventar."},
+  {"c": "«Si tuviera más tiempo, profundizaría en…»", "q": "Cierre elegante: enseña que conoces los límites de tu diseño."}],
+ "sipasa": [
+  {"s": "Te dan el caso y te quedas en blanco", "m": ["Respira y empieza por preguntas: usuarios, volumen, sistemas existentes", "Escribe los requisitos en la pizarra", "Dibuja primero la caja del sistema y los externos"], "c": "El método te saca del bloqueo: siempre puedes empezar por aclarar y por el contexto."},
+  {"s": "A mitad del live te cambian un requisito («ahora tiene que funcionar si cae una región»)", "m": ["Repite el nuevo requisito en voz alta", "Di qué piezas cambian (BD replicada, DNS con failover, activo-pasivo)", "Explica el coste de ese cambio"], "c": "Lo que evalúan es cómo adaptas el diseño, no que lo tuvieras previsto."},
+  {"s": "Te preguntan por una tecnología que no conoces", "m": ["Dilo con naturalidad", "Explica qué problema resolverías y con qué tipo de pieza", "Compárala con algo que sí conoces"], "c": "Razonar desde el problema vale más que nombrar productos."},
+  {"s": "Quedan 10 minutos y solo tienes cajas", "m": ["Para y prioriza: no funcionales, seguridad y riesgos", "Resume decisiones y trade-offs", "Di qué harías después"], "c": "Gestionar el tiempo también se evalúa: un diseño completo a alto nivel gana a uno perfecto a medias."}],
+ "trucos": [
+  "HLD = qué piezas y cómo se hablan. LLD = clases, tablas y endpoints al detalle. En el live te piden HLD: no bajes a código.",
+  "Orden de oro: preguntar → no funcionales → contexto → contenedores → datos → transversales → riesgos → cierre.",
+  "Habla mientras dibujas: el entrevistador evalúa cómo piensas, no lo bonito que queda.",
+  "Cada flecha con verbo y protocolo: «envía reserva (HTTPS)», «publica ARI (evento)».",
+  "Pon números aunque sean aproximados: usuarios, peticiones por segundo, datos por año.",
+  "Usa el sector: CRS, PMS, channel manager, ARI, overbooking. En RIU suma mucho."],
+ "practica": [
+  "Simulacro 1 (45 min): HLD del motor de reservas de la web y la app de una cadena hotelera.",
+  "Simulacro 2 (45 min): HLD del check-in online con app y llave digital.",
+  "Simulacro 3 (45 min): HLD de la migración del CRS legado a la nube sin parar la venta."],
+ "urls": ["https://c4model.com/", "https://github.com/donnemartin/system-design-primer", "https://arc42.org/overview"]},
 ]
 
 COLORES = ["#ff3d7f", "#2f6bff", "#ff7a00", "#00b37e", "#7a3cff", "#00a6c7", "#e8364f", "#d6008a", "#1f9e3a", "#ffb800"]

@@ -263,6 +263,20 @@ G("Programa de fidelización", TT, "Puntos y ventajas para clientes que repiten.
 G("Datos maestros (MDM)", TT, "Gestión de los datos de referencia únicos: hoteles, habitaciones, clientes.", "El código de habitación DBL-SEA es el mismo en el CRS, el PMS y cada canal.", 11, 2)
 
 
+HL = "Live de HLD"
+G("HLD (diseño de alto nivel)", HL, "High-Level Design: las piezas de una solución, cómo se comunican, dónde están los datos y cómo se cumplen los no funcionales.", "En la validación técnica te piden un HLD en directo del motor de reservas.", 12)
+G("LLD (diseño de bajo nivel)", HL, "Low-Level Design: el detalle de cada pieza: clases, tablas, endpoints, algoritmos.", "Después del HLD, cada equipo hace el LLD de su servicio.", 12)
+G("Validación técnica (VT)", HL, "Prueba técnica que hace el cliente o la consultora antes de incorporar a alguien.", "La VT para arquitectura es un live de HLD de 45-60 minutos.", 12)
+G("Pensar en voz alta", HL, "Explicar lo que vas pensando mientras diseñas para que el entrevistador vea tu razonamiento.", "«Pongo una caché aquí porque hay 1000 búsquedas por reserva».", 12)
+G("Supuesto (assumption)", HL, "Dato que das por bueno cuando nadie te lo ha dicho, y lo dices en voz alta.", "«Asumo 2 millones de búsquedas al día; si es más, cambio la caché».", 12)
+G("Fuera de alcance (out of scope)", HL, "Lo que decides no resolver en esta versión del diseño.", "«El programa de fidelización queda fuera de alcance del MVP».", 12)
+G("Preguntas aclaratorias", HL, "Las preguntas que haces al principio para entender usuarios, volumen, sistemas existentes y restricciones.", "«¿Esto lo usan solo huéspedes o también agencias?»", 12)
+G("Diagrama de despliegue", HL, "Dónde corre cada pieza: cloud, regiones, zonas, red, balanceadores.", "API en contenedores en 2 zonas detrás de un balanceador.", 12, 2)
+G("Caso de uso clave", HL, "El flujo más importante del sistema, el que recorres de punta a punta en el diseño.", "Buscar disponibilidad y reservar una habitación.", 12)
+G("Riesgo y mitigación", HL, "Lo que puede salir mal en tu diseño y qué haces para evitarlo o reducirlo.", "Riesgo: el PMS no responde. Mitigación: cola con reintentos.", 12, 2)
+G("Timeboxing", HL, "Repartir el tiempo de la sesión en bloques y respetarlos.", "5 min preguntas, 5 no funcionales, 15 diagrama, 5 riesgos…", 12, 2)
+G("Fase 2 (roadmap)", HL, "Lo que dejas para más adelante y cómo evolucionaría el diseño.", "«En fase 2 añadiría multi-región y personalización».", 12, 2)
+
 def _slug(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
